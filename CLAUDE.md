@@ -6,7 +6,7 @@ UI/UX を改良するときは、下の「UI/UX 改良の進め方」に必ず�
 ## プロジェクトの要点
 
 - 本体は `index.html` のみ。データは `<script id="seed" type="application/json">` に埋め込み、画面は `VIEWS`（画面の登録表）から生成する。
-- 画面は**スクロールレス**（1画面に収める）。収まらないときは、切らずに「行の上限＋『ほか n 件』」や優先度の低い要素を省く（`fitRows`・`shed`）。
+- 画面は**スクロールレス**（1画面に収める）。収まらないときは、切らずに「行の上限＋『ほか n 件』」や優先度の低い要素を省く（表＝`fitRows`、要素＝`shed`、縦一覧＝`fillList`：行を詰める→古い順に省いて件数を示す。表示中・選択中は残す）。
 - 図は自前の SVG/HTML 部品で描く（`Chart.hbar` / `scatter` / `dumbbell` / `events` / `growth` / `mini`、共通部品 `lane`＝ドットレーン、`profileGrid`、`podiumRows`、`barBg`＝表内バー）。新しい図を足す前に、既存部品で表せないか確認する。
 - 色は CSS 変数（`--c1`〜`--c8` 提供元色、`--seq-hi/lo` 逐次色、`--bar` 表内バー）。ライト/ダークの両方で定義する。
 - 表記ルール：価格は `fmt.usd`（$0.1未満=3桁、$100未満=2桁、以上=整数）、大きな数は `fmt.big`（FLOP=10ⁿ、その他=万・億・兆）、欠損は「—」（凡例に「—＝未公表」）、日付は `YYYY/MM/DD`。
@@ -18,11 +18,12 @@ UI/UX を改良するときは、下の「UI/UX 改良の進め方」に必ず�
 ```bash
 npm i -D playwright                 # 初回のみ（Chromium は環境に導入済み）
 node tests/evaluate.mjs             # 機能・レイアウトの回帰検査（スクロールレス・切れ・重なり・取り込み等）
+node tests/datacheck.mjs            # データの整合性検査（ID重複・出典などの参照切れ・版と件数の一致・日付形式）
 node tests/uxcheck.mjs [--verbose]  # UX の自動検査（省略記号・あふれ・小さい文字・コントラスト・ラベルの重なり）
 node tests/capture.mjs <出力先>     # 全画面 × 3セット（light-1728 / light-1536 / dark-1728）＋操作状態を撮影
 ```
 
-コミット前に `evaluate.mjs` が全合格、`uxcheck.mjs` が違反0件であること。
+コミット前に `evaluate.mjs` が全合格、`uxcheck.mjs` と `datacheck.mjs` が違反0件であること。
 
 ## UI/UX 改良の進め方（評価関数で検証しながら改善する）
 
