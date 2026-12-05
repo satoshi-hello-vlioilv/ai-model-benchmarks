@@ -1456,7 +1456,7 @@ button.info:hover{border-color:var(--ink);color:var(--text)}
     {"version": "1.5.1", "date": "2026-10-31 10:30", "type": "patch", "pr": 11, "asOf": "2026-10-31", "title": "データ更新（10/31）・総合指数をv5.0へ", "summary": "Artificial Analysisの総合指数がv5.0に改訂されたため全モデルの値を移行。Gemini 4 Carbon・GPT-6.1 Terra・Mercury 3を追加し、Mistral Large 4の重み公開と10/24〜10/31のニュースを記録。", "snapshot": {"models": 42, "legacy": 14, "bench": 14, "upcoming": 13, "news": 69}, "changes": [{"k": "update", "t": "総合指数（AA指数）をv4.3からv5.0へ移行。v5.0の値がないモデルは空欄にし、旧値は注記に残した", "refs": ["m:gemini-4-carbon", "m:claude-opus-5-5", "m:gpt-6-astra", "m:kimi-k3-1-pro", "m:muse-wonder"]}, {"k": "add", "t": "3モデルを追加", "refs": ["m:gemini-4-carbon", "m:gpt-6-1-terra", "m:mercury-3"]}, {"k": "update", "t": "重み公開・価格・ライセンス・TB 4.0を更新", "refs": ["m:mistral-large-4"]}, {"k": "retire", "t": "後継の登場で旧世代へ", "refs": ["m:gpt-5-6-terra", "m:mercury-2-5"]}, {"k": "remove", "t": "実現した見通しを削除（Mistral Large 4の重み公開）"}, {"k": "update", "t": "見通しを更新（Gemini 4 Carbonの限定公開、Qwen 4、次世代Claudeの学習停止の開示など）", "refs": ["u:gemini4", "u:qwen4", "u:claude-next"]}, {"k": "news", "t": "ニュース 20件を記録", "refs": ["n:n-aa-v5", "n:n-carbon", "n:n-anth-s1", "n:n-hyper-q3", "n:l-kr-arrest", "n:l-astra-dist"]}, {"k": "fix", "t": "記録の訂正：韓国の金融機関（7社・約6.8万人）、Storm-0940（中国系とMicrosoftが判断・攻撃の成否）、OpenAIの学習停止の開始日", "refs": ["n:l-kr-bank", "n:n-storm0940", "n:n-oai-pause"]}]},
     {"version": "1.6.0", "date": "2026-11-12 04:52", "type": "minor", "pr": 12, "asOf": "2026-11-11", "title": "評判（SNS）の追加・データ更新（11/11）", "summary": "SNS・コミュニティでの25モデルの評判をまとめた画面を追加。Claude Fable 5.2など4モデルを追加し、10/31〜11/11の動きを反映。", "snapshot": {"models": 46, "legacy": 16, "bench": 14, "upcoming": 11, "news": 95}, "changes": [{"k": "feature", "t": "モデル特徴に「評判（SNS）」を追加：好評と不評の差で並べた発散棒グラフ、モデルごとの好評点・不満点・用途・推移・出典、モデルをまたぐ傾向"}, {"k": "feature", "t": "プロフィールから評判へ移動するボタンを追加"}, {"k": "add", "t": "4モデルを追加", "refs": ["m:claude-fable-5-2", "m:claude-mythos-5-2", "m:muse-ember", "m:inkling-2-small"]}, {"k": "update", "t": "一般提供・AA指数（v5.0.1）・価格・速度を更新", "refs": ["m:gemini-4-carbon", "m:muse-spark-1-3", "m:gpt-6-luna", "m:deepseek-v4-pro"]}, {"k": "update", "t": "重みの公開（11/4）・ライセンスを更新", "refs": ["m:kimi-k3-1-pro"]}, {"k": "retire", "t": "後継の登場で旧世代へ", "refs": ["m:claude-fable-5-1", "m:claude-mythos-5-1"]}, {"k": "remove", "t": "実現した見通しを削除（Kimi K3.1 Proの重み公開）。重複していたGemini 4 Flashの項目を統合"}, {"k": "update", "t": "見通しを更新（Qwen4-Max-Previewの限定公開、Mythos 5.2、Gemini 4 Flashの流出情報など）", "refs": ["u:qwen4", "u:mythos-ga", "u:gemini4"]}, {"k": "news", "t": "ニュース 19件を記録", "refs": ["n:n-fable52", "n:n-carbon-ga", "n:n-anth-ipo", "n:n-kimi-open", "n:n-ember", "n:n-aus-reg"]}, {"k": "news", "t": "情報漏洩・AI悪用の事実関係 7件を記録（ARTEXを動かすAIが中国製中心に）", "refs": ["n:l-cp-artex", "n:l-storm3358", "n:l-vapor", "n:l-workos", "n:l-artex-dk", "n:l-jp-pkg"]}, {"k": "fix", "t": "記録の追記：CohereのQwen送信試行（11/11時点でAlibabaの反応なし・発生頻度）", "refs": ["n:l-qwen-beijing"]}, {"k": "fix", "t": "対数の帯グラフで、値のラベルが枠からはみ出す・目盛りと重なる場合に配置を自動で切り替え"}]},
     {"version": "1.6.1", "date": "2026-12-02 11:30", "type": "patch", "asOf": "2026-12-02", "title": "データ更新（12/2）", "summary": "GPT-6.2 Astra・Sol、Gemini 4 Neonを追加し、Geminiの価格改定を反映。出典に届かなかった情報は「未確認」として記録。", "snapshot": {"models": 49, "legacy": 18, "bench": 14, "upcoming": 10, "news": 100}, "changes": [{"k": "add", "t": "3モデルを追加（第三者のベンチ値は未収録）", "refs": ["m:gpt-6-2-astra", "m:gpt-6-2-sol", "m:gemini-4-neon"]}, {"k": "update", "t": "導入価格の終了を反映（12/1から$4/$20・二次情報）", "refs": ["m:gemini-4-carbon", "m:gemini-4-argon"]}, {"k": "retire", "t": "後継の登場で旧世代へ", "refs": ["m:gpt-6-astra", "m:gpt-6-1-sol"]}, {"k": "remove", "t": "実現した見通しを削除（GPT-6.1 Astraの公開見送り→GPT-6.2 Astraが11/17に登場）"}, {"k": "update", "t": "見通しを更新（Gemini 4 Flash＝Hydrogenの価格表掲載）", "refs": ["u:gemini4"]}, {"k": "news", "t": "ニュース 5件を記録（うち2件は単独情報源のため「未確認」）", "refs": ["n:n-gpt62", "n:n-neon", "n:n-g4-price", "n:n-ergo", "n:n-ink-mini"]}, {"k": "fix", "t": "今回は一次情報（公式ページ）に直接アクセスできず、検索結果の要約に基づく。Grok・DeepSeek・Qwen・Kimiに11/11以降の新モデルは確認できず。AnthropicのIPO結果・評判（SNS）・AA指数の新値は未更新"}]},
-    {"version": "1.6.2", "date": "2026-12-05 10:47", "type": "patch", "asOf": "2026-12-05", "title": "評判（SNS）とデータの更新（12/5）", "summary": "評判を12/5時点に更新し、GPT-6.2・Gemini 4 Neonの評判を追加。Amazon Ergoなど5モデルを追加し、Anthropicの上場完了などを記録。", "snapshot": {"models": 54, "legacy": 19, "bench": 14, "upcoming": 11, "news": 109}, "changes": [{"k": "update", "t": "評判（SNS）を12/5時点に更新：3モデルを追加し、Fable 5.2・Opus 5.5・Carbon・Argon・Muse Ember・Kimi K3.1 Proの評価を見直し。モデルをまたぐ傾向に「値上げと入れ替えへの反発」を追加", "refs": ["m:gpt-6-2-astra", "m:gpt-6-2-sol", "m:gemini-4-neon", "m:claude-fable-5-2", "m:gemini-4-argon", "m:muse-ember"]}, {"k": "add", "t": "5モデルを追加", "refs": ["m:amazon-ergo", "m:qwen4-max", "m:gemini-4-hydrogen", "m:minimax-m4", "m:inkling-2-mini"]}, {"k": "update", "t": "AA指数（v5.0.1）・文脈長・最大出力を追加（GPT-6.2 Astra 62、Sol 57、Neon 61）", "refs": ["m:gpt-6-2-astra", "m:gpt-6-2-sol", "m:gemini-4-neon"]}, {"k": "update", "t": "Antigravityからの除外と値上げを追記", "refs": ["m:gemini-4-argon", "m:gemini-4-carbon"]}, {"k": "retire", "t": "後継の登場で旧世代へ", "refs": ["m:qwen3-8-max"]}, {"k": "remove", "t": "実現した見通しを削除（Gemini 4 Flash→Gemini 4 Hydrogenの一般提供）"}, {"k": "update", "t": "見通しを更新・追加（Qwen 4のオープンモデル、MiniMax M4の重み公開、GLM-5.4のAPI提供、Grok 5・DeepSeek V4.1 Proは12/5時点で未公開）", "refs": ["u:qwen4", "u:mm4open", "u:glm54api", "u:grok5", "u:dsv41pro"]}, {"k": "news", "t": "ニュース 9件を記録", "refs": ["n:n-anth-ipo-close", "n:n-qwen4max", "n:n-minimax-m4", "n:n-oai-spacex", "n:n-pqc", "n:n-eu-mark"]}, {"k": "fix", "t": "記録の訂正：Amazon Ergo・Inkling 2 Miniを公式情報で確認し「未確認」から「確認済み」へ。Gemini 4 Neonは公式記事を確認", "refs": ["n:n-ergo", "n:n-ink-mini", "n:n-neon"]}, {"k": "fix", "t": "ニュースIDの重複を解消（10/1の上場準備の記録をn-anth-ipo-prepに変更）。データの整合性検査（tests/datacheck.mjs）を追加"}]}
+    {"version": "1.6.2", "date": "2026-12-05 10:47", "type": "patch", "asOf": "2026-12-05", "title": "評判（SNS）とデータの更新（12/5）", "summary": "評判を12/5時点に更新し、GPT-6.2・Gemini 4 Neonの評判を追加。Amazon Ergoなど5モデルを追加し、Anthropicの上場完了などを記録。", "snapshot": {"models": 54, "legacy": 19, "bench": 14, "upcoming": 11, "news": 109}, "changes": [{"k": "update", "t": "評判（SNS）を12/5時点に更新：3モデルを追加し、Fable 5.2・Opus 5.5・Carbon・Argon・Muse Ember・Kimi K3.1 Proの評価を見直し。モデルをまたぐ傾向に「値上げと入れ替えへの反発」を追加", "refs": ["m:gpt-6-2-astra", "m:gpt-6-2-sol", "m:gemini-4-neon", "m:claude-fable-5-2", "m:gemini-4-argon", "m:muse-ember"]}, {"k": "add", "t": "5モデルを追加", "refs": ["m:amazon-ergo", "m:qwen4-max", "m:gemini-4-hydrogen", "m:minimax-m4", "m:inkling-2-mini"]}, {"k": "update", "t": "AA指数（v5.0.1）・文脈長・最大出力を追加（GPT-6.2 Astra 62、Sol 57、Neon 61）", "refs": ["m:gpt-6-2-astra", "m:gpt-6-2-sol", "m:gemini-4-neon"]}, {"k": "update", "t": "Antigravityからの除外と値上げを追記", "refs": ["m:gemini-4-argon", "m:gemini-4-carbon"]}, {"k": "retire", "t": "後継の登場で旧世代へ", "refs": ["m:qwen3-8-max"]}, {"k": "remove", "t": "実現した見通しを削除（Gemini 4 Flash→Gemini 4 Hydrogenの一般提供）"}, {"k": "update", "t": "見通しを更新・追加（Qwen 4のオープンモデル、MiniMax M4の重み公開、GLM-5.4のAPI提供、Grok 5・DeepSeek V4.1 Proは12/5時点で未公開）", "refs": ["u:qwen4", "u:mm4open", "u:glm54api", "u:grok5", "u:dsv41pro"]}, {"k": "news", "t": "ニュース 9件を記録", "refs": ["n:n-anth-ipo-close", "n:n-qwen4max", "n:n-minimax-m4", "n:n-oai-spacex", "n:n-pqc", "n:n-eu-mark"]}, {"k": "fix", "t": "記録の訂正：Amazon Ergo・Inkling 2 Miniを公式情報で確認し「未確認」から「確認済み」へ。Gemini 4 Neonは公式記事を確認", "refs": ["n:n-ergo", "n:n-ink-mini", "n:n-neon"]}, {"k": "fix", "t": "ニュースIDの重複を解消（10/1の上場準備の記録をn-anth-ipo-prepに変更）。データの整合性検査（tests/datacheck.mjs）を追加"}, {"k": "fix", "t": "ドットレーンでまとめた番号の印を、レーンと同じ位置の順（左＝小・右＝大）に並べる（比較画面では値の大小と並びが食い違っていた）"}, {"k": "fix", "t": "縦一覧（モデル一覧・比較の選択欄）は行を詰めて収め、それでも入らなければ古いモデルから畳んで件数を示す。評判の傾向は説明文の有無を全項目でそろえ、全件表示への導線を常に出す。ニュースの「この話題の前後」で畳んだ件数を示す"}]}
   ],
   "newsCats": [
     {"id": "model", "label": "モデル・製品", "short": "モデル・製品", "icon": "star"},
@@ -1596,12 +1596,12 @@ button.info:hover{border-color:var(--ink);color:var(--text)}
     "method": "X・Hacker News・開発者フォーラム（Cursor・Google AI Developers）・note・Zenn・Qiita・知乎・LINUX DOなどの投稿と、反応をまとめた記事を、英語・日本語・中国語で検索して集めた（11/11時点で約90回、12/5の更新で約70回の検索）。各社・提携企業の発信、宣伝目的のレビューサイトは利用者の声として数えていない。",
     "caveats": ["比率は、モデルごとに数件〜十数件の投稿・記事から読み取った印象で、統計ではない", "Redditの声は、それを紹介した記事を通じた間接的なもの", "各社・提携企業の発信は利用者の声に数えていない", "12/5の更新分は、ページを直接開けず検索結果の要約から読み取った（投稿日が分からないものを含む）"],
     "themes": [
-      {"t": "上位モデルの不満は、性能より利用上限と速度", "d": "Astra・Opus 5.5・Fable 5.2・Carbon・Kimi K3.1 Proで「枠がすぐ尽きる」「遅い」が繰り返し出る。実用の標準は一段下（GPT-6.1 Sol・Sonnet 5.5）に移る", "refs": ["gpt-6-astra", "claude-opus-5-5", "claude-fable-5-2", "gemini-4-carbon", "kimi-k3-1-pro"]},
+      {"t": "上位モデルの不満は、性能より利用上限・速度・費用", "d": "Fable 5.2・Opus 5.5は「枠がすぐ尽きる」、Carbon・Neonは「遅い」。実用の標準は一段下（GPT-6.2 Sol・Sonnet 5.5）", "refs": ["claude-fable-5-2", "claude-opus-5-5", "gemini-4-carbon", "gemini-4-neon", "gpt-6-2-sol", "claude-sonnet-5-5"]},
       {"t": "コーディングの比較基準は Claude Opus 5.5", "d": "Argon・Carbon・Grok 4.7・Muse Wonderのレビューは「Opus 5.5にどこまで迫るか」で書かれる", "refs": ["claude-opus-5-5", "gemini-4-argon", "grok-4-7", "muse-wonder"]},
-      {"t": "ベンチ値と使い心地が食い違う", "d": "Astraは指数2位でも「使いにくい」、Fable 5.2は首位でもコーディングはOpus 5.5が選ばれる。Ember・Kimiの自社計測、Mercury 3の速度も疑われる。指数より1タスク当たりの費用と手のかからなさが見られる", "refs": ["gpt-6-2-astra", "claude-fable-5-2", "claude-opus-5-5", "muse-ember", "mercury-3"]},
+      {"t": "ベンチ値と使い心地が食い違う", "d": "Astraは指数2位でも「使いにくい」、Fable 5.2は首位でもコーディングではOpus 5.5が選ばれる。Ember・Mercury 3の公称値も疑われる", "refs": ["gpt-6-2-astra", "claude-fable-5-2", "claude-opus-5-5", "muse-ember", "mercury-3"]},
       {"t": "「オープン」は、賞賛よりライセンスと機材の議論に", "d": "Muse Spark Open・Mistral Large 4・Kimi K3.1 Proはいずれも数百GB〜1.5TBで、独自の条件つき。実質は企業向け", "refs": ["muse-spark-open", "mistral-large-4", "kimi-k3-1-pro"]},
       {"t": "中国勢：安さは評価、信頼は提供の安定性と悪用報道で揺れる", "d": "DeepSeekの無断の切り替え、Kimiの枠変更、ARTEXでの悪用報道。個人の愛好家は好意的、企業向けの記事は慎重", "refs": ["deepseek-v4-1-flash", "deepseek-v4-pro", "kimi-k3-1-pro", "qwen3-8-max"]},
-      {"t": "値上げと入れ替えへの反発", "d": "Googleは12/1にCarbon・Argonを2倍に値上げし、ArgonをAntigravityの一般向けから外してNeonへ誘導。OpenAIはGPT-5.6を12/23に終了。利用者は「おとり商法」と反発", "refs": ["gemini-4-argon", "gemini-4-carbon", "gemini-4-neon", "gpt-6-2-sol"]}
+      {"t": "値上げと入れ替えへの反発", "d": "Googleは12/1にCarbon・Argonを2倍に値上げし、ArgonをAntigravityの一般向けから外した。OpenAIはGPT-5.6を12/23に終了", "refs": ["gemini-4-argon", "gemini-4-carbon", "gemini-4-neon", "gpt-6-2-sol"]}
     ],
     "items": [
       {"id": "gpt-6-astra", "tone": "mixed", "split": [35, 30, 35], "n": 13, "conf": "mid", "praise": ["PC操作・多段のエージェント作業が強い", "まとまった作業を任せられる（一晩で動くゲームが完成した例）", "画像理解と長い文脈の保持"], "complain": ["ChatGPTの利用枠をすぐ使い切る（5時間枠が10〜20分で尽きた報告）", "遅い（PC操作1手に約45秒、max努力で数分）", "APIが高い（GPT-5.6 Solの約2.5倍）", "日常のコーディングでは退化との声も"], "uses": ["PC操作の自動化", "一晩かける長時間の自律作業"], "trend": "発表直後はPC操作で話題に。数日で利用枠への不満が主流になり、日常用途は9/29のGPT-6.1 Solへ移った", "srcs": ["rp-astra-1", "rp-astra-2", "rp-astra-3", "rp-astra-4"]},
@@ -1954,7 +1954,7 @@ function lane(r, mt, opt = {}) {
   return `<div class="lanew${opt.ends ? " ends" : ""}" title="${esc(opt.title || "")}">${opt.ends ? end(Math.min(a, b)) : ""}<div class="lane${log ? " log" : ""}">${dots}</div>${opt.ends ? end(Math.max(a, b)) : ""}</div>`;
 }
 /** レーン上で近接する番号バッジ（中心間が16px未満）は、1つの横長バッジ「1|2」にまとめて数字の重なりを防ぐ（描画後に実寸で判定）。
- *  まとめた中の各番号は元の色・ツールチップ・クリック先を保つ */
+ *  まとめた中の各番号は元の色・ツールチップ・クリック先と位置の順（左＝小・右＝大）を保つ */
 function fixLanes(root) {
   root.querySelectorAll(".lane").forEach(l => {
     const W = l.clientWidth, chips = el => el.classList.contains("grp") ? [...el.children] : [el];
@@ -1964,8 +1964,9 @@ function fixLanes(root) {
       const i = ms.findIndex((m, k) => k && ms[k - 1].getBoundingClientRect().right + 1 > m.getBoundingClientRect().left);
       if (i < 0) break;
       const pair = [ms[i - 1], ms[i]], f = pair.reduce((t, e) => t + +(e.dataset.f || 0), 0) / 2;
-      const items = pair.flatMap(chips).map(d => { if (d.tagName === "B") return d; const x = document.createElement("b"); x.textContent = d.textContent; x.style.background = d.style.background; ["t", "m"].forEach(k => d.dataset[k] && (x.dataset[k] = d.dataset[k])); return x; })
-        .sort((a, b) => (+a.textContent || 0) - (+b.textContent || 0));
+      const items = pair.flatMap(chips).map(d => { if (d.tagName === "B") return d; const x = document.createElement("b"); x.textContent = d.textContent; x.style.background = d.style.background; ["t", "m", "f"].forEach(k => d.dataset[k] && (x.dataset[k] = d.dataset[k])); return x; })
+        // 印の中の並びもレーンと同じ位置の順（左＝小・右＝大）。同じ位置なら番号順
+        .sort((a, b) => (+a.dataset.f || 0) - (+b.dataset.f || 0) || (+a.textContent || 0) - (+b.textContent || 0));
       const pill = document.createElement("i"); pill.className = "ld grp"; pill.dataset.f = f; items.forEach(x => pill.append(x)); pair.forEach(e => e.remove()); l.append(pill);
       const w = pill.offsetWidth, c = 8 + (W - 16) * f; pill.style.transform = "none"; pill.style.left = clamp(c - w / 2, 0, W - w) + "px";
     }
@@ -2271,8 +2272,8 @@ function shed(root, selectors) {
 function shedBox(box, selectors) { for (const sel of selectors) for (const el of [...box.querySelectorAll(sel)].reverse()) { if (box.scrollHeight <= box.clientHeight + 1) return; el.closest("div:not(.legend)")?.remove?.() ?? el.remove(); } }
 /** 縦一覧の行の高さを、枠の高さに合わせて配分する（下に空白を残さず、スクロールさせない）
  *  1) lo〜hi で均等に配分 → 2) 入らなければ余白を詰め、読める下限 LIST_MIN まで行を低くする
- *  → 3) それでも入らなければ、rank の小さい行（例：発表の古いモデル）から省き、件数と全件を見る方法を示す
- *     表示中（aria-current）・選択中（チェック済み）の行は省かない。名前は切らない
+ *  → 3) それでも入らなければ foldTail で、rank の小さい行（例：発表の古いモデル）から畳み、件数と全件を見る方法を示す
+ *     表示中・選択中の行は残す。名前は切らない
  *  item：行の要素（一覧は .li、選択欄は label）。rank・more は 3) で使う */
 const LIST_MIN = 16;
 /** 行が表すモデルの発表日（省く順番の既定：古いものから）。一覧は data-prof、選択欄は data-pick でモデルを示す */
@@ -2284,12 +2285,7 @@ function fillList(list, lo = 19, hi = 40, { item = ".li", rank = rowRelease, mor
   list.classList.remove("dense"); let h = clamp((list.clientHeight - ng * gh) / Math.max(1, li.length) - 2, lo, hi); set(h);
   if (over()) list.classList.add("dense");
   for (h = Math.min(h, lo); over() && h > LIST_MIN; ) set(--h);
-  if (!over()) return;
-  const keep = el => el.matches('[aria-current="true"]') || !!el.querySelector("input:checked");
-  const drop = li.filter(el => !keep(el)).sort((x, y) => rank(x) - rank(y) || li.indexOf(y) - li.indexOf(x));
-  list.insertAdjacentHTML("beforeend", `<div class="muted li-more" style="font-size:11px;padding:2px 8px;flex:none"></div>`);
-  const note = list.lastElementChild; let k = 0;
-  while (over() && k < drop.length) { drop[k++].remove(); note.textContent = more(k); }
+  foldTail(list, item, more, { rank });
 }
 /** 全モデルの表で下位行を省いたときの案内（全件を見るための操作を示す） */
 const moreModels = n => `ほか ${n} モデル（${S.f.legacy ? "「旧世代も表示」を外すか、" : ""}提供元で絞り込むと全件表示）`;
@@ -2849,7 +2845,7 @@ function renderReputation(v, ms) {
   // 選択モデル：結論（傾向と比率）→ 根拠（好評点・不満点）→ 詳細（使われ方・推移・出典）
   const m = sel.m, li = (xs, cls) => `<ul class="pros${cls}">${xs.map(t => `<li>${esc(t)}</li>`).join("")}</ul>`;
   const detail = `<div id="repDetail" style="display:flex;flex-direction:column;gap:11px">
-    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">${repChip(sel)}${sel.has && !sel.early ? `<span class="t2" style="font-size:12px">好評−不評の差で <b class="num">${rk.findIndex(r => r.id === sel.id) + 1}位</b> / ${rk.length}モデル</span>` : sel.early ? `<span class="t2" style="font-size:12px">発表から数日のため順位は付けない</span>` : ""}<span style="margin-left:auto">${repConf(sel)}</span></div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">${repChip(sel)}${sel.has && !sel.early ? `<span class="t2" style="font-size:12px">好評−不評の差で <b class="num">${rk.findIndex(r => r.id === sel.id) + 1}位</b> / ${rk.length}モデル${rs.length > rk.length ? `<span class="muted">（評価前の${rs.length - rk.length}モデルを除く）</span>` : ""}</span>` : sel.early ? `<span class="t2" style="font-size:12px">発表から数日のため順位は付けない</span>` : ""}<span style="margin-left:auto">${repConf(sel)}</span></div>
     ${sel.has ? `<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:16px;align-items:center"><div><div class="sec-h">好評・賛否・不評の比率（%）</div>${repBar(sel, sc, true)}</div><div><div class="sec-h">全モデル中の位置（差・左ほど好評）</div>${lane(rk.map(r => ({ m: r.m, v: -r.net })), { name: "好評−不評の差", unit: "pt", higher: true, fmt: v => repNet(-v) }, { marks: rk.some(r => r.id === sel.id) ? [{ m: sel.m, t: rk.findIndex(r => r.id === sel.id) + 1 }] : [], ends: true })}</div></div>` : ""}
     <p class="lead-q" style="font-size:14px">${esc(sel.trend)}</p>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;min-height:0">
@@ -2878,10 +2874,13 @@ function renderReputation(v, ms) {
   for (const ul of [...d.querySelectorAll(".rp-col ul")].reverse().concat([...d.querySelectorAll(".rp-col ul")].reverse())) { while (over() && ul.children.length > 2) { ul.lastElementChild.remove(); ul.dataset.cut = (+ul.dataset.cut || 0) + 1; } }
   d.querySelectorAll(".rp-col ul[data-cut]").forEach(ul => ul.insertAdjacentHTML("beforeend", `<li class="muted" style="font-size:11px">ほか ${ul.dataset.cut}件</li>`));
   // 傾向：収まらなければ、下の項目から説明文を省き、それでも収まらなければ項目を省く（件数を示す）
-  const th = $("#repThemes"); if (th) { const ov = () => th.scrollHeight > th.clientHeight + 1, its = [...th.querySelectorAll(".theme")]; for (const t of [...its].reverse()) { if (!ov()) break; t.querySelector(".d")?.remove(); }
-    // 省く件数の案内ボタンを先に置き、その高さを含めて測る（後から差し替えてあふれさせない）
-    if (ov() && its.length > 1) { th.insertAdjacentHTML("beforeend", `<button class="go" id="repAll" style="font-size:11.5px"></button>`); const btn = th.lastElementChild; let k = 0;
-      do { its.pop().remove(); k++; btn.textContent = `ほか ${k}件を含め、すべての傾向を表示`; } while (ov() && its.length > 1);
+  // 傾向：収まらなければ、説明文を全項目から外し（項目ごとに有無を混ぜない）、それでも収まらなければ下の項目から省く。
+  // 外した・省いたときは、説明つきの全件表示へのボタンを必ず示す。ボタンは先に置き、その高さを含めて測る
+  const th = $("#repThemes"); if (th) { const ov = () => th.scrollHeight > th.clientHeight + 1, its = [...th.querySelectorAll(".theme")];
+    if (ov()) { th.insertAdjacentHTML("beforeend", `<button class="go" id="repAll" style="font-size:11.5px"></button>`); const btn = th.lastElementChild; let k = 0;
+      const label = () => btn.textContent = k ? `ほか ${k}件を含め、説明つきですべての傾向を表示` : "説明つきで、すべての傾向を表示";
+      label(); th.querySelectorAll(".theme .d").forEach(d => d.remove());
+      while (ov() && its.length > 1) { its.pop().remove(); k++; label(); }
       btn.onclick = () => { S.repAll = true; render(); }; } }
   if ($("#repBack")) $("#repBack").onclick = () => { S.repAll = false; render(); };
   // 副題が入りきらなければ短い版へ（省略記号は使わない）
@@ -3463,20 +3462,22 @@ function newsDetail(n, pool, opt = {}) {
     <div class="nfoot">${srcLinks(n.srcs)}<div class="nrec">記録 <b class="num">${esc(fmt.date(n.recorded || ""))}</b>・<button class="go" data-ver="${esc(n.ver || "")}">v${esc(n.ver || "—")} の更新内容</button></div></div>
   </div>`;
 }
-/** 縦一覧が枠に収まらなければ、選択中以外の行を末尾から畳み、件数と全件を見る方法を示す（スクロールさせない） */
-function foldTail(box, rowSel, more) {
+/** 縦一覧が枠に収まらなければ、選択中以外の行を畳み、件数と全件を見る方法を示す（スクロールさせない）
+ *  畳む順：rank があれば値の小さい行から（例：発表の古いモデル）、なければ末尾から。表示中（aria-current）・選択中（チェック済み）の行は残す */
+function foldTail(box, rowSel, more, { rank = null } = {}) {
   if (!box || box.scrollHeight <= box.clientHeight + 1) return 0;
-  box.insertAdjacentHTML("beforeend", `<div class="muted more" style="font-size:11px;padding:3px 8px"></div>`);
+  box.insertAdjacentHTML("beforeend", `<div class="muted more" style="font-size:11px;padding:3px 8px;flex:none"></div>`);
   const tag = box.lastElementChild; let cut = 0;
   const lone = () => box.querySelectorAll(".li-g").forEach(g => { const nx = g.nextElementSibling; if (!nx || nx.classList.contains("li-g") || nx === tag) g.remove(); });   // 行がなくなった見出しは消す
-  for (const r of [...box.querySelectorAll(rowSel)].reverse()) { if (box.scrollHeight <= box.clientHeight + 1) break; if (r.getAttribute("aria-current") === "true") continue; r.remove(); cut++; tag.textContent = more(cut); lone(); }
+  const rows = [...box.querySelectorAll(rowSel)], order = rank ? [...rows].sort((x, y) => rank(x) - rank(y) || rows.indexOf(y) - rows.indexOf(x)) : rows.reverse();
+  for (const r of order) { if (box.scrollHeight <= box.clientHeight + 1) break; if (r.getAttribute("aria-current") === "true" || r.querySelector("input:checked")) continue; r.remove(); cut++; tag.textContent = more(cut); lone(); }
   return cut;
 }
 /** 詳細が収まらなければ、指定の順に後ろから1つずつ省き、空になった塊は消す（詳細欄そのものは消さない） */
 function fitDetail(id = "nwDetail", sels = [".rels .rel", ".nrel .mlane", ".nchart", ".nimpl", ".nstats .stat", ".nchips", ".pros li:not(:first-child)", ".fb.ng li:not(:first-child)", ".fb.rp li:not(:first-child)", ".fb.ok li:not(:first-child)", ".nfoot .srcs", ".impl"]) {
   const d = $("#" + id); if (!d) return;
   for (const sel of sels) for (const el of [...d.querySelectorAll(sel)].reverse()) { if (d.scrollHeight <= d.clientHeight + 1) break; if (el.classList.contains("fmore")) continue; const box = el.parentElement; el.remove();
-    if (box?.closest(".fb")) { box.dataset.cut = (+box.dataset.cut || 0) + 1; let f = box.querySelector(".fmore"); if (!f) { box.insertAdjacentHTML("beforeend", `<li class="fmore"></li>`); f = box.lastElementChild; } f.textContent = `ほか ${box.dataset.cut}件`; }   // 事実の区分で省いた件数は、その場で示す（一覧の件数と一致）
+    if (box?.closest(".fb") || box?.classList.contains("rels")) { const rels = box.classList.contains("rels"); box.dataset.cut = (+box.dataset.cut || 0) + 1; let f = box.querySelector(".fmore"); if (!f) { box.insertAdjacentHTML("beforeend", rels ? `<div class="fmore muted" style="font-size:11px;padding:2px 8px"></div>` : `<li class="fmore"></li>`); f = box.lastElementChild; } f.textContent = rels ? `ほか ${box.dataset.cut}件（上の線の点を押すと表示）` : `ほか ${box.dataset.cut}件`; }   // 省いた件数は、その場で示す（事実の区分は一覧の件数、前後の記事は線の点の数と一致）
     else if (box && !box.children.length) (box.classList.contains("crefs") ? box : box.closest(".nstats,.cg,.nrel") || box).remove(); }   // 参照の枠が空になっても、変更の項目そのものは消さない
   d.querySelectorAll(".nrel").forEach(r => { if (!r.querySelector(".rel")) r.remove(); });   // 行が残らない見出しは消す（版のニュースは見出しの導線を残す）
   // 事実の区分で省いた件数を示す（一覧の ✓・△・✕ の件数と一致させる）

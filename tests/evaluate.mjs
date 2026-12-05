@@ -64,6 +64,8 @@ for (const theme of ["light", "dark"]) {
         });
         const f = document.querySelector("#filters"); if (f.scrollWidth > f.clientWidth + 1) out.clipped.push(`上部フィルター 横 ${f.scrollWidth}>${f.clientWidth}`);
         document.querySelectorAll("#view .chart svg").forEach(svg => { const ls = [...svg.querySelectorAll("g.r text.lb")].map(x => x.textContent).filter(x => x.endsWith("…")); const dup = ls.filter((x, i) => ls.indexOf(x) !== i); if (dup.length) out.clipped.push("省略後に区別できないラベル: " + [...new Set(dup)].join(", ")); });
+        // ドットレーンでまとめた番号の印は、中の並びがレーンの位置の順（左＝小・右＝大）であること
+        out.laneOrder = [...document.querySelectorAll("#view .ld.grp")].filter(g => { const f = [...g.children].map(b => +b.dataset.f); return f.some((v, i) => Number.isNaN(v) || (i && v < f[i - 1])); /* 位置が付いていない印も違反 */ }).map(g => g.textContent);
         out.empty = document.querySelectorAll("#view .empty").length;
         out.cards = document.querySelectorAll("#view .card").length;
         return out;
@@ -73,6 +75,7 @@ for (const theme of ["light", "dark"]) {
       if (res.clipped.length) fail(ctx, "内容が切れている → " + res.clipped.join(", "));
       if (res.svgOverflow.length) fail(ctx, "SVGラベルがはみ出し → " + [...new Set(res.svgOverflow)].slice(0, 6).join(", "));
       if (res.overlap.length) fail(ctx, "ラベル重なり → " + res.overlap.slice(0, 5).join(", "));
+      if (res.laneOrder?.length) fail(ctx, "レーンの番号の並びが位置の順でない → " + res.laneOrder.slice(0, 5).join(", "));
       if (!res.cards) fail(ctx, "カードが描画されていない");
       if (res.empty) console.log(`note ${ctx}: 空表示 ${res.empty} 件`);
       if (shotDir && (theme === "light" ? [1536, 1728].includes(w) : w === 1728)) await page.screenshot({ path: path.join(shotDir, `${theme}-${w}-${r.replace("/", "_")}.png`) });
