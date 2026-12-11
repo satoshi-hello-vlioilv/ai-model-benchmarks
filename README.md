@@ -100,7 +100,7 @@
 ### 評判の記録
 
 ```jsonc
-"reputation": { "asOf": "2026-11-11", "method": "収集方法", "caveats": ["注意点"],
+"reputation": { "asOf": "2026-11-11", "method": "収集方法", "caveats": ["注意点"], "scope": "今回の調査範囲（任意）",
   "themes": [{ "t": "傾向", "d": "説明", "refs": ["モデルID"] }],
   "items": [{ "id": "モデルID", "tone": "pos", "split": [60, 25, 15], "n": 10, "conf": "mid",   // tone = pos/mixed/neg/early、split = [好評, 賛否, 不評]（合計100・不明なら null）
               "praise": ["好評点"], "complain": ["不満点"], "uses": ["用途"], "trend": "推移", "note": "注記（任意）", "srcs": ["出典ID"] }] }
