@@ -97,6 +97,8 @@ for (const theme of ["light", "dark"]) {
         await page.evaluate(([r, k, i]) => { S[k] = i; location.hash = r; render(); }, [route, key, id]);
         const bad = await page.evaluate(() => [...document.querySelectorAll("#view .body > div")].filter(el => el.scrollHeight > el.clientHeight + 2 || el.scrollWidth > el.clientWidth + 2).map(el => el.closest(".card")?.querySelector("h2")?.textContent + ` ${el.scrollHeight}>${el.clientHeight}`));
         checks++; if (bad.length) fail(`${theme} ${w}x${h} #${route}:${id}`, "内容があふれている → " + bad.join(", "));
+        // 値のある指標がないモデルで「0 指標中 0 指標で首位」のように、データがないのに競っている文にならないこと
+        if (route === "models/profile") { const txt = await page.evaluate(() => document.querySelector("#view")?.parentElement?.innerText || document.body.innerText); checks++; if (/(^|\s)0 指標中/.test(txt)) fail(`${theme} ${w}x${h} #${route}:${id}`, "結論文が「0 指標中…」になっている（データなしの文にする）"); }
         if (shotDir && theme === "light" && w === 1536 && ["tb4", "gdpval", "swepro", "claude-opus-5-5", "gemini-4-argon", "gemini4", "grok5"].includes(id)) await page.screenshot({ path: path.join(shotDir, `light-1536-${route.replace("/", "_")}-${id}.png`) });
       }
     }
