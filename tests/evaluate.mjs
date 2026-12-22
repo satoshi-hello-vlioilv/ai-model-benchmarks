@@ -4,6 +4,7 @@ import { chromium } from "playwright";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import path from "node:path";
 import fs from "node:fs";
+import os from "node:os";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const url = pathToFileURL(path.join(root, "index.html")).href;
@@ -12,15 +13,18 @@ if (shotDir) fs.mkdirSync(shotDir, { recursive: true });
 
 // Windows 11 / 125% スケーリングの実効CSSピクセル（2160x1440 → 1728x1152、FHD → 1536x864）を含む
 const VIEWPORTS = [[1536, 864], [1728, 1152], [1920, 1080], [2560, 1440]];
-const ROUTES = ["overview", "models/matrix", "models/profile", "models/reputation", "guide/map", "guide/detail", "future/roadmap", "future/diffusion", "history/timeline", "history/growth", "future/capability", "future/infra", "future/frontier", "future/safety", "bench/index", "bench/agentic", "bench/reason", "bench/work", "bench/computer", "bench/heat", "cost", "speed", "compare", "table", "data", "news/recent", "news/leak", "news/archive", "data/versions"];
+const ROUTES = ["overview", "models/matrix", "models/profile", "models/reputation", "guide/map", "guide/detail", "future/roadmap", "future/diffusion", "history/timeline", "history/growth", "future/capability", "future/infra", "future/frontier", "future/safety", "bench/index", "bench/agentic", "bench/reason", "bench/work", "bench/computer", "bench/heat", "cost", "speed", "compare", "table", "lab/build", "lab/db", "data", "news/recent", "news/leak", "news/archive", "data/versions"];
 
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 const failures = [];
 let checks = 0;
 const fail = (ctx, msg) => failures.push(`${ctx}: ${msg}`);
 
-for (const theme of ["light", "dark"]) {
-  for (const [w, h] of VIEWPORTS) {
+// テーマ×画面サイズの組は互いに独立なので、CPU数に合わせて並行に検査する
+const jobs = ["light", "dark"].flatMap(theme => VIEWPORTS.map(([w, h]) => [theme, w, h]));
+await Promise.all(Array.from({ length: Math.min(jobs.length, Math.max(2, os.availableParallelism())) }, async () => {
+  for (let job; (job = jobs.shift());) {
+    const [theme, w, h] = job;
     const page = await browser.newPage({ viewport: { width: w, height: h } });
     const errors = [];
     page.on("pageerror", e => errors.push(e.message));
@@ -82,7 +86,7 @@ for (const theme of ["light", "dark"]) {
     }
     // 旧世代を含めた最大件数でも収まるか（ベンチ・ヒートマップ・仕様一覧・コスト）
     await page.evaluate(() => { S.f.legacy = true; });
-    for (const r of ["bench/agentic", "bench/heat", "table", "cost", "speed", "models/matrix", "overview"]) {
+    for (const r of ["bench/agentic", "bench/heat", "table", "lab/build", "lab/db", "cost", "speed", "models/matrix", "overview"]) {
       await page.evaluate(h => { location.hash = h; render(); }, r);
       const bad = await page.evaluate(() => [...document.querySelectorAll("#view .body > div, #view .body .chart")].filter(el => getComputedStyle(el).overflow !== "auto" && (el.scrollHeight > el.clientHeight + 2 || el.scrollWidth > el.clientWidth + 2)).map(el => (el.id || el.className) + ` ${el.scrollHeight}>${el.clientHeight}/${el.scrollWidth}>${el.clientWidth}`));
       const amb = await page.evaluate(() => { const o = []; document.querySelectorAll("#view .chart svg").forEach(svg => { const ls = [...svg.querySelectorAll("g.r text.lb")].map(x => x.textContent); const d = ls.filter((x, i) => ls.indexOf(x) !== i); if (d.length) o.push(...d); }); return o; });
@@ -102,6 +106,39 @@ for (const theme of ["light", "dark"]) {
         if (shotDir && theme === "light" && w === 1536 && ["tb4", "gdpval", "swepro", "claude-opus-5-5", "gemini-4-argon", "gemini4", "grok5"].includes(id)) await page.screenshot({ path: path.join(shotDir, `light-1536-${route.replace("/", "_")}-${id}.png`) });
       }
     }
+    // 集計・グラフ：値の組み合わせ × 切り口 × 並べ方 を巡回し、どれも切れ・はみ出し・重なりなく描けること
+    for (const leg of [0, 1]) for (const y of ["bench:aa_index*1", "price:blended*1", "bench:gdpval*1", "bench:tb4*7,price:blended*3", "bench:tb4*1,bench:deepswe*1,bench:aa_index*1,spec:speed*1"]) for (const x of ["model", "provider", "tier", "open", "quarter", "spec:date", "price:blended", "spec:context", "bench:gpqa"]) for (const m of y.includes(",") ? ["mix", "side"] : ["mix"]) {
+      const q = new URLSearchParams({ y, x, m, l: leg, p: 1, s: "open" }).toString();
+      const res = await page.evaluate(q => { Lab.apply(q); S.sub.lab = "build"; S.view = "lab"; render(); const o = [], V = document.querySelector("#view");
+        V.querySelectorAll(".body > div, .chart, .card, .labp, .labt").forEach(e => { if (e.scrollHeight > e.clientHeight + 2 || e.scrollWidth > e.clientWidth + 2) o.push(`切れ ${e.id || e.className} ${e.scrollWidth}>${e.clientWidth}/${e.scrollHeight}>${e.clientHeight}`); });
+        V.querySelectorAll(".chart svg").forEach(s => { const b = s.getBoundingClientRect(), rs = [...s.querySelectorAll("text")].map(t => [t.textContent, t.getBoundingClientRect()]); rs.forEach(([t, r]) => { if (r.left < b.left - 4 || r.right > b.right + 4 || r.bottom > b.bottom + 6) o.push("はみ出し " + t); });
+          rs.forEach(([t, a], i) => rs.slice(i + 1).forEach(([u, c]) => { if (Math.min(a.right, c.right) - Math.max(a.left, c.left) > 2 && Math.min(a.bottom, c.bottom) - Math.max(a.top, c.top) > 3) o.push(`重なり ${t}×${u}`); })); });
+        const ids = [...document.querySelectorAll("[id]")].map(e => e.id); const dup = ids.find((x, i) => ids.indexOf(x) !== i); if (dup) o.push("ID重複 " + dup);
+        { const f = Lab.run().facets[0]; let n = 0, g = 0; do { n += V.querySelectorAll("#labTbl tbody tr").length; const nx = V.querySelector("#labNext"); if (!nx || nx.disabled || V.querySelector("#labPgr").hidden) break; nx.click(); } while (++g < 60); const want = labTable(Lab.run()).all.length; if (n !== want) o.push(`表の全ページの行数 ${n}≠${want}`); }
+        V.querySelectorAll(".card-h .sub, .card-h h2").forEach(e => { if (e.scrollWidth > e.clientWidth + 1) o.push("見出しが切れている " + e.textContent.slice(0, 60)); });
+        if (/NaN|undefined|Infinity/.test(V.textContent + document.querySelector("#subbar").textContent)) o.push("数値でない表示"); const l = document.querySelector("#lead"); if (l.scrollWidth > l.clientWidth + 1) o.push("結論文が切れている"); return o; }, q);
+      checks++; if (res.length) fail(`${theme} ${w}x${h} #lab ${q}`, [...new Set(res)].slice(0, 4).join(", "));
+    }
+    // 集計エンジン：手計算と一致すること（表示の確認ではなく値の確認）
+    if (theme === "light" && w === 1536) {
+      const bad = await page.evaluate(() => { const o = [], eq = (n, a, b) => { if (!(Math.abs(a - b) < 1e-9)) o.push(`${n}: ${a} ≠ ${b}`); }, all = S.D.models, val = (m, b) => m.scores[b]?.v;
+        const raw = Data.seed().models.reduce((n, m) => n + Object.keys(m.scores || {}).length, 0); eq("記録の件数", DB.results(all).length, raw);
+        const an = all.filter(m => m.provider === "anthropic" && val(m, "gpqa") != null).map(m => val(m, "gpqa")).sort((a, b) => a - b), g = (a, p = "anthropic") => Lab.run({ y: [["bench:gpqa", 1]], x: "provider", a }, all).facets[0].rows.find(r => r.m.name === S.D.pv.get(p).label);
+        eq("平均", g("avg").v, an.reduce((a, b) => a + b, 0) / an.length); eq("中央値", g("med").v, an.length % 2 ? an[(an.length - 1) / 2] : (an[an.length / 2 - 1] + an[an.length / 2]) / 2); eq("最良", g("best").v, an[an.length - 1]); eq("件数", g("n").v, an.length); eq("群の全体数", g("med").total, all.filter(m => m.provider === "anthropic").length);
+        const cheap = Lab.run({ y: [["price:blended", 1]], x: "provider", a: "best" }, all).facets[0].rows.find(r => r.m.name === "OpenAI").v; eq("安いほど良い指標の最良", cheap, Math.min(...all.filter(m => m.provider === "openai" && m.blended != null).map(m => m.blended)));
+        const tb = all.map(m => val(m, "tb4")).filter(x => x != null), pr = all.map(m => m.blended).filter(x => x > 0).map(Math.log10), mm = (v, a) => (v - Math.min(...a)) / (Math.max(...a) - Math.min(...a));
+        const q = { y: [["bench:tb4", 7], ["price:blended", 3]], x: "model" }, R = Lab.run(q, all).facets[0], h = R.rows[0].m; eq("合成（7:3）", R.rows[0].v, 70 * mm(val(h, "tb4"), tb) + 30 * (1 - mm(Math.log10(h.blended), pr)));
+        eq("合成は全項目そろったモデルだけ", R.n, all.filter(m => val(m, "tb4") != null && m.blended != null).length);
+        const few = Lab.run({ ...q, c: [{ f: "price:blended", o: "le", v: "5" }] }, all).facets[0]; few.rows.forEach(r => eq(`絞り込みで点数が動かない ${r.m.name}`, r.v, R.rows.find(x => x.m === r.m).v)); if (few.rows.some(r => r.m.blended > 5)) o.push("条件に合わないモデルが混ざる");
+        if (Lab.run({ ...q, p: true }, all).facets[0].rows.some(r => val(r.m, "tb4") == null)) o.push("重みの半分に満たないモデルが出る");
+        const part = Lab.run({ y: [["bench:tb4", 1], ["bench:deepswe", 1]], x: "model", p: true }, all).facets[0].rows, i = part.findIndex(r => r.ref); if (i < 0 || part.slice(i).some(r => !r.ref)) o.push("参考値が順位の中に混ざる");
+        const qs = Lab.sane({ y: [["bench:tb4", 7], ["price:blended", 3]], x: "spec:date", s: "open", p: true, c: [{ f: "name", o: "has", v: "a/b~c &d" }] }), enc = Lab.encode(qs); if (enc.includes("/")) o.push("URLの文字列に / が入る"); Lab.apply(enc); if (JSON.stringify(Lab.sane(S.lab)) !== JSON.stringify(qs)) o.push("URLの往復で組み立てが変わる");
+        const gp = Lab.gaps([{ m: { openWeights: "yes", released: "a" }, x: 1, y: 10 }, { m: { released: "b" }, x: 2, y: 30 }, { m: { openWeights: "yes", released: "c" }, x: 3, y: 25 }, { m: { released: "d" }, x: 4, y: 28 }], { higher: true }); if (JSON.stringify(gp.map(g => [g.x, g.d])) !== "[[2,20],[3,5]]") o.push("オープン／非公開の差の推移 " + JSON.stringify(gp));
+        const junk = Lab.sane({ y: [["bench:nope", 1], "x", ["bench:tb4", 99]], x: "??", a: "zz", c: [{ f: "nope", o: "ge" }, null] }); if (junk.y.length !== 1 || junk.y[0][1] !== 9 || junk.x !== "model" || junk.c.length) o.push("壊れた入力を捨てていない");
+        return o; });
+      checks++; if (bad.length) fail("集計エンジン", bad.join(" / "));
+    }
+    await page.evaluate(() => { S.lab = null; S.f.legacy = false; S.f.open = false; S.f.off = new Set(); store.del("lab"); persistF(); });
     // 操作系：ドロワー・フィルター・比較選択
     if (w === 1728) {
       await page.evaluate(() => { location.hash = "overview"; });
@@ -114,8 +151,9 @@ for (const theme of ["light", "dark"]) {
       await page.click('#view [data-gb="tb4"]'); await page.waitForTimeout(80);
       checks++; if (await page.evaluate(() => location.hash) !== "#guide/detail" || !(await page.evaluate(() => S.guideBench === "tb4"))) fail(`${theme} nav`, "ベンチ解説への遷移が効かない");
       await page.evaluate(() => { location.hash = "models/matrix"; }); await page.waitForTimeout(80);
-      await page.click('#view tr[data-prof="gemini-4-argon"]'); await page.waitForTimeout(80);
-      checks++; if (!(await page.evaluate(() => location.hash === "#models/profile" && S.profile === "gemini-4-argon"))) fail(`${theme} nav`, "プロフィールへの遷移が効かない");
+      const pid = await page.getAttribute("#view tr[data-prof]", "data-prof");   // 特定のモデル名に頼らない（世代交代で一覧から外れても検査が続く）
+      await page.click(`#view tr[data-prof="${pid}"]`); await page.waitForTimeout(80);
+      checks++; if (!(await page.evaluate(id => location.hash === "#models/profile" && S.profile === id, pid))) fail(`${theme} nav`, "プロフィールへの遷移が効かない");
       await page.evaluate(() => { location.hash = "overview"; }); await page.waitForTimeout(80);
       await page.click('[data-prov="anthropic"]');
       checks++; const n = await page.evaluate(() => visible().some(m => m.provider === "anthropic")); if (n) fail(`${theme} filter`, "提供元フィルターが効かない");
@@ -123,6 +161,18 @@ for (const theme of ["light", "dark"]) {
       await page.click("#fLegacy");
       checks++; const leg = await page.evaluate(() => visible().some(m => m.legacy)); if (!leg) fail(`${theme} legacy`, "旧世代表示が効かない");
       await page.click("#fLegacy");
+      // 集計・グラフ：項目を押す → 図・URL・保存に反映／URLから同じ図が開く／データベースの検索・絞り込み・ページ送り
+      await page.keyboard.press("g"); await page.waitForTimeout(80);
+      await page.click('[data-y="bench:aa_index"]'); await page.click('[data-y="bench:tb4"]'); await page.click('[data-y="price:blended"]'); await page.click('[data-x="model"]'); await page.click('[data-fk="w+0"]');
+      checks++; const lb = await page.evaluate(() => ({ q: S.lab, h: location.hash, t: document.querySelector(".labf h2")?.textContent, f: document.activeElement?.dataset?.fk })); if (JSON.stringify(lb.q.y) !== '[["bench:tb4",2],["price:blended",1]]' || !lb.h.startsWith("#lab/build/y=") || !lb.t.includes("合成スコア") || lb.f !== "w+0") fail(`${theme} lab`, "項目の選択が図・URL・フォーカスに反映されない " + JSON.stringify(lb));
+      await page.click("#labAdd"); await page.fill('[data-fk="cv0"]', "2"); await page.press('[data-fk="cv0"]', "Enter"); await page.waitForTimeout(60);
+      checks++; if (!(await page.evaluate(() => Lab.run().pool.length && Lab.run().pool.every(m => m.blended <= 2)))) fail(`${theme} lab`, "条件の絞り込みが効かない");
+      await page.click("#labSave"); await page.click('[data-ps="2"]'); await page.click(".menu summary"); await page.click('[data-sv="0"]'); checks++; if (await page.evaluate(() => S.lab.c.length !== 1 || S.lab.y.length !== 2)) fail(`${theme} lab`, "保存した図が元どおり開かない");
+      for (const [k, ext] of [["csv", ".csv"], ["png", ".png"]]) { await page.click("details.menu:last-child summary"); const [dl] = await Promise.all([page.waitForEvent("download", { timeout: 5000 }).catch(() => null), page.click(`[data-ex="${k}"]`)]); checks++; if (!dl?.suggestedFilename().endsWith(ext)) fail(`${theme} lab`, `${k} の書き出しができない`); else if (shotDir) await dl.saveAs(path.join(shotDir, `export-${theme}${ext}`)); }
+      await page.evaluate(() => { location.hash = "lab/db"; }); await page.waitForTimeout(80); await page.click('[data-b="tb4"]'); const n0 = parseInt(await page.textContent("#dbN")); await page.fill("#dbQ", "gemini");
+      checks++; if (await page.evaluate(n0 => { const r = [...document.querySelectorAll("#dbW tbody tr")], n = parseInt(document.querySelector("#dbN").textContent); return !(n > 0 && n < n0) || r.some(x => x.cells[3]?.textContent !== "TB 4.0"); }, n0)) fail(`${theme} db`, "データベースの絞り込み・検索が効かない");
+      await page.evaluate(() => { S.db = { bench: null, text: "", key: "released", dir: -1, page: 0, sel: null }; S.f.legacy = true; render(); }); await page.click("#dbNext"); checks++; if (!(await page.textContent("#dbPg")).startsWith("2 /")) fail(`${theme} db`, "ページ送りが効かない");
+      await page.evaluate(() => { S.f.legacy = false; S.lab = null; S.labSaved = []; persistF(); store.del("lab"); store.del("labSaved"); location.hash = "overview"; }); await page.waitForTimeout(80);
       // 取り込み（マージ）
       checks++;
       const before = await page.evaluate(() => S.D.models.length);
@@ -134,7 +184,7 @@ for (const theme of ["light", "dark"]) {
     checks++; if (errors.length) fail(`${theme} ${w}x${h}`, "JSエラー → " + [...new Set(errors)].join(" | "));
     await page.close();
   }
-}
+}));
 await browser.close();
 console.log(`\n${checks} checks, ${failures.length} failures`);
 failures.forEach(f => console.log("  ✕ " + f));

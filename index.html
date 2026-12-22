@@ -152,9 +152,10 @@ svg .lb2, svg .ax, svg .halo, svg .vl, svg .lb{paint-order:stroke;stroke:var(--s
 .base{stroke:var(--axis);stroke-width:1}
 .hit{fill:transparent;cursor:pointer}
 .hit:hover + .mk, .mk:hover{filter:brightness(1.08)}
-[data-m]{cursor:pointer}
+[data-m]:not([data-m=""]){cursor:pointer}
 .row-hover{fill:var(--surface-2);opacity:0}
 g.r:hover .row-hover{opacity:1}
+.row-hover.hl{fill:var(--surface-3);opacity:1}
 
 /* ============================== KPI / lists ============================== */
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
@@ -643,9 +644,9 @@ button.info:hover{border-color:var(--ink);color:var(--text)}
 /* 版の推移：横軸＝公開日 */
 .vbars{position:relative;height:172px;margin:0 2px}
 .vbase{position:absolute;left:0;right:0;bottom:21px;height:1.5px;background:var(--axis)}
-.vg{position:absolute;top:0;bottom:0;display:flex;gap:4px;padding-bottom:22px}
+.vg{position:absolute;top:0;bottom:0;display:flex;gap:2px;padding-bottom:22px}
 .vgd{position:absolute;left:0;right:0;bottom:2px;text-align:center;font-size:11px;color:var(--text-2);white-space:nowrap}
-.vb{width:46px;border:0;background:none;display:grid;grid-template-rows:auto auto auto 1fr;justify-items:center;gap:2px;padding:3px 0 0;border-radius:7px 7px 0 0;color:var(--text-2);cursor:pointer}
+.vb{border:0;background:none;display:grid;grid-template-rows:auto auto auto 1fr;justify-items:center;gap:2px;padding:3px 0 0;border-radius:7px 7px 0 0;color:var(--text-2);cursor:pointer}
 .vb > b{font-size:11px;font-weight:650;color:var(--text);white-space:nowrap}
 .vb:hover{background:var(--surface-2)}
 .vb[aria-pressed="true"]{background:var(--surface-2);box-shadow:inset 0 0 0 1.5px var(--ink)}
@@ -695,6 +696,85 @@ button.info:hover{border-color:var(--ink);color:var(--text)}
 /* 提供元フィルターが効かない画面：薄く表示し、対象外であることを文字で示す */
 .filters.na > *:not(.nanote){display:none}
 .nanote{font-size:11.5px;color:var(--text-2);white-space:nowrap;margin-left:4px}
+/* ============================== 集計・グラフ ============================== */
+.labp{position:absolute;inset:0;display:flex;flex-direction:column;gap:14px;overflow:hidden}
+.labp.tight{gap:8px}
+.ls{display:grid;gap:6px}
+.labp.tight .ls{gap:4px}
+.ls + .ls{border-top:1px solid var(--border);padding-top:10px}
+.labp.tight .ls + .ls{padding-top:7px}
+.ls h3{margin:0;font-size:12.5px;font-weight:650;display:flex;align-items:center;gap:7px}
+.ls h3 b{width:17px;height:17px;border-radius:50%;background:var(--ink);color:var(--ink-text);font-size:11px;line-height:17px;text-align:center;flex:none}
+.ls h3 span{margin-left:auto;font-size:11px;font-weight:400;color:var(--muted)}
+.pks{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.lgl{font-size:11px;color:var(--muted);white-space:nowrap;margin-right:2px}
+.pk{height:24px;padding:0 8px;border-radius:6px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-size:11.5px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.pk:hover:not(:disabled){background:var(--surface-2);border-color:var(--muted)}
+.pk .num{color:var(--muted);font-size:10.5px}
+.pk.zero{border-style:dashed;color:var(--muted)}
+.pk[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--ink-text)}
+.pk[aria-pressed="true"] .num{color:inherit}
+.pk:disabled{cursor:not-allowed;color:var(--muted);background:var(--surface-2);border-color:var(--border)}
+.pk i,.lw i:not(.wb i){font-style:normal;font-weight:700;font-size:10.5px;width:14px;height:14px;line-height:14px;text-align:center;border-radius:50%;background:var(--ink-text);color:var(--ink);flex:none}
+.lw .wn i{background:var(--ink);color:var(--ink-text)}
+.labp.tight .pk{height:22px;padding:0 6px;gap:4px}
+.seg{display:flex;padding:2px;gap:2px;background:var(--surface-2);border-radius:7px}
+.seg button{flex:1;border:0;background:none;border-radius:5px;height:23px;font-size:11.5px;color:var(--text-2);white-space:nowrap;padding:0 6px}
+.seg button:hover{color:var(--text)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--text);font-weight:650;box-shadow:0 0 0 1px var(--border-strong)}
+.lw{display:grid;gap:3px}
+.lw > div{display:grid;grid-template-columns:112px 20px minmax(0,1fr) 20px 34px;gap:6px;align-items:center;font-size:11.5px}
+.lw .wn{display:flex;gap:5px;align-items:center;white-space:nowrap}
+.lw .num{text-align:right}
+.lw button,.xb{width:20px;height:20px;padding:0;border:1px solid var(--border-strong);border-radius:5px;background:var(--surface);font-size:12px;line-height:1;color:var(--text)}
+.lw button:hover:not(:disabled),.xb:hover{background:var(--surface-2)}
+.lw button:disabled{color:var(--muted);border-color:var(--border);cursor:not-allowed}
+.xb{border:0;color:var(--text-2);font-size:11px}
+.lx{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--text-2)}
+.lx .select{flex:1;min-width:0}
+.lx.on{color:var(--text);font-weight:600}
+.lx.on .select{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.lc{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 62px 20px;gap:5px;align-items:center;font-size:11.5px}
+.lc .select,.lc .input{height:26px;padding:0 5px;min-width:0;width:100%;font-size:11.5px}
+.lchk{font-size:11.5px;gap:6px;flex-wrap:nowrap;cursor:pointer}
+.lchk input{margin:0;accent-color:var(--ink)}
+.go.add{justify-self:start}.go.add::after{content:" ＋"}
+.labr{display:grid;grid-template-rows:auto minmax(0,1.75fr) minmax(0,1fr);gap:10px;min-height:0;min-width:0}
+.labt{display:flex;align-items:center;gap:8px;min-width:0}
+.lps{display:flex;gap:6px;flex:1;min-width:0;overflow:hidden}
+.lps .pk{height:26px;border-radius:13px;padding:0 11px;flex:none}
+.labf{display:grid;gap:12px;min-height:0;grid-auto-rows:minmax(0,1fr)}
+.btn.sm,.input.sm{height:26px;font-size:12px;padding:0 10px}
+.menu{position:relative;flex:none}
+.menu summary{list-style:none;cursor:pointer}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary::after{content:"▾";color:var(--muted);font-size:11px}
+.menu > div{position:absolute;right:0;top:30px;z-index:5;background:var(--surface);border:1px solid var(--border-strong);border-radius:8px;box-shadow:var(--shadow);padding:5px;display:grid;gap:1px;min-width:220px}
+.menu > div button:not(.xb){border:0;background:none;text-align:left;padding:6px 9px;border-radius:6px;font-size:12px;white-space:nowrap}
+.menu > div button:hover{background:var(--surface-2)}
+.menu > div > span{display:grid;grid-template-columns:1fr 24px;align-items:center}
+.tag2{font-size:10.5px;color:var(--text-2);border:1px dashed var(--muted);border-radius:4px;padding:0 4px;margin-left:4px}
+.fixes{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:10px}
+.labf.lk g.r{opacity:.3}.labf.lk g.r.same{opacity:1}
+.labr.solo{grid-template-rows:auto minmax(0,1fr)}
+#labTbl td[title]{cursor:help}
+.labp.roomy{gap:20px}.labp.roomy .ls{gap:10px}.labp.roomy .ls + .ls{padding-top:18px}
+.labp.roomy .pks{gap:7px}.labp.roomy .pk{height:29px;padding:0 10px;font-size:12px}.labp.roomy .seg button{height:28px;font-size:12px}.labp.roomy .lw{gap:9px}
+.dbl{position:absolute;inset:0;display:flex;flex-direction:column;gap:2px;overflow:hidden}
+.dbl .sec-h{margin:7px 0 1px}
+.dbi{display:grid;grid-template-columns:104px 30px minmax(0,1fr);gap:8px;align-items:center;border:0;background:none;text-align:left;padding:0 8px;height:27px;border-radius:7px;font-size:12px;white-space:nowrap;flex:0 1 27px;min-height:20px}
+.dbi:hover{background:var(--surface-2)}
+.dbi[aria-pressed="true"]{background:var(--surface-3);font-weight:650}
+.dbi b{text-align:right}
+.dbt td{overflow:hidden}
+.dbt tr.on td{box-shadow:inset 0 1px var(--ink),inset 0 -1px var(--ink)}
+.dbt tbody tr{cursor:pointer}
+.dbt .more{text-decoration:underline dotted;text-underline-offset:3px}
+.dbf{display:flex;align-items:center;gap:14px;border-top:1px solid var(--border);margin-top:6px;padding-top:8px;font-size:11.5px;color:var(--text-2)}
+.dbf > div:first-child{flex:1;min-width:0}
+.dbf b{color:var(--text)}
+.pgr[hidden]{visibility:hidden}.pgr button:disabled{color:var(--muted);border-color:var(--border);opacity:.45;cursor:default}
+.pgr{display:flex;align-items:center;gap:8px;flex:none;font-size:11.5px;color:var(--text-2)}
 @media (max-width:1700px){ .top-right .xl{display:none} .filters .lbl{display:none} .chip{padding:0 7px;font-size:11.5px} .filters{gap:4px} }
 @media (max-width:1280px){ .nav-item small{display:none} }
 </style>
@@ -733,7 +813,7 @@ button.info:hover{border-color:var(--ink);color:var(--text)}
 <script type="application/json" id="seed">
 {
   "schema": 1,
-  "meta": {"title": "主要AIモデル比較", "asOf": "2026-12-22", "version": "1.7.0", "repo": "https://github.com/satoshi-hello-vlioilv/ai-model-benchmarks", "maintainer": "", "notes": ["数値は各社発表値および第三者集計（Artificial Analysis、llm-stats、Vellum 等）を2026-12-22時点で収集したもの。", "同じベンチマークでも推論努力（effort）や実行環境（harness）で数値が変わる。値ごとの注記・出典を確認のこと。", "未公表・条件不一致の値は空欄（—）とし、推測で補完していない。"]},
+  "meta": {"title": "主要AIモデル比較", "asOf": "2026-12-22", "version": "1.8.0", "repo": "https://github.com/satoshi-hello-vlioilv/ai-model-benchmarks", "maintainer": "", "notes": ["数値は各社発表値および第三者集計（Artificial Analysis、llm-stats、Vellum 等）を2026-12-22時点で収集したもの。", "同じベンチマークでも推論努力（effort）や実行環境（harness）で数値が変わる。値ごとの注記・出典を確認のこと。", "未公表・条件不一致の値は空欄（—）とし、推測で補完していない。"]},
   "categories": [
     {"id": "index", "label": "総合指数", "short": "総合指数", "desc": "複数評価を合成した第三者指数"},
     {"id": "agentic", "label": "コード・自律", "short": "コード・自律", "desc": "コーディングとエージェント（端末操作・リポジトリ改修など長時間の自律作業）"},
@@ -1431,7 +1511,7 @@ button.info:hover{border-color:var(--ink);color:var(--text)}
     {"id": "gpt-6-3-astra", "name": "GPT-6.3 Astra", "provider": "openai", "released": "2026-12-11", "tier": "フラッグシップ", "openWeights": "no", "context": 1050000, "maxOutput": 128000, "price": {"input": 8, "output": 40, "cachedInput": 0.4, "note": "GPT-6.2 Astraから据え置き。入力272K超は入力$16・出力$60（キャッシュ$0.80）（OpenAIのモデルページ）"}, "scores": {"aa_index": {"v": 61, "src": "aav51", "note": "v5.1・max（medium 54・low 39）"}}, "notes": "12/11発表（API名 gpt-6.3-astra）。ChatGPT（Plus・Pro・Business・Edu・Enterprise）とCodexで順次提供。OpenAI初の音声・映像の直接入力（Responses API・Agents API）と、1問に最長24時間かけるPersistentモード（数学の研究問題で78.5%、max effortは67.3%：OpenAI発表値）。Plus・Pro・Businessの利用上限は6.2 Astraの3倍。サイバーの危険度区分は6.2と同じ「Critical」。Terminal-Bench 4.1はOpenAI表で67.3%（Opus 5.5・Fable 5.2は65.8%、Gemini 4 Neonは61.2%）、Vals AIの別の実行環境では71.72%で首位（同66.16%）。異なる環境の値で直接比べられず、4.1は本ダッシュボードの指標にないため値欄には入れていない。文脈1.05M・最大出力128K・知識の締切2026年5月18日・推論努力5段階（low〜max）はOpenAIのモデルページで確認（12/21）。評判は発売直後のため未収録。", "sources": ["g63oa", "g63vb", "g63mr", "g63th", "g63fo", "g63vals", "aav51", "g63api", "aachg"], "summary": "同価格で音声・映像入力と24時間モードを追加した新旗艦", "strengths": ["AA指数（v5.1）61で3位。Fable 5.2より1タスク約4分の1の費用（AA）", "$8/$40でGPT-6.2 Astraと同額のまま、音声・映像を直接理解できる", "Persistentモードで1問に最長24時間（数学の研究問題78.5%、OpenAI発表値）", "Terminal-Bench 4.1でOpenAI表・Vals AIとも首位（実行環境が異なり値は別）"], "cautions": ["AA指数はOpus 5.6（65）・Fable 5.2（62）に次ぐ3位", "前モデルGPT-6.2 Astraは使いにくさへの不満が多く、6.3での改善は評判の蓄積を待つ"], "bestFor": ["長時間のコーディング・エージェント作業", "音声・映像を含む入力の処理", "難問の推論・研究"]},
     {"id": "gpt-6-2-astra", "name": "GPT-6.2 Astra", "provider": "openai", "released": "2026-11-17", "tier": "フラッグシップ", "legacy": true, "openWeights": "no", "context": 1050000, "maxOutput": 128000, "price": {"input": 8, "output": 40, "cachedInput": 0.4, "note": "GPT-6 Astraより20%安い。入力272K超は入力2倍・出力1.5倍（二次情報）"}, "scores": {}, "notes": "11/17にSolと同時発表（API名 gpt-6.2-astra）。公開見送りとなったGPT-6.1の約7週間後の後継。文脈長・最大出力は二次情報。ARC-AGI-3は専用の実行環境で100%、標準環境では70.31%（Fable 5.2は81.17%）と報道されているが未確認。 旧AA指数（v5.0.x）は62。v5.1の値は未確認のため空欄。", "sources": ["g62oa", "g62mt", "g62tc", "g62dc", "aa-astra62", "arc62"], "summary": "GPT-6.3 Astraの旧版。旧AA指数62で2位だったが、使いにくさへの不満が多かった", "strengths": ["旧AA指数（v5.0.1）62でFable 5.2に次ぐ2位", "$8/$40でGPT-6 Astraより20%安く、1タスク当たりの費用はFable 5.2の約1/6（AA計測の報道）", "3D・Three.js・Blenderの制作に強いとの評価"], "cautions": ["既知の問題を伏せた割合が22.28%（GPT-6 Astraは11.09%。システムカードの記載を報じたもの）", "途中で止まる・説明が読みにくいとの声が多い（評判を参照）", "ARC-AGI-3の100%は専用の実行環境での値で、未確認"], "bestFor": ["難問の推論・研究", "高難度のコーディング"]},
     {"id": "gpt-6-2-sol", "name": "GPT-6.2 Sol", "provider": "openai", "released": "2026-11-17", "tier": "バランス", "openWeights": "no", "context": 1050000, "maxOutput": 128000, "price": {"input": 2, "output": 10, "cachedInput": 0.1, "note": "GPT-6.1 Solと同じ単価"}, "scores": {"aa_index": {"v": 54, "src": "aav51", "note": "v5.1・max"}}, "notes": "11/17にAstraと同時発表（API名 gpt-6.2-sol、ChatGPTにも提供）。文脈は合計1.05M（入力最大922K・出力最大128K、OpenAIの仕様ページ）。ChatGPTでの提供日は11/23とする集計もある。報道の「AA指数57.3」はAAの表示（57）と異なるため57を採用。 旧AA指数（v5.0.x）は57。", "sources": ["g62oa", "g62mt", "g62tc", "sol62doc", "aa-sol62", "aav51"], "summary": "Astraに迫る性能を約1/5のコストで狙うバランス型", "strengths": ["AA指数（v5.1）54をAstraの約1/4の単価で", "FrontierCode 2.0でAstraとの差0.5pt以内（OpenAI発表・max）", "$2/$10、キャッシュ入力$0.10"], "cautions": ["元の資料にない内容を足す・作り込みすぎるとの声", "ChatGPTでの提供日は11/17と11/23で報道が分かれる"], "bestFor": ["業務自動化の大量処理", "コスト重視の本番運用"]},
-    {"id": "gemini-4-neon", "name": "Gemini 4 Neon", "provider": "google", "released": "2026-11-18", "tier": "バランス", "openWeights": "no", "context": 1000000, "maxOutput": null, "price": {"input": 3, "output": 15, "note": "二次情報。12/1以降のCarbon（$4/$20）より25%安い"}, "scores": {"aa_index": {"v": 59, "src": "aav51", "note": "v5.1・xhigh"}}, "notes": "11/18にGoogleが発表（公式記事あり）。Google AI Studio・有料のGemini API・Antigravity・Geminiアプリ（Pro/Ultra）で提供。思考レベルを4段階で設定可能。無料枠なし。価格・文脈長はGoogleのページで確認できず二次情報。アプリの深い分析枠でArgonと置き換わった。 旧AA指数（v5.0.x）は61。", "sources": ["neon-g", "neon1", "neon2", "neon3", "neon-aa", "aav51"], "summary": "AA指数59でSonnet 5.6と並ぶ。Carbonを上回る知能を$3/$15で（価格は二次情報）", "strengths": ["AA指数（v5.1）59でSonnet 5.6と並び、Carbon（55）を上回る", "$3/$15で12/1以降のCarbon・Argon（$4/$20）より安い", "1タスク当たり$6.44（AA計測）"], "cautions": ["Google公式の発表を確認できていない（価格・文脈長は二次情報）", "第三者の測定値は未収録", "無料枠なし"], "bestFor": ["Carbonより安く試したい業務利用", "思考量を調整したい用途"]},
+    {"id": "gemini-4-neon", "name": "Gemini 4 Neon", "provider": "google", "released": "2026-11-18", "tier": "バランス", "openWeights": "no", "context": 1000000, "maxOutput": null, "price": {"input": 3, "output": 15, "note": "二次情報。12/1以降のCarbon（$4/$20）より25%安い"}, "scores": {"aa_index": {"v": 59, "src": "aav51", "note": "v5.1・xhigh"}}, "notes": "11/18にGoogleが発表（公式記事あり）。Google AI Studio・有料のGemini API・Antigravity・Geminiアプリ（Pro/Ultra）で提供。思考レベルを4段階で設定可能。無料枠なし。価格・文脈長はGoogleのページで確認できず二次情報。アプリの深い分析枠でArgonと置き換わった。 旧AA指数（v5.0.x）は61。", "sources": ["neon-g", "neon1", "neon2", "neon3", "neon-aa", "aav51"], "summary": "AA指数59でSonnet 5.6と並ぶ。価格は$3/$15（二次情報）", "strengths": ["AA指数（v5.1）59でSonnet 5.6と並び、Carbon（55）を上回る", "$3/$15で12/1以降のCarbon・Argon（$4/$20）より安い", "1タスク当たり$6.44（AA計測）"], "cautions": ["Google公式の発表を確認できていない（価格・文脈長は二次情報）", "第三者の測定値は未収録", "無料枠なし"], "bestFor": ["Carbonより安く試したい業務利用", "思考量を調整したい用途"]},
     {"id": "gemini-4-hydrogen", "name": "Gemini 4 Hydrogen", "provider": "google", "released": "2026-11-12", "tier": "軽量", "openWeights": "no", "context": null, "maxOutput": null, "price": {"input": 1.5, "output": 7.5, "note": "二次情報（Gemini APIのリリースノートを引用した報道）"}, "scores": {"aa_index": {"v": 50, "src": "aav51", "note": "v5.1・xhigh"}}, "notes": "Gemini 4世代の軽量版。モデルID gemini-4-hydrogen で11/12に一般提供と複数の二次情報が報じる（Googleのページは未確認）。Gemini 3.8 Flashの後継と位置づけられる。 12/18に後継のGemini Heliumが同じ価格で出た（Hydrogenの提供終了日は未発表）。", "sources": ["hyd1", "hyd2", "hydsku", "aav51"], "summary": "Gemini Heliumの旧版。Gemini 4の軽量版（$1.50/$7.50、二次情報）", "strengths": ["Gemini 4世代で最も安い（$1.50/$7.50）"], "cautions": ["Googleの発表ページを確認できていない", "12/18に後継のGemini Helium（同額）が出た"], "bestFor": ["大量の軽い処理", "コスト重視の振り分け"], "legacy": true},
     {"id": "qwen4-max", "name": "Qwen4-Max", "provider": "alibaba", "released": "2026-11-16", "tier": "フラッグシップ", "openWeights": "no", "context": null, "maxOutput": null, "price": {"input": 1.5, "output": 4.5, "note": "最も安い価格帯（入力長で段階料金）"}, "scores": {"aa_index": {"v": 39, "src": "aarel", "note": "v5.1"}}, "notes": "Alibabaの最上位。11/11の限定プレビューを経て11/16に有料APIで提供（公式発表）。重みは非公開。小型のオープンモデルは「近日」とされ日付未定。", "sources": ["qwen4max", "qwen4p", "aarel"], "summary": "Qwen 4世代の最上位。API専用で$1.50/$4.50から", "strengths": ["$1.50/$4.50からと最上位級では安い", "AA指数（v5.1）39で、価格帯の近いGLM-5.4（37）を上回る"], "cautions": ["ベンチ値は第三者の測定がまだない", "重みは非公開（前世代のMaxと同じ）"], "bestFor": ["中国語を含む業務", "コスト重視の上位モデル"]},
     {"id": "inkling-2-mini", "name": "Inkling 2 Mini", "provider": "thinking", "released": "2026-11-20", "tier": "軽量", "openWeights": "yes", "license": "Apache-2.0と報道（公式記事では未確認）", "params": "264億（活性34億）MoE", "context": null, "maxOutput": null, "price": {}, "scores": {"aa_index": {"v": 19, "src": "aarel", "note": "v5.1"}}, "notes": "Thinking Machines Labの小型版で、Hugging Faceで重みを公開（公式記事）。中間層を1トークンにつき3回通すループ型。主にNVFP4で約20GB。API価格（$0.15/$0.50など）と文脈1Mは集計サイトの値で、公式は未確認のため空欄。", "sources": ["inkmini-tm", "inkmini", "aarel"], "summary": "約20GBで動く小型のオープンモデル", "strengths": ["重みを公開（約20GB、手元のGPUで動かせる規模）", "ループ型で小さいわりに賢いと説明"], "cautions": ["API価格・文脈長は公式未確認", "第三者の測定値は未収録"], "bestFor": ["手元での実行", "研究・微調整"]},
@@ -1642,7 +1722,8 @@ button.info:hover{border-color:var(--ink);color:var(--text)}
     {"version": "1.6.5", "date": "2026-12-12 10:30", "type": "patch", "pr": 17, "asOf": "2026-12-12", "title": "GPT-6.3 Astraの追加", "summary": "12/11発表のGPT-6.3 Astraを、確度の高い情報（価格・提供日・機能）に絞って追加。ベンチ値は実行環境が異なるため値欄に入れず、注記にとどめた。", "snapshot": {"models": 58, "legacy": 20, "bench": 14, "upcoming": 11, "news": 118}, "changes": [{"k": "add", "t": "GPT-6.3 Astraを追加。価格$8/$40は6.2と同額。文脈長・最大出力・第三者指数は未確認のため空欄", "refs": ["m:gpt-6-3-astra"]}, {"k": "retire", "t": "同じ階層の前世代GPT-6.2 Astraを旧世代へ", "refs": ["m:gpt-6-2-astra"]}, {"k": "update", "t": "見通しの「GPT-6.x（音声・動画入力の追加版）」は、予想どおり6.3 Astraで実現したため削除"}, {"k": "news", "t": "ニュース 1件を記録（OpenAI公式発表と複数の報道が一致）", "refs": ["n:n-gpt63"]}, {"k": "fix", "t": "直接読めた公式ページはなく、検索結果の要約に基づく。Terminal-Bench 4.1の値はOpenAI表とVals AIで実行環境が違うため併記のみ。評判は発売直後で声が少なく追加していない"}]},
     {"version": "1.6.6", "date": "2026-12-21 20:42", "type": "patch", "pr": 18, "asOf": "2026-12-21", "title": "データ更新（12/21）・総合指数をv5.1へ", "summary": "12/12以降に出たモデルを追加し、Artificial Analysisの総合指数のv5.1改訂（12/18）に合わせて全モデルの値を差し替えた。確認できない値は空欄のまま。", "snapshot": {"models": 63, "legacy": 23, "bench": 14, "upcoming": 10, "news": 123}, "changes": [{"k": "add", "t": "5モデルを追加（Gemini Helium、Mistral 5 Flash・Nano、GLM-5.4、Qwen4-35B-A3B）", "refs": ["m:gemini-helium", "m:mistral-5-flash", "m:mistral-5-nano", "m:glm-5-4", "m:qwen4-35b-a3b"]}, {"k": "update", "t": "総合指数（AA指数）をv5.0.xからv5.1へ移行。v5.1の値がない7モデルは空欄にし、旧値は注記に残した", "refs": ["m:claude-fable-5-2", "m:gpt-6-3-astra", "m:gemini-4-neon"]}, {"k": "update", "t": "GPT-6.3 Astraの文脈長1.05M・最大出力128K・長文の価格をOpenAIのモデルページで確認して追加", "refs": ["m:gpt-6-3-astra"]}, {"k": "update", "t": "DeepSeek V4.1 Flashを1214版に、Muse Emberを1.1（約30%値下げ）に更新", "refs": ["m:deepseek-v4-1-flash", "m:muse-ember"]}, {"k": "retire", "t": "12/15に提供終了したGemini 4 Argon、後継の出たGemini 4 Hydrogen・GLM-5.3を旧世代へ", "refs": ["m:gemini-4-argon", "m:gemini-4-hydrogen", "m:glm-5-3"]}, {"k": "update", "t": "見通しを更新（Qwen 4のオープンモデル、DeepSeek V4.1 Pro、MiniMax M4の重み）。GLM-5.4のAPI提供は実現したため削除", "refs": ["u:qwen4", "u:dsv41pro", "u:mm4open"]}, {"k": "news", "t": "ニュース 5件を記録（DeepSeek 1214、Mistral 5、Gemini Helium、AA指数v5.1、Argonの提供終了）", "refs": ["n:n-ds1214", "n:n-mistral5", "n:n-helium", "n:n-aav51", "n:n-argon-end"]}, {"k": "fix", "t": "Gemini 4 ArgonとHeliumのモデルIDは、Googleのリリースノートが古い版しか読めず、ノートを集めたサイトに基づく。GLM-5.4のUSD価格と重みの公開、MiniMax M4の重みの公開は未確認。評判（SNS）は今回更新していない"}]},
     {"version": "1.6.7", "date": "2026-12-22 13:48", "type": "patch", "pr": 19, "asOf": "2026-12-22", "title": "Claude Opus 5.6・Sonnet 5.6の追加", "summary": "12/21発表のOpus 5.6・Sonnet 5.6を、Anthropicの発表・モデル一覧とArtificial Analysisの計測で確かめて追加。Opus 5.6がAA指数65で首位に。", "snapshot": {"models": 65, "legacy": 25, "bench": 14, "upcoming": 10, "news": 124}, "changes": [{"k": "add", "t": "Claude Opus 5.6（AA指数65・首位）とSonnet 5.6（59）を追加。価格・文脈1M・最大出力128Kは公式で確認", "refs": ["m:claude-opus-5-6", "m:claude-sonnet-5-6"]}, {"k": "retire", "t": "前世代のOpus 5.5・Sonnet 5.5を旧世代へ（提供は継続）。Sonnet 5.5の文脈長・最大出力を公式の一覧で埋めた", "refs": ["m:claude-opus-5-5", "m:claude-sonnet-5-5"]}, {"k": "fix", "t": "Sonnet 5.5のキャッシュ読み出し単価を$0.20から$0.10に訂正（Anthropicの価格表）", "refs": ["m:claude-sonnet-5-5"]}, {"k": "update", "t": "総合指数の順位の記述を更新（Fable 5.2は2位、GPT-6.3 Astraは3位、Gemini 4 NeonはSonnet 5.6と並ぶ）", "refs": ["m:claude-fable-5-2", "m:gpt-6-3-astra", "m:gemini-4-neon"]}, {"k": "news", "t": "ニュース 1件を記録（Anthropic公式発表とAAの計測で確認）", "refs": ["n:n-claude56"]}, {"k": "fix", "t": "Anthropic発表のベンチ値の多く（Terminal-Bench 4.1、FrontierCode 2.0、HLE-Diamondなど）は本表の指標と版が違うため注記のみ。出力速度はAAで未計測のため空欄。評判は発売直後で声が少なく追加していない"}]},
-    {"version": "1.7.0", "date": "2026-12-22 14:12", "type": "minor", "pr": 20, "asOf": "2026-12-22", "title": "GPT・Claude・Geminiの旧モデル32件を追加", "summary": "2024年以降の主なGPT・Claude・Geminiの旧モデルを、各社の公式ページで確かめた値だけで旧世代として追加。系譜図は直近1年に絞り、それより前の件数を示すようにした。", "snapshot": {"models": 97, "legacy": 57, "bench": 14, "upcoming": 10, "news": 124}, "changes": [{"k": "add", "t": "OpenAIの旧モデル12件（GPT-4o、o1、GPT-4.1、o3、o4-mini、gpt-oss-120b、GPT-5、GPT-5 mini、GPT-5.1、GPT-5.2、GPT-5.3-Codex、GPT-5.4）", "refs": ["m:gpt-4o", "m:o1", "m:gpt-4-1", "m:o3", "m:o4-mini", "m:gpt-oss-120b", "m:gpt-5", "m:gpt-5-mini", "m:gpt-5-1", "m:gpt-5-2", "m:gpt-5-3-codex", "m:gpt-5-4"]}, {"k": "add", "t": "Anthropicの旧モデル11件（Claude 3.5 Sonnet〜Opus 4.7）", "refs": ["m:claude-3-5-sonnet", "m:claude-3-7-sonnet", "m:claude-opus-4", "m:claude-sonnet-4", "m:claude-opus-4-1", "m:claude-sonnet-4-5", "m:claude-haiku-4-5", "m:claude-opus-4-5", "m:claude-opus-4-6", "m:claude-sonnet-4-6", "m:claude-opus-4-7"]}, {"k": "add", "t": "Googleの旧モデル9件（Gemini 1.5 Pro〜3.7 Flash）", "refs": ["m:gemini-1-5-pro", "m:gemini-2-0-flash", "m:gemini-2-5-pro", "m:gemini-2-5-flash", "m:gemini-3-pro", "m:gemini-3-flash", "m:gemini-3-5-flash", "m:gemini-3-6-flash", "m:gemini-3-7-flash"]}, {"k": "feature", "t": "系譜図（次世代・動向）は基準日から1年より前の旧モデルを省き、省いた件数を副題に示すようにした（時間軸が2024年まで延びて最近の点が潰れるのを防ぐ）"}, {"k": "fix", "t": "値は各社の発表・モデルページ・価格表・システムカード（技術報告）で確かめたものだけ。AA指数（v5.1）は旧モデルには計測がなく全件空欄。価格は現在の一覧価格（発表時と違うものは注記）"}]}
+    {"version": "1.7.0", "date": "2026-12-22 14:12", "type": "minor", "pr": 20, "asOf": "2026-12-22", "title": "GPT・Claude・Geminiの旧モデル32件を追加", "summary": "2024年以降の主なGPT・Claude・Geminiの旧モデルを、各社の公式ページで確かめた値だけで旧世代として追加。系譜図は直近1年に絞り、それより前の件数を示すようにした。", "snapshot": {"models": 97, "legacy": 57, "bench": 14, "upcoming": 10, "news": 124}, "changes": [{"k": "add", "t": "OpenAIの旧モデル12件（GPT-4o、o1、GPT-4.1、o3、o4-mini、gpt-oss-120b、GPT-5、GPT-5 mini、GPT-5.1、GPT-5.2、GPT-5.3-Codex、GPT-5.4）", "refs": ["m:gpt-4o", "m:o1", "m:gpt-4-1", "m:o3", "m:o4-mini", "m:gpt-oss-120b", "m:gpt-5", "m:gpt-5-mini", "m:gpt-5-1", "m:gpt-5-2", "m:gpt-5-3-codex", "m:gpt-5-4"]}, {"k": "add", "t": "Anthropicの旧モデル11件（Claude 3.5 Sonnet〜Opus 4.7）", "refs": ["m:claude-3-5-sonnet", "m:claude-3-7-sonnet", "m:claude-opus-4", "m:claude-sonnet-4", "m:claude-opus-4-1", "m:claude-sonnet-4-5", "m:claude-haiku-4-5", "m:claude-opus-4-5", "m:claude-opus-4-6", "m:claude-sonnet-4-6", "m:claude-opus-4-7"]}, {"k": "add", "t": "Googleの旧モデル9件（Gemini 1.5 Pro〜3.7 Flash）", "refs": ["m:gemini-1-5-pro", "m:gemini-2-0-flash", "m:gemini-2-5-pro", "m:gemini-2-5-flash", "m:gemini-3-pro", "m:gemini-3-flash", "m:gemini-3-5-flash", "m:gemini-3-6-flash", "m:gemini-3-7-flash"]}, {"k": "feature", "t": "系譜図（次世代・動向）は基準日から1年より前の旧モデルを省き、省いた件数を副題に示すようにした（時間軸が2024年まで延びて最近の点が潰れるのを防ぐ）"}, {"k": "fix", "t": "値は各社の発表・モデルページ・価格表・システムカード（技術報告）で確かめたものだけ。AA指数（v5.1）は旧モデルには計測がなく全件空欄。価格は現在の一覧価格（発表時と違うものは注記）"}]},
+    {"version": "1.8.0", "date": "2026-12-23 00:47", "type": "minor", "pr": 21, "asOf": "2026-12-22", "title": "集計・グラフ画面を追加", "summary": "全ベンチの記録をデータベースとして一覧できるようにし、項目を選んで組み合わせて集計・グラフを作れる画面を追加した。", "snapshot": {"models": 97, "legacy": 57, "bench": 14, "upcoming": 10, "news": 124}, "changes": [{"k": "feature", "t": "集計・グラフ：値・切り口・条件を選ぶと、棒・時期別の縦棒・散布図・推移を自動で選んで描く。2つ以上の値は重み付きの合成か、並べて比較"}, {"k": "feature", "t": "データベース：全モデル×全ベンチの記録を1行1件で検索・絞り込み・並べ替え・CSV書き出し"}, {"k": "feature", "t": "作った図はURLで共有、ブラウザに保存、CSV・PNGで書き出し"}, {"k": "fix", "t": "早見表・系譜図・コスト散布図で、文字の切れと重なりを解消（値の変更なし）"}]}
   ],
   "newsCats": [
     {"id": "model", "label": "モデル・製品", "short": "モデル・製品", "icon": "star"},
@@ -1892,14 +1973,24 @@ function hiddenNote(host, n) { const sub = host.closest(".card")?.querySelector(
 function placeLabels(items, box, opt = {}) {
   const placed = items.map(it => ({ x: it.cx - 7, y: it.cy - 7, w: 14, h: 14 })).concat(opt.obstacles || []);
   const hit = a => placed.some(b => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y);
+  const texts = items.map(it => ({ x: it.cx - 7, y: it.cy - 7, w: 14, h: 14, it }));   // 引き出し線が横切ってはいけない点と名前
   items.forEach(it => {
     const w = measure(it.text, 11, it.weight || 400) + 4, h = 14, { cx, cy } = it;
     const pos = { right: [cx + 9, cy - 7], left: [cx - 9 - w, cy - 7], top: [cx - w / 2, cy - 22], bottom: [cx - w / 2, cy + 9], tr: [cx + 9, cy - 19], br: [cx + 9, cy + 5], tl: [cx - 9 - w, cy - 19], bl: [cx - 9 - w, cy + 5],
       left2: [cx - 16 - w, cy - 7], right2: [cx + 16, cy - 7], top2: [cx - w / 2, cy - 36], bottom2: [cx - w / 2, cy + 23], tr2: [cx + 4, cy - 33], br2: [cx + 4, cy + 19], tl2: [cx - 4 - w, cy - 33], bl2: [cx - 4 - w, cy + 19] };   // 2段目の候補（少し離れた位置）
     const cands = (it.order || ["right", "left", "top", "bottom", "tr", "br", "tl", "bl"]).map(k => pos[k]).concat(Object.values(pos));
     const ok = ([x, y]) => x > box.L && x + w < box.R && y > box.T && y + h < box.B;
-    const c = cands.find(c => ok(c) && !hit({ x: c[0], y: c[1], w, h })) || (opt.hide ? null : cands.find(ok) || cands[0]);
-    if (c) placed.push({ x: c[0], y: c[1], w, h }); it.p._l = c;
+    // 省略できる図では、ほかの点の方が近くなる位置を使わない（隣の点の名前と読み違えるため）
+    const dist = (p, [x, y]) => Math.hypot(Math.max(x - p.cx, 0, p.cx - x - w), Math.max(y - p.cy, 0, p.cy - y - h)), mine = c => !opt.hide || items.every(z => z === it || dist(z, c) > dist(it, c) + 1 && !(Math.abs(z.cy - c[1] - h / 2) < 7 && dist(z, c) < 20 && dist(z, c) < dist(it, c) * 2));
+    let c = cands.find(c => ok(c) && !hit({ x: c[0], y: c[1], w, h }) && mine(c)); it.p._lead = null;
+    // 大事な点（lead）は、近くに置けなければ少し離して引き出し線で結ぶ
+    if (!c && it.lead) { let best = it.leadMax ?? Infinity; for (let dy = -84; dy <= 84; dy += 6) for (let dx = -110; dx <= 110; dx += 10) {
+      const x = cx + dx - w / 2, y = cy + dy - h / 2, d = dist(it, [x, y]); if (d < 10 || d >= best || !ok([x, y]) || hit({ x: x - 2, y: y - 2, w: w + 4, h: h + 4 })) continue;
+      const ex = clamp(cx, x, x + w), ey = clamp(cy, y, y + h), k = 8 / Math.hypot(ex - cx, ey - cy), line = lineObstacles([[cx + (ex - cx) * k, cy + (ey - cy) * k], [ex, ey]], 1);
+      if (line.some(b => texts.some(a => a.it !== it && b.x < a.x + a.w && b.x + b.w > a.x && b.y < a.y + a.h && b.y + b.h > a.y))) continue;
+      best = d; c = [x, y]; it.p._lead = [cx + (ex - cx) * k, cy + (ey - cy) * k, ex, ey]; } if (it.p._lead) placed.push(...lineObstacles([it.p._lead.slice(0, 2), it.p._lead.slice(2)], 1)); }
+    c = c || (opt.hide ? null : cands.find(ok) || cands[0]);
+    if (c) { placed.push({ x: c[0] - 5, y: c[1], w: w + 10, h }); texts.push({ x: c[0], y: c[1], w, h }); } it.p._l = c;
   });
 }
 /** 幅に収まるモデル名：入らなければブランド名を省いて型番を残し（例：Claude Opus 5.5 → Opus 5.5）、それでも入らなければ末尾を省略 */
@@ -1923,6 +2014,7 @@ const ICON = {
   guide: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 4.5c2.5-1 4.8-.8 7 .8v11c-2.2-1.6-4.5-1.8-7-.8zM17 4.5c-2.5-1-4.8-.8-7 .8v11c2.2-1.6 4.5-1.8 7-.8z"/></svg>',
   future: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15l4-5 3 3 6-8"/><path d="M12 5h4v4"/></svg>',
   history: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l2.5 2"/></svg>',
+  lab: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 3v13.5H17"/><path d="M7 13.5V10M10.5 13.5V7"/><path d="M14.5 4v5M12 6.5h5"/></svg>',
   data: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="10" cy="5" rx="6" ry="2.3"/><path d="M4 5v10c0 1.3 2.7 2.3 6 2.3s6-1 6-2.3V5M4 10c0 1.3 2.7 2.3 6 2.3s6-1 6-2.3"/></svg>',
   news: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h9.5v11H5.5A1.5 1.5 0 0 1 4 14z"/><path d="M13.5 7.5H16v6.5a1.5 1.5 0 0 1-1.5 1.5h-1"/><path d="M6.5 7.5h4.5M6.5 10.5h4.5M6.5 13h3"/></svg>',
   // 用途・カテゴリのアイコン（二重符号化：文字＋形）
@@ -2055,6 +2147,7 @@ const S = {
   profile: store.get("profile", null), rep: store.get("rep", null),
   upcoming: store.get("upcoming", null),
   news: store.get("news", null), leak: store.get("leak", null), newsMonth: null, newsCat: null, newsConfF: null, newsSet: null, newsSub: null, ver: null,
+  lab: store.get("lab", null), labSaved: store.get("labSaved", []), db: { bench: null, text: "", key: "released", dir: -1, page: 0, sel: null },
   source: "seed",
 };
 function visible() {
@@ -2065,15 +2158,22 @@ const provColor = p => p && p.color >= 1 && p.color <= 8 ? `var(--c${p.color})` 
 const color = m => provColor(m.prov);
 const score = (m, b) => m.scores[b]?.v ?? null;
 
-/** メトリクス指定子（"bench:id" / "spec:speed" / "spec:context" / "price:blended" / "value:benchId"）を解決 */
+/** 日付 → 年の小数（例 2026-07-01 → 2026.5）。時間軸の散布図で共通に使う */
+const yearF = d => { const t = ymd(d), y = new Date(t).getUTCFullYear(); return y + (t - Date.UTC(y, 0, 1)) / (365.25 * 864e5); };
+/** 発表日を横軸にする散布図の共通設定（目盛りは 1・2・3・6・12か月のうち、4〜8本になる間隔） */
+const monthAxis = { xFit: true, xTicks: (a, b) => { for (const st of [12, 6, 3, 2, 1]) { const out = []; for (let k = Math.ceil(a * 12 / st) * st; k <= b * 12 + 1e-6; k += st) out.push(k / 12); if (out.length >= 4 || st === 1) return out.length > 8 ? out.filter((_, i) => i % 2 === 0) : out; } }, xTick: t => { const k = Math.floor(t * 12 + 1e-6), y = Math.floor(k / 12), mo = k - y * 12 + 1; return `${y}/${String(mo).padStart(2, "0")}`; } };
+/** メトリクス指定子（"bench:id" / "spec:speed|context|maxOutput|date" / "price:blended|input|output" / "value:benchId"）を解決。log＝桁で比べる量 */
 function metric(spec) {
   const [kind, id] = String(spec).split(":");
   const D = S.D;
   if (kind === "bench") { const b = D.bm.get(id); if (!b) return null;
     return { key: spec, name: b.label, short: b.short || b.label, unit: b.unit, higher: b.higherIsBetter !== false, get: m => score(m, id), src: m => m.scores[id], fmt: v => fmt.unit(v, b.unit), bench: b }; }
-  if (kind === "spec" && id === "speed") return { key: spec, name: "出力速度", short: "速度", unit: "tok/s", higher: true, get: m => m.speed, src: m => m.speedObj, fmt: v => fmt.num(v, 0) + " tok/s" };
-  if (kind === "spec" && id === "context") return { key: spec, name: "コンテキスト長", short: "コンテキスト", unit: "tok", higher: true, get: m => m.context ?? null, fmt: v => fmt.tok(v) };
-  if (kind === "price" && id === "blended") return { key: spec, name: "混合単価（入力3:出力1）", short: "混合単価", unit: "$/1M", higher: false, get: m => m.blended, fmt: v => fmt.usd(v) + "/1M" };
+  if (kind === "spec" && id === "speed") return { key: spec, name: "出力速度", short: "速度", unit: "tok/s", higher: true, get: m => m.speed, src: m => m.speedObj, fmt: v => fmt.num(v, 0) + " tok/s", log: true };
+  if (kind === "spec" && id === "context") return { key: spec, name: "コンテキスト長", short: "コンテキスト", unit: "tok", higher: true, log: true, get: m => m.context ?? null, fmt: v => fmt.tok(v) };
+  if (kind === "spec" && id === "maxOutput") return { key: spec, name: "最大出力", short: "最大出力", unit: "tok", higher: true, log: true, get: m => m.maxOutput ?? null, fmt: v => fmt.tok(v) };
+  if (kind === "spec" && id === "date") return { key: spec, name: "発表日", short: "発表日", unit: "", higher: null, date: true, get: m => m.released ? yearF(m.released) : null, fmt: v => monthAxis.xTick(v) };
+  if (kind === "price" && (id === "input" || id === "output")) return { key: spec, name: id === "input" ? "入力単価" : "出力単価", short: id === "input" ? "入力単価" : "出力単価", unit: "$/1M", higher: false, log: true, get: m => m.price?.[id] ?? null, fmt: v => fmt.usd(v) + "/1M" };
+  if (kind === "price" && id === "blended") return { key: spec, name: "混合単価（入力3:出力1）", short: "混合単価", unit: "$/1M", higher: false, log: true, get: m => m.blended, fmt: v => fmt.usd(v) + "/1M" };
   if (kind === "value") { const b = D.bm.get(id); if (!b) return null;
     return { key: spec, name: `${b.short || b.label} ÷ 混合単価`, short: `${b.short}/$`, unit: "pt/$", higher: true, get: m => (score(m, id) != null && m.blended ? score(m, id) / m.blended : null), fmt: v => fmt.num(v, 1) + " pt/$" }; }
   return null;
@@ -2123,18 +2223,18 @@ const Tip = {
 function tipModel(m, title, value, extra) {
   const s = extra?.src ? S.D.src.get(extra.src) : null;
   return `<div class="tt"><span class="sw" style="background:${color(m)}"></span>${esc(m.name)}</div>
-    <div class="tm">${esc(m.prov.label)}${title ? " · " + esc(title) : ""}</div>
+    <div class="tm">${esc([m.prov.label, title].filter(Boolean).join(" · "))}</div>
     ${value != null ? `<div class="tv">${esc(value)}</div>` : ""}
     ${extra?.rank ? `<div class="tm">${esc(extra.rank)}</div>` : ""}
     ${extra?.note ? `<div class="tm">注: ${esc(extra.note)}</div>` : ""}
     ${s ? `<div class="tm">出典: ${esc(s.label)}</div>` : ""}
-    <div class="tm" style="margin-top:4px">クリックで詳細</div>`;
+    ${m.id ? '<div class="tm" style="margin-top:4px">クリックで詳細</div>' : ""}`;
 }
 const LIM = '<span class="lim" title="一般提供されていない（審査済みの組織のみ）">限定</span>';
 const DIFF = '<span class="lim" title="拡散型（下書きを並列に推敲して生成）">拡散</span>';
 /** 表内バーの長さ（0〜1）。桁が大きく違う列（価格・速度・文脈長）は対数で、最小でも6%を確保 */
 /** 表内バー：セル背景の淡い帯（数値の背後に長さで大小を示す。下線と誤認されない） */
-const barBg = t => `background:linear-gradient(90deg,var(--bar) 0 ${(clamp(t, 0, 1) * 100).toFixed(1)}%,transparent 0) 4px 50%/calc(100% - 8px) 64% no-repeat`;
+const barBg = t => `background-image:linear-gradient(90deg,var(--bar) 0 ${(clamp(t, 0, 1) * 100).toFixed(1)}%,transparent 0);background-position:4px 50%;background-size:calc(100% - 8px) 64%;background-repeat:no-repeat`;
 const barT = (v, e, log) => log && e.mn > 0 ? 0.06 + 0.94 * (Math.log10(v) - Math.log10(e.mn)) / (Math.log10(e.mx) - Math.log10(e.mn) || 1) : v / e.mx;
 /** 重みの公開状況：鍵アイコン（開・半開・閉）＋文字。ライセンスはツールチップ */
 function openBadge(m) {
@@ -2186,7 +2286,8 @@ const Chart = {
   size(host) { return { W: Math.max(120, host.clientWidth), H: Math.max(80, host.clientHeight) }; },
   empty(host, msg = "表示できるデータがありません") { host.innerHTML = `<div class="empty">${esc(msg)}</div>`; },
 
-  /** 横棒（ゼロ起点）／ドット（非ゼロ起点：Elo等）を自動選択。行 = {m, v, src, note} */
+  /** 横棒（ゼロ起点）／ドット（非ゼロ起点：Elo等）を自動選択。行 = {m, v, src, note}
+   *  行の任意項目：ref＝根拠が足りない参考値（中抜きで描き順位を付けない）、dots＝内訳の点 [{m,v}]、rank＝順位の文 */
   hbar(host, rows, o) {
     if (!rows.length) return this.empty(host, o.emptyMsg);
     const { W, H } = this.size(host);
@@ -2203,7 +2304,7 @@ const Chart = {
     const labelW = clamp(Math.max(...rows.map(r => measure(r.m.name, fsz, 600))) + 24, 80, W * 0.5);
     const rowH = Math.min(o.maxRow || 40, (H - axisH - 2 - padT - (more ? 14 : 0)) / nn);
     const barH = clamp(rowH * 0.5, 5, o.maxBar || 18);
-    const refs = o.refs || [], vals = rows.map(r => r.v).concat(dot ? refs.map(r => r.v) : []);
+    const refs = o.refs || [], vals = rows.flatMap(r => [r.v, ...(r.dots || []).map(d => d.v)]).concat(dot ? refs.map(r => r.v) : []);
     let lo = 0, hi = o.max ?? niceMax(Math.max(...vals));
     if (dot) { const mn = Math.min(...vals), mx = Math.max(...vals), pad = Math.max((mx - mn) * 0.15, 10); const st = niceMax((mx - mn + 2 * pad) / 4); lo = Math.floor((mn - pad) / st) * st; hi = Math.ceil((mx + pad) / st) * st; }
     if (o.max && Math.max(...vals) < o.max * 0.45 && !dot) hi = niceMax(Math.max(...vals) * 1.1); // 低いレンジでは軸を詰める（ゼロ起点は維持）
@@ -2213,7 +2314,9 @@ const Chart = {
     let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.title || "")}">${o.hatch ? '<defs><pattern id="hb-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="var(--surface)" stroke-width="2.2" opacity=".75"/></pattern></defs>' : ""}`;
     tks.forEach(t => { const x = X(t); s += `<line class="gl" x1="${x}" x2="${x}" y1="0" y2="${nn * rowH + padT}"/><text class="ax" x="${x}" y="${nn * rowH + padT + 12}" text-anchor="middle">${esc(o.tick ? o.tick(t) : fmt.num(t, 0))}</text>`; });
     // 基準線（中央値・人間の水準など）は、値ラベルと重なる行だけ途切れさせる（線が数字を貫かない）
-    const labelSpan = (r, i) => { const top = o.emph ? o.emph(r) : r.v === best, vt = o.short ? o.short(r.v) : o.fmt(r.v), vx = dot ? X(r.v) + 10 : X(r.v) + 6; return [vx - 6, vx + measure(vt, 11.5, top ? 700 : 400) + 6 + (o.note && o.note(r, i) ? measure(o.note(r, i), 10.5) + 10 : 0)]; };
+    // 内訳の点がある図は、値を右端の列にそろえる（最大の点の値と読み違えない）
+    const inner = rows.some(r => r.dots), labX = r => inner ? x1 + 12 : Math.max(X(r.v) + (dot ? 10 : 6), 0);
+    const labelSpan = (r, i) => { const top = o.emph ? o.emph(r) : r.v === best, vt = o.short ? o.short(r.v) : o.fmt(r.v), vx = labX(r); return [vx - 6, vx + measure(vt, 11.5, top ? 700 : 400) + 6 + (o.note && o.note(r, i) ? measure(o.note(r, i), 10.5) + 10 : 0)]; };
     const spans = rows.map(labelSpan);
     refs.forEach(r => { const x = X(r.v); let d = `M${x},10`, cur = 10;
       spans.forEach(([a, b], i) => { if (x > a && x < b) { const y0 = padT + i * rowH + rowH / 2 - 11, y1 = padT + i * rowH + rowH / 2 + 11; d += `L${x},${y0}M${x},${y1}`; } });
@@ -2222,25 +2325,48 @@ const Chart = {
     s += `<g transform="translate(0 ${padT})">`;
     rows.forEach((r, i) => {
       const y = i * rowH, cy = y + rowH / 2, m = r.m, top = o.emph ? o.emph(r) : r.v === best;
-      const tip = Tip.add(tipModel(m, o.title, o.fmt(r.v), { rank: `${i + 1}位 / ${n}` + (i ? `（首位との差 ${o.diff ? o.diff(rows[0].v, r.v) : fmt.num(Math.abs(rows[0].v - r.v))}）` : ""), note: r.note, src: r.src }));
+      const tip = Tip.add(tipModel(m, o.title, o.fmt(r.v), { rank: r.rank || `${i + 1}位 / ${n}` + (i ? `（首位との差 ${o.diff ? o.diff(rows[0].v, r.v) : fmt.num(Math.abs(rows[0].v - r.v))}）` : ""), note: r.note, src: r.src }));
       const name = fitText(m.name, labelW - 22, fsz, top ? 600 : 400);
-      s += `<g class="r" data-t="${tip}" data-m="${esc(m.id)}"><rect class="row-hover" x="0" y="${y}" width="${W}" height="${rowH}" rx="5"/>
+      s += `<g class="r" data-t="${tip}" data-m="${esc(m.id)}"><rect class="row-hover${r.hl ? " hl" : ""}" x="0" y="${y}" width="${W}" height="${rowH}" rx="5"/>
         <circle cx="7" cy="${cy}" r="4" fill="${color(m)}"/>
-        <line class="ul" x1="16" x2="${16 + measure(name, fsz, top ? 600 : 400)}" y1="${cy + 7.5}" y2="${cy + 7.5}"/><text class="lb" x="16" y="${cy + 4}" style="font-size:${fsz}px"${top ? ' font-weight="600"' : ""}>${esc(name)}</text>`;
+        ${m.id ? `<line class="ul" x1="16" x2="${16 + measure(name, fsz, top ? 600 : 400)}" y1="${cy + 7.5}" y2="${cy + 7.5}"/>` : ""}<text class="lb" x="16" y="${cy + 4}" style="font-size:${fsz}px"${top ? ' font-weight="600"' : ""}>${esc(name)}</text>`;
       if (dot) {
         s += `<line class="gl" x1="${x0}" x2="${X(r.v)}" y1="${cy}" y2="${cy}" stroke-dasharray="2 3"/>
-          <circle class="mk" cx="${X(r.v)}" cy="${cy}" r="${clamp(barH / 2 + 1, 4, 7)}" fill="${color(m)}" stroke="var(--surface)" stroke-width="2"/>`;
+          <circle class="mk" cx="${X(r.v)}" cy="${cy}" r="${clamp(barH / 2 + 1, 4, 7)}" fill="${r.ref ? "var(--surface)" : color(m)}" stroke="${r.ref ? color(m) : "var(--surface)"}" stroke-width="2"/>`;
       } else {
         const w = Math.max(2, X(r.v) - x0), rr = Math.min(4, barH / 2, w);
         const d = `M${x0},${cy - barH / 2}h${w - rr}a${rr},${rr} 0 0 1 ${rr},${rr}v${barH - 2 * rr}a${rr},${rr} 0 0 1 -${rr},${rr}h-${w - rr}z`;
-        s += `<path class="mk" fill="${color(m)}" d="${d}"/>${o.hatch && o.hatch(r) ? `<path d="${d}" fill="url(#hb-hatch)"/>` : ""}`;
+        s += `<path class="mk" ${r.ref ? `fill="var(--surface)" stroke="${color(m)}" stroke-width="1.5"` : `fill="${color(m)}"${r.dots || r.pale ? ` fill-opacity="${r.pale ? 0.28 : 0.45}"` : ""}`} d="${d}"/>${o.hatch && o.hatch(r) ? `<path d="${d}" fill="url(#hb-hatch)"/>` : ""}`;
       }
-      const vt = o.short ? o.short(r.v) : o.fmt(r.v), vx = dot ? X(r.v) + 10 : X(r.v) + 6, an0 = o.note ? o.note(r, i) : "";
+      (r.dots || []).forEach(d => { const dt = Tip.add(tipModel(d.m, o.title, o.fmt(d.v), { rank: m.name })); s += `<g data-t="${dt}" data-m="${esc(d.m.id)}"><circle cx="${X(d.v)}" cy="${cy}" r="3.5" fill="${color(d.m)}" stroke="var(--surface)" stroke-width="1"/></g>`; });
+      const vt = o.short ? o.short(r.v) : o.fmt(r.v), vx = labX(r), an0 = o.note ? o.note(r, i) : "";
       const an = an0 && vx + measure(vt, 11.5, 700) + 8 + measure(an0, 10.5) <= W ? an0 : "";   // 収まらない注記は描かない（ツールチップに残る）
       s += `<text class="vl${top ? " top" : ""}" x="${vx}" y="${cy + 4}">${esc(vt)}</text>${an ? `<text class="ax halo" x="${vx + measure(vt, 11.5, top ? 700 : 400) + 8}" y="${cy + 4}" style="fill:var(--text-2)">${esc(an)}</text>` : ""}</g>`;
     });
-    s += `<line class="base" x1="${x0}" x2="${x0}" y1="0" y2="${nn * rowH}"/></g>${more ? `<text class="ax" x="16" y="${H - 2}" style="fill:var(--text-2)">ほか ${more} モデル（全件はヒートマップ・仕様一覧）</text>` : ""}</svg>`;
+    s += `<line class="base" x1="${x0}" x2="${x0}" y1="0" y2="${nn * rowH}"/></g>${more ? `<text class="ax" x="16" y="${H - 2}" style="fill:var(--text-2)">${esc(o.more ? o.more(more) : `ほか ${more} モデル（全件はヒートマップ・仕様一覧）`)}</text>` : ""}</svg>`;
     host.innerHTML = s;
+  },
+
+  /** 時期ごとの縦棒（横＝時間）。棒＝まとめた値、点＝各モデル、下段＝時期と件数。幅が足りなければ古い順に省く */
+  cols(host, rows, o) {
+    if (o.slots) rows = o.slots.map(n => rows.find(r => r.m.name === n) || { m: { id: "", name: n }, none: true });   // データのない時期も枠を残し、時間の間隔をゆがめない
+    const { W, H } = this.size(host), L = 44, T = 20, B = 46, keep = Math.max(2, Math.floor((W - L) / 58)), cut = Math.max(0, rows.length - keep);
+    rows = rows.slice(cut); const vals = rows.filter(r => !r.none).flatMap(r => [r.v, ...(r.dots || []).map(d => d.v)]), mn = Math.min(...vals), mx = Math.max(...vals), pad = (mx - mn) * 0.15 || 1;
+    const lo = o.zeroBased === false ? mn - pad : 0, hi = o.zeroBased === false ? mx + pad : Math.min(o.max || Infinity, niceMax(mx * 1.02)), cw = (W - L) / rows.length, bw = Math.min(54, cw * 0.5), Y = v => T + (1 - (v - lo) / (hi - lo || 1)) * (H - T - B);
+    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.title || "")}">`;
+    ticks(lo, hi, 4).forEach(v => { s += `<line class="gl" x1="${L}" x2="${W}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ax" x="${L - 6}" y="${Y(v) + 3.5}" text-anchor="end">${esc(o.tick ? o.tick(v) : fmt.num(v, 0))}</text>`; });
+    rows.forEach((r, i) => {
+      const cx = L + cw * (i + 0.5), [yr, mo] = r.m.name.split(" "), axis = `<text class="lb2" x="${cx}" y="${H - B + 14}" text-anchor="middle">${esc(mo)}</text><text class="ax" x="${cx}" y="${H - B + 28}" text-anchor="middle">${!i || rows[i - 1].m.name.split(" ")[0] !== yr ? esc(yr) : ""}</text>`;
+      if (r.none) { s += `<text class="ax" x="${cx}" y="${H - B - 8}" text-anchor="middle">—</text>${axis}`; return; }
+      const y = Y(r.v), h = Math.max(1, H - B - y), top = Math.min(y, ...(r.dots || []).map(d => Y(d.v) - 4)), c = color(r.m), tip = Tip.add(tipModel(r.m, o.title, o.fmt(r.v), { rank: r.ref ? "参考（件数が少ない）" : null, note: r.note }));
+      s += `<g class="r" data-t="${tip}"><rect class="row-hover" x="${cx - cw / 2 + 2}" y="0" width="${cw - 4}" height="${H}" rx="5"/><rect class="mk" x="${cx - bw / 2}" y="${y}" width="${bw}" height="${h}" rx="3" ${r.ref ? `fill="var(--surface)" stroke="${c}" stroke-width="1.5"` : `fill="${c}" fill-opacity="${r.dots ? 0.45 : 1}"`}/>
+        <text class="vl" x="${cx}" y="${top - 6}" text-anchor="middle">${esc(o.short ? o.short(r.v) : o.fmt(r.v))}</text>
+        ${axis}${o.note?.(r) ? `<text class="ax" x="${cx}" y="${H - B + 42}" text-anchor="middle">${esc(o.note(r))}</text>` : ""}</g>`;
+      // 点は横に少しずらして重なりを避ける
+      (r.dots || []).forEach((d, k) => { const dt = Tip.add(tipModel(d.m, o.title, o.fmt(d.v), { rank: r.m.name })); s += `<g data-t="${dt}" data-m="${esc(d.m.id)}"><circle cx="${cx + (r.dots.length > 1 ? (k % 5 - 2) * bw / 6 : 0)}" cy="${Y(d.v)}" r="3.5" fill="${color(d.m)}" stroke="var(--surface)" stroke-width="1"/></g>`; });
+    });
+    host.innerHTML = s + `<line class="base" x1="${L}" x2="${W}" y1="${H - B}" y2="${H - B}"/></svg>`;
+    const sub = host.closest(".card")?.querySelector(".card-h .sub"); if (cut && sub) sub.insertAdjacentHTML("beforeend", `<span class="hn">・古い${cut}期は表に</span>`);
   },
 
   /** 散布図（x対数可）＋パレート前線 + 全点ラベル（7系列で色のみの識別は不可のため直接ラベル必須） */
@@ -2248,11 +2374,11 @@ const Chart = {
     if (pts.length < 1) return this.empty(host, o.emptyMsg);
     const { W, H } = this.size(host);
     const L = 44, R = 18, Bm = 34, T0 = 10; let T = T0;
-    const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
+    const xs = pts.map(p => p.x).concat(o.xEnd ?? []), ys = pts.map(p => p.y);   // xEnd：前線を延ばす終点（基準日など）
     // xFit：線形軸をデータの範囲に合わせる（発表日など0起点に意味がない量）
     const xr = Math.max(...xs) - Math.min(...xs) || 1;
-    const xl = o.xLog ? Math.pow(10, Math.floor(Math.log10(Math.min(...xs)))) : o.xFit ? Math.min(...xs) - xr * 0.06 : 0;
-    const xh = o.xLog ? Math.pow(10, Math.ceil(Math.log10(Math.max(...xs) * 1.05))) : o.xFit ? Math.max(...xs) + xr * 0.06 : niceMax(Math.max(...xs));
+    const xl = o.xLog && o.xTight ? Math.min(...xs) * 0.8 : o.xLog ? Math.pow(10, Math.floor(Math.log10(Math.min(...xs)))) : o.xFit ? Math.min(...xs) - xr * 0.06 : 0;
+    const xh = o.xLog && o.xTight ? Math.max(...xs) * 1.35 : o.xLog ? Math.pow(10, Math.ceil(Math.log10(Math.max(...xs) * 1.05))) : o.xFit ? Math.max(...xs) + xr * 0.06 : niceMax(Math.max(...xs));
     const yr = Math.max(...ys) - Math.min(...ys), ystep = niceMax(Math.max(yr, 1) / 4);
     const yl = o.yZero ? 0 : Math.floor((Math.min(...ys) - yr * 0.12) / ystep) * ystep, yh = Math.ceil((Math.max(...ys) + yr * 0.12 + 1e-9) / ystep) * ystep;
     const X = v => L + (o.xLog ? (Math.log10(v) - Math.log10(xl)) / (Math.log10(xh) - Math.log10(xl)) : (v - xl) / (xh - xl)) * (W - L - R);
@@ -2263,30 +2389,37 @@ const Chart = {
     const xt = o.xLog ? logTicks(xl, xh, W - L - R) : o.xTicks ? o.xTicks(xl, xh) : ticks(xl, xh);
     // 左端の目盛は軸の内側に寄せる（縦軸の目盛と重ならない）
     xt.forEach(t => { const x = X(t), lw = measure(o.xTick(t), 10.5), edge = x - lw / 2 < L + 2; s += `<line class="gl" x1="${x}" x2="${x}" y1="${T}" y2="${H - Bm}"/><text class="ax" x="${edge ? x + 2 : x}" y="${H - Bm + 14}" text-anchor="${edge ? "start" : "middle"}">${esc(o.xTick(t))}</text>`; });
-    ticks(yl, yh, 4).forEach(t => { s += `<line class="gl" x1="${L}" x2="${W - R}" y1="${Y(t)}" y2="${Y(t)}"/><text class="ax" x="${L - 6}" y="${Y(t) + 3.5}" text-anchor="end">${esc(o.yTick ? o.yTick(t) : fmt.num(t, 0))}</text>`; });
+    (o.yTicks ? o.yTicks(yl, yh) : ticks(yl, yh, 4)).forEach(t => { s += `<line class="gl" x1="${L}" x2="${W - R}" y1="${Y(t)}" y2="${Y(t)}"/><text class="ax" x="${L - 6}" y="${Y(t) + 3.5}" text-anchor="end">${esc(o.yTick ? o.yTick(t) : fmt.num(t, 0))}</text>`; });
     s += `<text class="ax" x="${(L + W - R) / 2}" y="${H - 4}" text-anchor="middle">${esc(o.xLabel)}</text>`;
     // 縦軸名は横書きで左上に。点と重なるときは右上へ移す（どちらも重なるなら点の少ない側）
     const ylw = measure(o.yLabel || "", 11) + 6, hits = x0 => pts.filter(p => { const px = X(p.x), py = Y(p.y); return px + 6 > x0 && px - 6 < x0 + ylw && py - 6 < T + 15; }).length;
     const ylx = T > T0 ? L + 2 : hits(L + 2) && hits(W - R - ylw) < hits(L + 2) ? W - R - ylw : L + 2, ylBox = { x: ylx, y: T0, w: ylw, h: 15 };
     s += `<text class="ax halo" x="${ylx + 2}" y="${T0 + 11}" style="font-weight:600;fill:var(--text-2)">${esc(o.yLabel)}</text>`;
-    if (o.frontier) { // x の良い順（既定は小さいほど良い＝安い順）に、より高性能になる点のみをつなぐ
-      const dir = o.xHigher ? -1 : 1, f = []; let best = -Infinity; [...pts].sort((a, b) => dir * (a.x - b.x) || b.y - a.y).forEach(p => { if (p.y > best) { f.push(p); best = p.y; } });
-      if (f.length > 1) { let d = `M${X(f[0].x)},${Y(f[0].y)}`; for (let i = 1; i < f.length; i++) d += `H${X(f[i].x)}V${Y(f[i].y)}`; s += `<path d="${d}" fill="none" stroke="var(--text-2)" stroke-width="1.5" stroke-dasharray="4 4" opacity=".7"/>`; }
+    // 前線：x の良い順（既定は小さいほど良い＝安い順・早い順）に、より良い y になる点だけを階段状につなぐ。fronts＝系列ごとに複数本 [{test, dash}]
+    o._obs = [];
+    (o.fronts || (o.frontier ? [{}] : [])).forEach(fr => {
+      const dir = o.xHigher ? -1 : 1, sg = o.yLower ? -1 : 1, f = []; let best = -Infinity;
+      pts.filter(p => !p.ref && (!fr.test || fr.test(p))).sort((a, b) => dir * (a.x - b.x) || sg * (b.y - a.y)).forEach(p => { if (sg * p.y > best) { f.push(p); best = sg * p.y; } });
+      if (f.length > 1 || f.length && o.xEnd) { let d = `M${X(f[0].x)},${Y(f[0].y)}`; for (let i = 1; i < f.length; i++) d += `H${X(f[i].x)}V${Y(f[i].y)}`; if (o.xEnd) d += `H${X(o.xEnd)}`; s += `<path d="${d}" fill="none" stroke="var(--text-2)" stroke-width="1.5" stroke-dasharray="${fr.dash ?? "4 4"}" opacity=".7"/>`; }
       f.forEach(p => p.front = true);
-      const fp = []; f.forEach((p, i) => { if (i) fp.push([X(p.x), Y(f[i - 1].y)]); fp.push([X(p.x), Y(p.y)]); }); o._obs = lineObstacles(fp, 1.5);
-    }
-    pts.sort((a, b) => b.y - a.y);
+      const fp = []; f.forEach((p, i) => { if (i) fp.push([X(p.x), Y(f[i - 1].y)]); fp.push([X(p.x), Y(p.y)]); }); if (o.xEnd && f.length) fp.push([X(o.xEnd), Y(f.at(-1).y)]); o._obs.push(...lineObstacles(fp, 1.5));
+    });
+    // 2本の前線の差：間を薄く塗り、指定した時点に縦線と差の値を添える
+    (o.gaps || []).forEach((g, i, a) => { const x2 = X(a[i + 1]?.x ?? o.xEnd); s += `<rect x="${X(g.x)}" y="${Math.min(Y(g.a), Y(g.b))}" width="${Math.max(0, x2 - X(g.x))}" height="${Math.abs(Y(g.a) - Y(g.b))}" ${g.lead ? 'fill="var(--seq-hi)" opacity=".2"' : 'fill="var(--text-2)" opacity=".07"'}/>`;
+      const w = measure(g.lead || "", 11, 600), xm = (X(g.x) + x2) / 2, ym = (Y(g.a) + Y(g.b)) / 2; if (g.lead && x2 - X(g.x) > w + 8 && Math.abs(Y(g.a) - Y(g.b)) > 15) { s += `<text class="lb2" x="${xm}" y="${ym + 4}" text-anchor="middle" style="font-weight:600;fill:var(--text)">${esc(g.lead)}</text>`; o._obs.push({ x: xm - w / 2 - 2, y: ym - 8, w: w + 4, h: 16 }); } });
+    (o.gapMarks || []).forEach(g => { const x = X(g.x), y1 = Y(g.a), y2 = Y(g.b), w = measure(g.label, 11.5, 700) + 6, ym = (y1 + y2) / 2; if (x - 6 - w < ylBox.x + ylBox.w && x > ylBox.x && ym - 9 < ylBox.y + ylBox.h) return; s += `<path d="M${x},${y1}V${y2}M${x - 4},${y1}h8M${x - 4},${y2}h8" stroke="var(--text)" stroke-width="1.5" fill="none"/><text class="vl top halo" x="${x - 6}" y="${ym + 4}" text-anchor="end">${esc(g.label)}</text>`; o._obs.push({ x: x - 6 - w, y: ym - 9, w: w + 6, h: 18 }, ...lineObstacles([[x, y1], [x, y2]], 3)); });
+    pts.sort((a, b) => !!b.front - !!a.front || b.y - a.y);   // 名前は前線上の点から先に置く（結論で触れる点を無名にしない）
     // 前線上の点は右方向に破線が伸びるため、上・左を優先
     const lab = o.labelIf ? pts.filter(p => o.labelIf(p)) : pts;
     pts.forEach(p => p._l = null);
-    placeLabels(lab.map(p => ({ p, cx: X(p.x), cy: Y(p.y), text: p.m.name, weight: p.front ? 600 : 400, order: p.front ? ["top", "left", "bottom"] : null })), { L, R: W - 2, T: 0, B: H - Bm }, { obstacles: [...(o._obs || []), ylBox, ...pts.filter(p => !lab.includes(p)).map(p => ({ x: X(p.x) - 6, y: Y(p.y) - 6, w: 12, h: 12 }))], hide: !!o.hideLabels });
+    placeLabels(lab.map(p => ({ p, cx: X(p.x), cy: Y(p.y), text: p.m.name, weight: p.front ? 600 : 400, order: p.front ? ["top", "left", "bottom"] : null, lead: (p.front || o.leadAll) && o.hideLabels, leadMax: p.front ? undefined : 26 })), { L, R: W - 2, T: 0, B: H - Bm }, { obstacles: [...(o._obs || []), ylBox, ...pts.filter(p => !lab.includes(p)).map(p => ({ x: X(p.x) - 6, y: Y(p.y) - 6, w: 12, h: 12 }))], hide: !!o.hideLabels });
     const hidden = lab.filter(p => !p._l).length;
     pts.forEach(p => {
       const cx = X(p.x), cy = Y(p.y);
       const tip = Tip.add(tipModel(p.m, null, null, { rank: p.tip, note: p.note, src: p.src }));
       s += `<g data-t="${tip}" data-m="${esc(p.m.id)}"><circle class="hit" cx="${cx}" cy="${cy}" r="14"/>
-        <circle class="mk" cx="${cx}" cy="${cy}" r="${p.front ? 7 : o.labelIf && !o.labelIf(p) ? 4.5 : 6}" fill="${color(p.m)}" stroke="var(--surface)" stroke-width="${o.labelIf && !o.labelIf(p) ? 1 : 2}"/>
-        ${p._l ? `<text class="lb2" x="${p._l[0]}" y="${p._l[1] + 11}"${p.front ? ' font-weight="600" style="fill:var(--text)"' : ""}>${esc(p.m.name)}</text>` : ""}</g>`;
+        ${p.dia ? `<rect class="mk" x="${cx - 5}" y="${cy - 5}" width="${p.front ? 11 : 10}" height="${p.front ? 11 : 10}" transform="rotate(45 ${cx} ${cy})"` : `<circle class="mk" cx="${cx}" cy="${cy}" r="${p.front ? 7 : o.labelIf && !o.labelIf(p) ? 4.5 : 6}"`} fill="${p.ref ? "var(--surface)" : color(p.m)}" stroke="${p.ref ? color(p.m) : "var(--surface)"}" stroke-width="${o.labelIf && !o.labelIf(p) ? 1 : 2}"/>
+        ${p._lead ? `<path d="M${p._lead[0]},${p._lead[1]}L${p._lead[2]},${p._lead[3]}" stroke="var(--text-2)" stroke-width="1"/>` : ""}${p._l ? `<text class="lb2" x="${p._l[0]}" y="${p._l[1] + 11}"${p.front ? ' font-weight="600" style="fill:var(--text)"' : ""}>${esc(p.m.name)}</text>` : ""}</g>`;
     });
     hiddenNote(host, hidden);
     host.innerHTML = s + "</svg>";
@@ -2384,8 +2517,9 @@ const Chart = {
 const card = (title, sub, body, opt = {}) => `<section class="card" style="${opt.style || ""}"><div class="card-h"><h2>${title}</h2>${sub ? `<span class="sub">${sub}</span>` : ""}${opt.right ? `<div class="right">${opt.right}</div>` : ""}</div><div class="body">${body}</div>${opt.foot || ""}</section>`;
 const host = id => `<div class="chart" id="${id}"></div>`;
 
-/** ナビのキー割り当て（画面の並び順） */
+/** ナビのキー割り当て（画面の並び順）。画面に key があればそれを使い、他の画面のキーはずらさない */
 const NAV_KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-", "^"];
+const navKey = vw => vw.key || NAV_KEYS[VIEWS.filter(x => !x.key).indexOf(vw)];
 const VIEWS = [
   { id: "overview", label: "概要", hint: "結論と推奨", lead: "まず結論：用途ごとに何を選ぶべきか", render: renderOverview },
   { id: "models", label: "モデル特徴", hint: "強みと注意点", lead: "モデルごとの得意・不得意と立ち位置", subs: () => [{ id: "matrix", label: "早見表" }, { id: "profile", label: "プロフィール" }, ...(S.D.raw.reputation?.items?.length ? [{ id: "reputation", label: "評判（SNS）", n: repItems().length }] : [])], render: renderModels },
@@ -2395,6 +2529,7 @@ const VIEWS = [
   { id: "cost", label: "コスト", hint: "価格性能・試算", lead: "性能あたりの価格と、利用量に応じた月額の目安", render: renderCost },
   { id: "speed", label: "速度・容量", hint: "速さと文脈長", lead: "応答の速さと、一度に扱える情報量", render: renderSpeed },
   { id: "table", label: "仕様一覧", hint: "全項目の表", lead: "列見出しクリックで並べ替え", render: renderTable },
+  { id: "lab", label: "集計・グラフ", hint: "選んで組み合わせる", key: "g", lead: "項目を選んで組み合わせると、集計とグラフをその場で作る", subs: () => [{ id: "build", label: "集計・グラフ" }, { id: "db", label: "データベース", n: DB.results().length }], render: v => (S.sub.lab === "db" ? renderLabDb : renderLab)(v) },
   { id: "future", label: "次世代・動向", hint: "今後と技術", lead: "旧世代 → 現行 → 次世代の流れと、技術・規制の動向", subs: () => [{ id: "roadmap", label: "系譜と投入予定" }, { id: "diffusion", label: "拡散型LM" }, { id: "capability", label: "能力とコスト" }, { id: "infra", label: "基盤と普及" }, { id: "frontier", label: "新領域" }, { id: "safety", label: "安全・規制" }], render: renderFuture },
   { id: "news", label: "AIニュース", hint: "話題と事実関係", lead: "最近の話題と、情報漏洩・AI悪用の事実関係。記録は日付と版つきで残す", subs: () => [{ id: "recent", label: "最近の話題", n: S.D.news.filter(n => ymd(S.D.meta.asOf) - ymd(n.date) <= 30 * 864e5).length }, { id: "leak", label: "情報漏洩と中国AI", n: S.D.news.filter(n => n.topic === "leak").length }, { id: "archive", label: "ニュース記録", n: S.D.news.length }], render: renderNews },
   { id: "history", label: "AIの歴史", hint: "誕生から現在", lead: "1943年の形式ニューロンから現在まで。年表と性能の伸び", subs: () => [{ id: "timeline", label: "年表" }, { id: "growth", label: "性能の伸び" }], render: renderHistory },
@@ -2632,13 +2767,13 @@ function renderCost(v) {
       <label class="field">出力（百万tok/月）<input class="input num" style="width:110px" type="number" min="0" step="5" id="cOut" value="${c.outM}"></label>
       <label class="field">キャッシュ命中率 <span class="num" id="cCacheV">${c.cache}%</span><input type="range" min="0" max="90" step="10" id="cCache" value="${c.cache}" style="width:130px;accent-color:var(--ink)"></label>
     </div>`;
-  v.innerHTML = card("価格性能マップ", "横＝混合単価（入力3:出力1、対数）／縦＝選択指標。破線＝価格性能の前線", host("ch-sc"), { right: sel, style: "grid-row:1/3" })
+  v.innerHTML = card("価格性能マップ", "横＝混合単価（入力3:出力1）／縦＝選択指標。破線＝前線", host("ch-sc"), { right: sel, style: "grid-row:1/3" })
     + card("API単価", "100万トークン当たり　○入力 → ●出力", host("ch-db"))
     + card("月額コスト試算", "利用量を入れると月額の目安を自動計算", `<div style="position:absolute;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:8px">${calcForm}<div style="position:relative">${host("ch-calc")}</div></div>`);
   const b = D.bm.get(S.costY);
   const pts = ms.filter(m => m.blended && score(m, S.costY) != null).map(m => ({ m, x: m.blended, y: score(m, S.costY), src: m.scores[S.costY]?.src, note: m.price?.note,
     tip: `${b.short} ${fmt.unit(score(m, S.costY), b.unit)}／混合単価 ${fmt.usd(m.blended)}`, }));
-  Chart.scatter($("#ch-sc"), pts, { title: "価格性能", xLog: true, frontier: b.higherIsBetter !== false, xTick: fmt.usd, yTick: t => fmt.unit(t, b.unit), xLabel: "混合単価（$ / 100万トークン）← 安い", yLabel: (b.short || b.label) + " ↑ 高い", emptyMsg: "2モデル以上のデータが必要です" });
+  Chart.scatter($("#ch-sc"), pts, { title: "価格性能", xLog: true, frontier: b.higherIsBetter !== false, xTick: fmt.usd, yTick: t => fmt.unit(t, b.unit), xLabel: "混合単価（$ / 100万トークン）← 安い", yLabel: (b.short || b.label) + " ↑ 高い", hideLabels: true, emptyMsg: "2モデル以上のデータが必要です" });
   Chart.dumbbell($("#ch-db"), ms.filter(m => isNum(m.price?.input)).sort((a, b) => b.price.output - a.price.output).map(m => ({ m, a: m.price.input, b: m.price.output })));
   const drawCalc = () => {
     const cost = m => { const p = m.price, h = c.cache / 100; const ci = isNum(p.cachedInput) ? p.cachedInput : p.input; return c.inM * ((1 - h) * p.input + h * ci) + c.outM * p.output; };
@@ -2763,9 +2898,7 @@ function renderTable(v, nb = 8) {
   fitRows(w, 18, 48, moreModels);
   w.querySelectorAll("[data-sk]").forEach(th => th.onclick = () => { const k = th.dataset.sk; S.sort = { key: k, dir: so.key === k ? -so.dir : (cols.find(c => c.k === k).lo || k === "name" || k === "provider" ? 1 : -1) }; store.set("sort", S.sort); render(); });
   $("#csvBtn").onclick = () => {
-    const q = s => `"${String(s ?? "").replace(/"/g, '""')}"`;
-    const lines = [cols.map(c => q(c.title || c.l)).join(","), ...rows.map(m => cols.map(c => q(c.get(m))).join(","))];
-    download("﻿" + lines.join("\r\n"), `ai-models-${S.D.meta.asOf || "data"}.csv`, "text/csv");
+    download(csvText([cols.map(c => c.title || c.l), ...rows.map(m => cols.map(c => c.get(m)))]), `ai-models-${S.D.meta.asOf || "data"}.csv`, "text/csv");
   };
 }
 
@@ -3558,12 +3691,11 @@ function renderFuture(v) {
     v.innerHTML = n ? ts.map((t, i) => trendCard(t, i, { wide })).join("")
       + (mc.length ? `<div style="grid-column:1/-1;display:grid;grid-template-columns:repeat(${mc.length},minmax(0,1fr));gap:12px;min-height:0">${mc.map(([spec, title, impl], i) => card(esc(title), "名前は各月の最大・最小", `<div style="position:absolute;inset:0;display:flex;flex-direction:column;gap:6px"><div class="impl" style="flex:none;font-weight:600"><span>${esc(impl)}</span></div><div style="position:relative;flex:1;min-height:0">${host("ch-mc" + i)}</div></div>`)).join("")}</div>` : "")
       : `<div class="card"><div class="empty">このカテゴリの動向データはまだありません</div></div>`;
-    const yr = d => { const t = ymd(d), y = new Date(t).getUTCFullYear(); return y + (t - Date.UTC(y, 0, 1)) / (365.25 * 864e5); };
-    mc.forEach(([spec, title], i) => { const mt = metric(spec), pts = ms.filter(m => m.released && isNum(mt.get(m))).map(m => ({ m, x: yr(m.released), y: mt.get(m) }));
+    mc.forEach(([spec, title], i) => { const mt = metric(spec), pts = ms.filter(m => m.released && isNum(mt.get(m))).map(m => ({ m, x: yearF(m.released), y: mt.get(m) }));
       const lg = /^(price|spec)/.test(spec); pts.forEach(p => { p.yv = p.y; p.tip = `${fmt.date(p.m.released)}・${mt.fmt(p.yv)}`; if (lg) p.y = Math.log10(p.y); });
       // 名前を出すのは、各月の最大・最小と「その時点の首位」の点だけ（他は名前なしの点＝密集を避ける）
       const byMo = {}; pts.forEach(p => { const k = Math.floor(p.x * 12); (byMo[k] ||= []).push(p); }); Object.values(byMo).forEach(g => { g.sort((a, b) => a.y - b.y); g[0].key = g[g.length - 1].key = true; });
-      Chart.scatter($("#ch-mc" + i), pts, { title, xFit: true, hideLabels: true, frontier: !lg, xTicks: (a, b) => { for (const st of [12, 6, 3, 2, 1]) { const out = []; for (let k = Math.ceil(a * 12 / st) * st; k <= b * 12 + 1e-6; k += st) out.push(k / 12); if (out.length >= 4 || st === 1) return out.length > 8 ? out.filter((_, i) => i % 2 === 0) : out; } }, xTick: t => { const k = Math.round(t * 12), y = Math.floor(k / 12), mo = k - y * 12 + 1; return `${y}/${String(mo).padStart(2, "0")}`; }, yTick: lg ? t => (spec.startsWith("price") ? fmt.usd : spec === "spec:context" ? fmt.tok : x => fmt.num(x, 0))(Math.pow(10, t)) : t => fmt.num(t, 0), xLabel: "発表日 →", yLabel: lg ? `${mt.name}（対数）` : "AA指数 ↑", labelIf: p => p.key || p.front, emptyMsg: "発表日と値のあるモデルが2つ以上必要です" }); });
+      Chart.scatter($("#ch-mc" + i), pts, { title, ...monthAxis, hideLabels: true, frontier: !lg, yTick: lg ? t => (spec.startsWith("price") ? fmt.usd : spec === "spec:context" ? fmt.tok : x => fmt.num(x, 0))(Math.pow(10, t)) : t => fmt.num(t, 0), xLabel: "発表日 →", yLabel: lg ? `${mt.name}（対数）` : "AA指数 ↑", labelIf: p => p.key || p.front, emptyMsg: "発表日と値のあるモデルが2つ以上必要です" }); });
   }
   // 枠に収まらない場合は背景説明（詳細）を省き、見出しのツールチップへ移す（結論と数値・図を優先）
   v.querySelectorAll(".tc.tx").forEach(tx => { if (tx.clientHeight - tx.scrollHeight > 0 || [...tx.children].reduce((a, c) => a + c.offsetHeight, 0) < tx.clientHeight - 120) tx.classList.add("roomy"); if (tx.scrollHeight > tx.clientHeight + 1) tx.classList.remove("roomy"); });
@@ -3603,7 +3735,7 @@ function renderRoadmap(v) {
       ${srcLinks(u.srcs)}
       <div class="sec-h" style="margin-top:4px">すべての予定（時期順・クリックで切替）</div>${others}
     </div>` : `<div class="empty">表示中の提供元に予定はありません</div>`;
-  v.innerHTML = card("モデルの系譜と今後の投入予定", "点＝発表済み・帯＝今後の見通し（クリックで詳細）" + (linOld ? `・1年より前の${linOld}件は省略` : ""), host("ch-lin"), { right: legend })
+  v.innerHTML = card("モデルの系譜と今後の投入予定", "点＝発表済み・帯＝見通し（押すと詳細）" + (linOld ? `・1年より前の${linOld}件は省略` : ""), host("ch-lin"), { right: legend })
     + card(u ? esc(u.name) : "予定", "選択中の見通し", detail);
   // 右の一覧が収まらない場合は、選択中以外の行を末尾から省き件数を示す（スクロールさせない）
   const det = $("#upDetail"); if (det && det.scrollHeight > det.clientHeight + 1) {
@@ -3826,13 +3958,17 @@ function refHtml(r) {
 }
 /** 版の推移：横軸＝公開日（日付の間隔は経過日数に比例）。同じ日の版は寄せて並べ、日付は1回だけ。棒＝現行・旧世代の収録モデル数 */
 function versionBars(box, asc) {
-  const W = box.clientWidth, bw = 46, gap = 4, days = x => Math.round((ymd(x.date.slice(0, 10)) - ymd(asc[0].date.slice(0, 10))) / 864e5);
+  // 版が増えても1行に収める：棒を詰め（40pxまで）、それでも入らなければ古い版から省いて件数を示す（一覧には全版が残る）
+  const W = box.clientWidth, days0 = new Set(asc.map(x => x.date.slice(0, 10))).size, bw = clamp(Math.floor((W - days0 * 12) / asc.length) - 2, 40, 46), gap = 2, sep = 12, all = asc.length;
+  while (asc.length > 2 && asc.length * (bw + gap) + new Set(asc.map(x => x.date.slice(0, 10))).size * sep > W) asc = asc.slice(1);
+  if (asc.length < all) box.closest(".card").querySelector(".card-h .sub").append(`・古い${all - asc.length}版は省略`);
+  const days = x => Math.round((ymd(x.date.slice(0, 10)) - ymd(asc[0].date.slice(0, 10))) / 864e5);
   const groups = []; asc.forEach(x => { const d = x.date.slice(0, 10), g = groups[groups.length - 1]; g && g.d === d ? g.xs.push(x) : groups.push({ d, day: days(x), xs: [x] }); });
-  const span = Math.max(1, groups[groups.length - 1].day), need = groups.reduce((a, g) => a + g.xs.length * (bw + gap) + 18, 0), scale = Math.max(0, (W - need) / span);
-  let x = 0, prevDay = 0; groups.forEach(g => { x += (g.day - prevDay) * scale; g.x = x; x += g.xs.length * (bw + gap) + 18; prevDay = g.day; });
+  const span = Math.max(1, groups[groups.length - 1].day), need = groups.reduce((a, g) => a + g.xs.length * (bw + gap) + sep, 0), scale = Math.max(0, (W - need) / span);
+  let x = 0, prevDay = 0; groups.forEach(g => { x += (g.day - prevDay) * scale; g.x = x; x += g.xs.length * (bw + gap) + sep; prevDay = g.day; });
   const mx = Math.max(1, ...asc.map(v => v.snapshot?.models || 0));
   box.innerHTML = groups.map(g => `<div class="vg" style="left:${g.x}px">${g.xs.map(v => { const s = v.snapshot || {}, cu = (s.models || 0) - (s.legacy || 0), on = v.version === S.ver;
-      return `<button class="vb" data-v="${esc(v.version)}" aria-pressed="${on}" title="v${esc(v.version)}（${esc(v.date)}）：モデル${s.models ?? "—"}件（現行${cu}・旧世代${s.legacy ?? 0}）"><b class="num">v${esc(v.version)}</b>${vBadge(v.type)}<span class="vbn num">${s.models ?? "—"}</span><span class="vbt"><i class="lg" style="height:${(s.legacy || 0) / mx * 100}%"></i><i class="cu" style="height:${cu / mx * 100}%"></i></span></button>`; }).join("")}<span class="vgd num">${esc(fmt.date(g.d).slice(5))}</span></div>`).join("") + `<i class="vbase"></i>`;
+      return `<button class="vb" style="width:${bw}px" data-v="${esc(v.version)}" aria-pressed="${on}" title="v${esc(v.version)}（${esc(v.date)}）：モデル${s.models ?? "—"}件（現行${cu}・旧世代${s.legacy ?? 0}）"><b class="num">v${esc(v.version)}</b>${vBadge(v.type)}<span class="vbn num">${s.models ?? "—"}</span><span class="vbt"><i class="lg" style="height:${(s.legacy || 0) / mx * 100}%"></i><i class="cu" style="height:${cu / mx * 100}%"></i></span></button>`; }).join("")}<span class="vgd num">${esc(fmt.date(g.d).slice(5))}</span></div>`).join("") + `<i class="vbase"></i>`;
 }
 function renderVersions(v) {
   const D = S.D, vs = versions();
@@ -3873,9 +4009,402 @@ function renderVersions(v) {
 }
 
 /* ==================================================================
+   集計・グラフ — データベース（DB）→ 集計エンジン（Lab.run）→ 画面（renderLab / renderLabDb）
+   データの正は seed の JSON だけ。ここでは「1記録＝1モデル×1ベンチ」の表と、選べる項目の一覧を導出する（二重に持たない）
+   ================================================================== */
+const DB = {
+  /** 選べる数値項目（分野ごと）。ベンチや分野を JSON に足せば自動で増える */
+  fields() {
+    return [...S.D.cats.map(c => ({ label: c.short || c.label, specs: S.D.benchmarks.filter(b => (b.category || "other") === c.id).map(b => "bench:" + b.id) })),
+      { label: "価格・仕様", specs: ["price:blended", "price:input", "price:output", "spec:speed", "spec:context", "spec:maxOutput"] }];
+  },
+  /** 記録の表：1行＝1モデル×1ベンチ。順位は渡したモデル群の中で付ける */
+  results(ms = visible()) {
+    return S.D.benchmarks.flatMap(b => { const r = ranked(metric("bench:" + b.id), ms);
+      return r.map(({ m, v }) => ({ m, b, v, rank: 1 + r.findIndex(x => x.v === v), n: r.length, src: S.D.src.get(m.scores[b.id].src) || null, note: m.scores[b.id].note || "" })); });
+  },
+  /** 0〜1 にそろえる（1＝最良）。基準は収録している全モデルの範囲に固定し、絞り込みで点数が動かないようにする */
+  norm(mt) {
+    if (this._D !== S.D) { this._D = S.D; this._n = new Map(); }
+    if (!this._n.has(mt.key)) {
+      const f = mt.log ? Math.log10 : x => x, vs = S.D.models.map(m => mt.get(m)).filter(v => isNum(v) && (!mt.log || v > 0)).map(f), lo = Math.min(...vs), hi = Math.max(...vs);
+      this._n.set(mt.key, hi > lo ? v => { const t = clamp((f(v) - lo) / (hi - lo), 0, 1); return mt.higher === false ? 1 - t : t; } : null);
+    }
+    return this._n.get(mt.key);
+  },
+};
+const LAB_MAX = 4, LAB_FEW = 3;   // 値は4つまで／群は3モデル未満なら「参考」
+const quarterNo = d => +d.slice(0, 4) * 4 + Math.floor((+d.slice(5, 7) - 1) / 3), quarterName = n => `${Math.floor(n / 4)}年 ${n % 4 * 3 + 1}〜${n % 4 * 3 + 3}月`;
+const LAB_DIMS = [
+  { id: "model", label: "モデル" },
+  { id: "provider", label: "提供元", key: m => m.prov.label, color: m => m.prov.color },
+  { id: "tier", label: "位置づけ", key: m => m.tier || "—" },
+  { id: "gen", label: "世代", key: m => m.legacy ? "旧世代" : "現行" },
+  { id: "open", label: "重みの公開", key: m => isOpen(m) ? "オープン" : "非公開" },
+  { id: "quarter", label: "発表時期", time: true, key: m => quarterName(quarterNo(m.released)), order: m => String(quarterNo(m.released)), slots: rows => { const a = +rows[0].ord, n = +rows.at(-1).ord - a + 1; return Array.from({ length: n }, (_, i) => quarterName(a + i)); } },
+];
+const isOpen = m => m.openWeights === "yes" || m.openWeights === "partial";
+const LAB_AGG = { med: ["中央値", "極端な値に引っ張られにくい"], avg: ["平均", "全モデルの平均"], best: ["最良", "最も良い1モデルの値。モデル数が多い群ほど有利になる"], n: ["件数", "値のあるモデルの数"] };
+const LAB_OPS = { ge: "以上", le: "以下", has: "を含む" };
+const LAB_PRESETS = [
+  ["賢くて安いのは？", { y: [["bench:aa_index", 1]], x: "price:blended" }],
+  ["コード7：安さ3で選ぶなら？", { y: [["bench:tb4", 7], ["price:blended", 3]], x: "model" }],
+  ["提供元ごとの実力は？", { y: [["bench:aa_index", 1]], x: "provider", a: "med" }],
+  ["オープンは追いついた？", { y: [["bench:aa_index", 1]], x: "spec:date", s: "open" }],
+  ["コードの得意・不得意は？", { y: [["bench:tb4", 1], ["bench:deepswe", 1]], x: "model", m: "side" }],
+  ["速いモデルは高い？", { y: [["spec:speed", 1]], x: "price:blended" }],
+];
+const median = vs => { const s = [...vs].sort((a, b) => a - b), k = s.length >> 1; return s.length % 2 ? s[k] : (s[k - 1] + s[k]) / 2; };
+/** 順位相関（スピアマン）。単位や桁の違いに左右されない */
+function rankCorr(ps) {
+  const rk = vs => vs.map(v => { const lt = vs.filter(x => x < v).length, eq = vs.filter(x => x === v).length; return lt + (eq + 1) / 2; });
+  const a = rk(ps.map(p => p[0])), b = rk(ps.map(p => p[1])), avg = v => v.reduce((x, y) => x + y, 0) / v.length, ma = avg(a), mb = avg(b);
+  const c = a.reduce((t, x, i) => t + (x - ma) * (b[i] - mb), 0), d = Math.sqrt(a.reduce((t, x) => t + (x - ma) ** 2, 0) * b.reduce((t, x) => t + (x - mb) ** 2, 0));
+  return d ? c / d : 0;
+}
+
+/** ベンチ値の小数の桁を、並べる値の中でそろえる（77% と 78.8% を混ぜない） */
+const evenFmt = (mt, vs) => mt.bench && !["Elo", "$"].includes(mt.unit) && vs.some(v => isNum(v) && Math.abs(v - Math.round(v)) > 0.04) ? { ...mt, fmt: v => isNum(v) ? fmt.num(v, 1) + (mt.unit === "%" ? "%" : "") : "—" } : mt;
+/** 組み立ての状態 q = { y:[[項目,重み]], m:"mix|side", x:切り口か数値項目, a:集計方法, p:一部欠けも参考表示, s:"all|open", c:[{f,o,v}] } */
+const Lab = {
+  /** 不明な項目を捨て、欠けた値を既定で補う（URL・保存データ・データ差し替え後の安全策） */
+  sane(q) {
+    const d = { y: [], m: "mix", x: "model", a: "med", p: false, s: "all", c: [], ...(q || LAB_PRESETS[0][1]) };
+    const y = (Array.isArray(d.y) ? d.y : []).filter((e, i, a) => Array.isArray(e) && metric(e[0]) && !metric(e[0]).date && a.findIndex(z => z[0] === e[0]) === i).slice(0, LAB_MAX).map(([s, w]) => [s, clamp(Math.round(+w) || 1, 1, 9)]);
+    return { y, m: d.m === "side" ? "side" : "mix", x: LAB_DIMS.some(z => z.id === d.x) || metric(d.x) ? d.x : "model", a: LAB_AGG[d.a] ? d.a : "med", p: !!d.p, s: d.s === "open" ? "open" : "all",
+      c: (Array.isArray(d.c) ? d.c : []).filter(c => c && LAB_OPS[c.o] && (c.f === "name" ? c.o === "has" : metric(c.f) && c.o !== "has")).slice(0, 3).map(c => ({ f: c.f, o: c.o, v: String(c.v ?? "") })) };
+  },
+  /** URL用の文字列。同じ図が開くよう、上部の絞り込み（旧世代・オープン・提供元）も含める */
+  encode(q0) {
+    const q = this.sane(q0), p = new URLSearchParams();
+    p.set("y", q.y.map(([s, w]) => s + "*" + w).join(",")); p.set("x", q.x);
+    if (q.m !== "mix") p.set("m", q.m); if (q.a !== "med") p.set("a", q.a); if (q.p) p.set("p", 1); if (q.s !== "all") p.set("s", q.s);
+    q.c.forEach(c => p.append("c", [c.f, c.o, c.v].join("~")));
+    p.set("l", S.f.legacy ? 1 : 0); if (S.f.open) p.set("o", 1); if (S.f.off.size) p.set("off", [...S.f.off].join(","));
+    return p.toString();
+  },
+  apply(str) {
+    const p = new URLSearchParams(str), g = (k, d) => p.get(k) ?? d;
+    S.lab = { y: g("y", "").split(",").filter(Boolean).map(e => { const i = e.lastIndexOf("*"); return i < 0 ? [e, 1] : [e.slice(0, i), +e.slice(i + 1)]; }), x: g("x", "model"), m: g("m", "mix"), a: g("a", "med"), p: g("p", "") === "1", s: g("s", "all"), c: p.getAll("c").map(e => { const [f, o, ...v] = e.split("~"); return { f, o, v: v.join("~") }; }) };
+    if (p.has("l")) { S.f.legacy = p.get("l") === "1"; S.f.open = p.get("o") === "1"; S.f.off = new Set(g("off", "").split(",").filter(Boolean)); persistF(); }
+    store.set("lab", S.lab);
+  },
+  test(c, m) {
+    if (c.v === "") return true;   // 値が未入力の条件は効かせない
+    if (c.f === "name") return m.name.toLowerCase().includes(c.v.toLowerCase());
+    const mt = metric(c.f), a = mt.get(m), b = mt.date ? (/^\d{4}-\d{2}-\d{2}$/.test(c.v) ? yearF(c.v) : NaN) : +c.v;
+    return isNum(a) && isNum(b) && (c.o === "ge" ? a >= b - 1e-9 : a <= b + 1e-9);
+  },
+  /** 集計エンジン（純粋関数）。facets＝図1枚ぶんの結果。棒：rows=[{m,v,ref,n,total,dots}]／散布：rows=[{m,x,y,ref}] */
+  run(q0 = S.lab, all = visible()) {
+    const q = this.sane(q0), pool = all.filter(m => q.c.every(c => this.test(c, m)));
+    const ys = q.y.map(([s, w]) => ({ s, w, mt: evenFmt(metric(s), pool.map(metric(s).get)) })), mix = q.m === "mix" && ys.length > 1, W = ys.reduce((t, y) => t + y.w, 0);
+    const dim = LAB_DIMS.find(d => d.id === q.x), xm = dim ? null : evenFmt(metric(q.x), pool.map(metric(q.x).get));
+    let mts = ys.map(y => y.mt);
+    if (mix) {
+      const got = new Map(all.map(m => { const h = ys.filter(y => isNum(y.mt.get(m)) && DB.norm(y.mt)); const w = h.reduce((t, y) => t + y.w, 0);
+        return [m, h.length ? { v: h.reduce((t, y) => t + y.w * DB.norm(y.mt)(y.mt.get(m)), 0) / w * 100, k: h.length, ok: w >= W / 2 } : null]; }));
+      mts = [{ key: "mix", mix: true, name: "合成スコア", short: "合成スコア", unit: "点", higher: true, max: 100, fmt: v => fmt.num(v, 1) + "点", have: m => got.get(m)?.k || 0,
+        get: m => { const g = got.get(m); /* 一部だけの参考値も、重みの半分以上がそろうものに限る（安さだけで満点になるのを防ぐ） */ return g && (g.k === ys.length || q.p && g.ok) ? g.v : null; } }];
+    }
+    const ref = (mt, m) => !!mt.mix && mt.have(m) < ys.length;
+    const facets = mts.map(mt => {
+      const sg = mt.higher === false ? -1 : 1, by = (a, b) => !!a.ref - !!b.ref || sg * (b.v - a.v);
+      let rs = pool.filter(m => isNum(mt.get(m))).map(m => ({ m, v: mt.get(m), ref: ref(mt, m) }));
+      if (xm) { rs = rs.filter(r => isNum(xm.get(r.m)) && (!xm.log || xm.get(r.m) > 0)).map(r => ({ ...r, x: xm.get(r.m), y: r.v })).sort(by); return { mt, rows: rs, n: rs.length }; }
+      if (dim.id === "model") return { mt, rows: rs.sort(by), n: rs.length };
+      const has = m => !dim.time || !!m.released;   // 発表日が不明なモデルは、時期ごとの集計に入れない
+      const gs = new Map(); pool.filter(has).forEach(m => { const k = dim.key(m); (gs.get(k) || gs.set(k, { k, ms: [], total: 0 }).get(k)).total++; });
+      rs.filter(r => !r.ref && has(r.m)).forEach(r => gs.get(dim.key(r.m))?.ms.push(r));
+      const f = { med: median, avg: vs => vs.reduce((a, b) => a + b, 0) / vs.length, best: vs => sg > 0 ? Math.max(...vs) : Math.min(...vs), n: vs => vs.length }[q.a];
+      const rows = [...gs.values()].filter(g => g.ms.length).map(g => { g.ms.sort(by); const m0 = g.ms[0].m;
+        return { m: { id: "", name: g.k, prov: { label: "", color: dim.color ? dim.color(m0) : null } }, v: f(g.ms.map(r => r.v)), n: g.ms.length, total: g.total, best: g.ms[0], ms: g.ms.map(r => r.m), ref: q.a !== "n" && g.ms.length < LAB_FEW, dots: q.a === "n" ? null : g.ms.map(r => ({ m: r.m, v: r.v })), ord: dim.order ? dim.order(m0) : null }; });
+      rows.sort(dim.time ? (a, b) => a.ord.localeCompare(b.ord) : q.a === "n" ? (a, b) => b.v - a.v : by);
+      if (q.a !== "n") mt = evenFmt(mt, rows.map(x => x.v));
+      return { mt: q.a === "n" ? { ...mt, higher: true, max: null, unit: "", bench: null, count: true, fmt: v => v + "モデル" } : mt, rows, n: rows.reduce((t, r) => t + r.n, 0) };
+    });
+    return { q, all, pool, ys, W, mix, dim, xm, facets };
+  },
+  /** 最前線：横軸の値が同じかより良い中で、縦軸がこれより良いモデルがないもの（散布図の破線と同じ規則） */
+  front(rows, xm, mt) {
+    const dx = xm.higher ? -1 : 1, sg = mt.higher === false ? -1 : 1, out = []; let best = -Infinity;
+    rows.filter(r => !r.ref).sort((a, b) => dx * (a.x - b.x) || sg * (b.y - a.y)).forEach(r => { if (sg * r.y > best) { out.push(r); best = sg * r.y; } });
+    return out.reverse();
+  },
+  /** 最前線の代表：縦軸の最良・前線の真ん中・横軸の最良 */
+  reps: fr => fr.length < 3 ? fr : [fr[0], fr[(fr.length - 1) >> 1], fr.at(-1)],
+  /** 2系列（オープン／非公開）の最良記録の差の移り変わり。どちらかが記録を更新した時点ごとに1件 */
+  gaps(rows, mt) {
+    const sg = mt.higher === false ? -1 : 1, out = []; let a = null, b = null;
+    const rs = rows.filter(r => !r.ref).sort((p, q) => p.x - q.x);
+    [...new Set(rs.map(r => r.x))].forEach(x => { let ch = false; rs.filter(r => r.x === x).forEach(r => { if (isOpen(r.m)) { if (a == null || sg * r.y > sg * a) { a = r.y; ch = true; } } else if (b == null || sg * r.y > sg * b) { b = r.y; ch = true; } });
+      if (ch && a != null && b != null) out.push({ x, a, b, d: sg * (b - a), at: rs.find(r => r.x === x).m.released }); });
+    return out;
+  },
+  /** 並べた図のすべてに値があるモデルと、その中での順位（得意・不得意を同じ土俵で比べる） */
+  shared(r) {
+    if (r.facets.length < 2 || r.xm || r.dim.id !== "model") return null;
+    const ms = r.facets[0].rows.map(x => x.m).filter(m => r.facets.every(f => f.rows.some(x => x.m === m)));
+    return new Map(ms.map(m => [m, r.facets.map(f => { const v = f.mt.get(m), s = f.mt.higher === false ? -1 : 1; return 1 + ms.filter(z => s * f.mt.get(z) > s * v).length; })]));
+  },
+  /** 2つの値で順位の差が最も大きいモデル（得意・不得意が最もはっきりしている）。共通のモデルが少ない・差が1以下なら null */
+  swing(r, sh = this.shared(r)) {
+    if (r.facets.length !== 2 || !(sh?.size >= 4)) return null;
+    const [m, k] = [...sh].sort((p, s) => Math.abs(s[1][0] - s[1][1]) - Math.abs(p[1][0] - p[1][1]))[0]; return Math.abs(k[0] - k[1]) > 1 ? { m, k } : null;
+  },
+  /** 図の題名＝いまの組み合わせを表す文 */
+  title(r, f) {
+    const y = f.mt.mix ? `合成スコア（${r.ys.map(y => y.mt.short).join("＋")}）` : f.mt.short;
+    return r.xm ? (r.xm.date ? `${y}の推移` : `${y} と ${r.xm.short}`) : r.dim.id === "model" ? `モデルごとの${y}` : f.mt.count ? `${r.dim.label}ごとのモデル数（${y}の値あり）` : `${r.dim.label}ごとの${y}（${LAB_AGG[r.q.a][0]}）`;
+  },
+};
+const labState = () => S.lab = Lab.sane(S.lab);
+/** 組み立てを変えて描き直す（保存・URL反映・押していた部品へのフォーカス復元まで） */
+function labSet(patch) {
+  S.lab = Lab.sane({ ...labState(), ...patch }); store.set("lab", S.lab);
+  const k = document.activeElement?.dataset?.fk; go("lab", "build");
+  if (k) $(`[data-fk="${CSS.escape(k)}"]`)?.focus();
+}
+const labDiff = (mt, d) => mt.unit === "%" ? fmt.num(d, 1) + "ポイント" : mt.mix ? fmt.num(d, 1) + "点" : mt.fmt(d);
+
+function labConclusion(b, C) {
+  labState(); const r = Lab.run(), f = r.facets[0], cmp = rs => rs.length > 1 ? compareWith(rs.slice(0, 3).map(x => x.m.id), `上位${Math.min(3, rs.length)}つを比較`) : null;
+  if (!f) return C("左の①で、見たい値を選んでください", null, null);
+  const ok = f.rows.filter(x => !x.ref), nm = esc(f.mt.short);
+  if (!f.rows.length) return C("この組み合わせに当てはまるモデルがありません。図の中の案から条件をゆるめられます", "当てはまるモデルがありません", null);
+  if (!ok.length) return C(r.dim && r.dim.id !== "model" ? `どの群も ${LAB_FEW} モデル未満のため、優劣は判断できません（参考表示）` : "全項目の値がそろったモデルはなく、すべて参考値です", null, null);
+  if (r.facets.length > 1) {
+    const sh = Lab.shared(r), tops = [...new Set(r.facets.map(x => { const z = x.rows.filter(y => !y.ref); return z.length ? (z[0].ms ? z[0].best.m : [...z].sort((p, s) => (x.mt.higher === false ? 1 : -1) * (p.v - s.v))[0].m).id : null; }).filter(Boolean))], act = tops.length > 1 ? compareWith(tops, "各項目の最良を比較") : null;
+    const h = r.facets.map(x => [x, x.rows.filter(z => !z.ref)]).filter(x => x[1].length).map(([x, z]) => `${esc(x.mt.short)} は ${b([...z].sort((p, s) => (x.mt.higher === false ? 1 : -1) * (p.v - s.v))[0].m.name)}`), w = r.dim && r.dim.id !== "model" ? `${LAB_AGG[r.q.a][0]}の${r.q.a === "best" ? "首位" : r.q.a === "n" ? "最多" : "最良"}` : "最良";
+    // 同じモデルの順位が項目で大きく違うとき、それが「得意・不得意」の答えになる
+    const sw = Lab.swing(r, sh); if (sw) { const { m, k } = sw; return C(`${w}：${h.join("、")}。差が最も大きいのは ${b(m.name)}（両方に値のある ${sh.size} モデル中 ${k[0]}位と${k[1]}位）`, `得意・不得意の差が最大なのは ${b(m.name)}（両方に値のある ${sh.size} モデル中 ${k[0]}位と${k[1]}位）`, act || compareWith([m.id, ...tops], "2つを比較")); }
+    return C(`${w}：${h.join("、")}`, `${w}：${h.slice(0, 2).join("、")}`, act);
+  }
+  if (r.xm?.date) {
+    const top = [...ok].sort((a, c) => (f.mt.higher === false ? 1 : -1) * (a.v - c.v));
+    if (r.q.s === "open") { const o = top.find(x => isOpen(x.m)), c = top.find(x => !isOpen(x.m)); if (o && c) {
+      const gs = Lab.gaps(f.rows, f.mt), now = gs.at(-1), mn = gs.reduce((p, g) => Math.abs(g.d) < Math.abs(p.d) ? g : p, gs[0]), D = d => esc(labDiff(f.mt, Math.abs(d))), who = now.d <= 0 ? "追いついた" : "まだ追いついていない";
+      return C(`${b(who)}：差は ${b(D(now.d))}（オープン ${esc(o.m.name)} ${esc(f.mt.fmt(o.v))}・非公開 ${esc(c.m.name)} ${esc(f.mt.fmt(c.v))}）。${now.d <= 0 ? "" : mn === now ? "これまでで最も近い" : `${fmt.date(mn.at)}の ${D(mn.d)} から広がった`}${now.d > 0 && gs.some(g => g.d < 0) ? "（現行モデル内では一時オープンが先行）" : ""}`, `${b(who)}：差は ${b(D(now.d))}${now.d > 0 && mn !== now ? `（${fmt.date(mn.at).slice(5)}は ${D(mn.d)}）` : ""}${now.d > 0 && gs.some(g => g.d < 0) ? "。一時はオープンが先行" : ""}`, compareWith([o.m.id, c.m.id], "2つを比較")); } }
+    return C(`${nm} の最良記録は ${b(top[0].m.name)}（${esc(f.mt.fmt(top[0].v))}・${fmt.date(top[0].m.released)}発表）`, null, cmp(top));
+  }
+  if (r.xm) {
+    if (ok.length < 8) return C(`${nm} の最良は ${b(ok[0].m.name)}（${esc(f.mt.fmt(ok[0].v))}）。${ok.length} モデルしかなく、${esc(r.xm.short)}との関係は判断できません`, `${nm} の最良は ${b(ok[0].m.name)}（${ok.length} モデル）`, cmp(ok));
+    const k = rankCorr(ok.map(x => [x.x, x.y])), a = Math.abs(k), rel = `順位相関 ${k < 0 ? "−" : "+"}${a.toFixed(2)}・${ok.length} モデル`, xs = esc(r.xm.short);
+    // 良し悪しの向きが両方にある組（賢さ×安さなど）は、両立の最前線にいるモデルを答える
+    if (r.xm.higher != null) {
+      const fr = Lab.front(ok, r.xm, f.mt), rp = Lab.reps(fr), cheap = r.xm.key.startsWith("price:"), tag = [`${nm} 最良`, "中間", cheap ? "最安" : `${xs} 最良`], tags = rp.length === 3 ? tag : [tag[0], tag[2]];
+      const say = full => rp.map((x, i) => `${tags[i]}は ${b(x.m.name)}（${full ? esc(f.mt.fmt(x.y)) + "・" : ""}${esc(bare(r.xm)(x.x))}）`).join("、");
+      return C(rp.length > 1 ? say(true) : `${b(rp[0].m.name)} が ${nm} と${xs}の両方で最良`, rp.length > 1 ? say(false) : null, rp.length > 1 ? compareWith(rp.map(x => x.m.id), `この${rp.length}つを比較`) : cmp(ok));
+    }
+    return C(`${xs}と ${nm} の関係：${a < 0.3 ? "はっきりしない" : `一方が大きいほど、もう一方も${k > 0 ? "大きい" : "小さい"}傾向`}（${rel}）`, null, cmp(ok));
+  }
+  if (r.dim.id === "model") return C(`${nm} の最良は ${b(ok[0].m.name)}（${esc(f.mt.fmt(ok[0].v))}）${ok[1] ? `、次点は ${esc(ok[1].m.name)}（差 ${esc(labDiff(f.mt, Math.abs(ok[0].v - ok[1].v)))}）` : ""}`, `${nm} の最良は ${b(ok[0].m.name)}`, cmp(ok));
+  const g = [...ok].sort((a, c) => (f.mt.higher === false ? 1 : -1) * (a.v - c.v));
+  return C(f.mt.count ? `最も多いのは ${b(g[0].m.name)}（${g[0].v} モデル）` : g.length < 2 ? `${LAB_FEW} モデル以上そろう群は ${b(g[0].m.name)} だけのため、群どうしは比べられません` : `${LAB_AGG[r.q.a][0]}が最も良いのは ${b(g[0].m.name)}（${esc(f.mt.fmt(g[0].v))}・${g[0].n} モデル）、次は ${esc(g[1].m.name)}（${esc(f.mt.fmt(g[1].v))}・${g[1].n} モデル）`, `最も良いのは ${b(g[0].m.name)}（${esc(f.mt.fmt(g[0].v))}）`, g[0].ms.length > 1 ? compareWith(g[0].ms.slice(0, 3).map(m => m.id), `${g[0].m.name}の上位を比較`) : null);
+}
+
+/** 当てはまるモデルがないとき、1手で値が出る案だけを、出る件数つきで返す */
+function labFixes(r) {
+  const base = Lab.run(r.q).facets[0]?.n || 0, all = S.D.models.filter(m => !S.f.off.has(m.provider) && (!S.f.open || isOpen(m)));
+  const c = [["旧世代も含める", () => Lab.run(r.q, all), () => { S.f.legacy = true; persistF(); render(); syncHash(); }]].filter(() => !S.f.legacy);
+  if (r.q.c.length) c.push(["③の条件をすべて外す", () => Lab.run({ ...r.q, c: [] }), () => labSet({ c: [] })]);
+  if (r.mix && !r.q.p) c.push(["一部の値だけでも参考表示", () => Lab.run({ ...r.q, p: true }), () => labSet({ p: true })]);
+  if (r.ys.length > 1) r.ys.forEach(y => { const ny = r.q.y.filter(z => z[0] !== y.s); c.push([`「${y.mt.short}」を外す`, () => Lab.run({ ...r.q, y: ny }), () => labSet({ y: ny })]); });
+  return c.map(([label, run, act]) => ({ label, n: run().facets[0]?.n || 0, act })).filter(x => x.n > base).slice(0, 4);
+}
+
+function renderLab(v) {
+  const q = labState(), r = Lab.run(q), on = new Map(q.y.map(([s], i) => [s, i + 1])), adding = q.m === "mix" && q.y.length > 0;
+  v.style.gridTemplateColumns = "318px minmax(0,1fr)"; v.style.gridTemplateRows = "minmax(0,1fr)";
+  const cnt = s => { const need = adding ? [...new Set([...on.keys(), s])] : [s]; return r.pool.filter(m => need.every(k => isNum(metric(k).get(m)))).length; };
+  const own = s => r.pool.filter(m => isNum(metric(s).get(m))).length, both = adding ? r.pool.filter(m => q.y.every(([k]) => isNum(metric(k).get(m)))).length : 0;
+  const chips = DB.fields().map(g => `<div class="pks"><span class="lgl">${esc(g.label)}</span>${g.specs.map(s => { const mt = metric(s), i = on.get(s), n = cnt(s), full = !i && on.size >= LAB_MAX;
+    return `<button class="pk${n ? "" : " zero"}" data-y="${s}" data-fk="y-${s}" aria-pressed="${!!i}"${full ? " disabled" : ""} title="${esc(`${mt.name}${mt.bench?.desc ? "：" + mt.bench.desc : ""}\n値のあるモデル ${own(s)}${!i && adding ? `。加えると、そろうモデルは ${both}→${n}` : ""}${full ? `\n値は${LAB_MAX}つまで。どれかを外すと選べます` : ""}`)}">${i ? `<i>${i}</i>` : ""}${esc(mt.short)}<span class="num">${n}</span></button>`; }).join("")}</div>`).join("");
+  const seg = (name, cur, opts) => `<div class="seg" role="group" aria-label="${name}">${opts.map(([id, l, t]) => `<button data-set="${name}" data-v="${id}" data-fk="${name}-${id}" aria-pressed="${cur === id}"${t ? ` title="${esc(t)}"` : ""}>${esc(l)}</button>`).join("")}</div>`;
+  const weights = r.mix ? `<div class="lw">${r.ys.map((y, i) => `<div><span class="wn"><i>${i + 1}</i>${esc(y.mt.short)}</span><button data-w="${i}" data-d="-1" data-fk="w-${i}"${y.w <= 1 ? " disabled" : ""} aria-label="${esc(y.mt.short)}の重みを下げる">−</button><span class="wb wide"><i style="width:${y.w / r.W * 100}%;background:var(--seq-hi)"></i></span><button data-w="${i}" data-d="1" data-fk="w+${i}"${y.w >= 9 ? " disabled" : ""} aria-label="${esc(y.mt.short)}の重みを上げる">＋</button><b class="num">${Math.round(y.w / r.W * 100)}%</b></div>`).join("")}</div>` : "";
+  const numOpts = (cur, date) => DB.fields().map(g => `<optgroup label="${esc(g.label)}">${g.specs.map(s => `<option value="${s}"${s === cur ? " selected" : ""}>${esc(metric(s).short)}</option>`).join("")}</optgroup>`).join("") + (date ? `<option value="spec:date"${cur === "spec:date" ? " selected" : ""}>発表日</option>` : "");
+  const isNumX = r.xm && !r.xm.date;
+  const cond = q.c.map((c, i) => { const mt = c.f === "name" ? null : metric(c.f);
+    return `<div class="lc"><select class="select sm" data-c="${i}" data-k="f" data-fk="cf${i}" aria-label="条件の項目"><option value="name"${mt ? "" : " selected"}>モデル名</option>${numOpts(c.f, true)}</select><input class="input" data-c="${i}" data-k="v" data-fk="cv${i}" type="${!mt ? "text" : mt.date ? "date" : "number"}" step="any" value="${esc(c.v)}" placeholder="${mt ? esc(mt.unit) : "例 Opus"}" aria-label="条件の値">${mt ? `<select class="select sm" data-c="${i}" data-k="o" data-fk="co${i}" aria-label="条件の向き"><option value="ge"${c.o === "ge" ? " selected" : ""}>以上</option><option value="le"${c.o === "le" ? " selected" : ""}>以下</option></select>` : '<span class="t2">を含む</span>'}<button class="xb" data-cx="${i}" aria-label="この条件を外す" title="この条件を外す">✕</button></div>`; }).join("");
+  const panel = `<div class="labp" id="labP">
+    <div class="ls"><h3><b>1</b>どの値を見る？<span>${on.size >= LAB_MAX ? `値は${LAB_MAX}つまで（外すと選べます）` : `数字＝${adding ? "選ぶとそろう" : "値のある"}モデル数`}</span></h3>${chips}
+      ${q.y.length > 1 ? seg("m", q.m, [["mix", "1つの点数に合成", "各項目を0〜100にそろえ、重みをつけて平均する"], ["side", "並べて比べる", "項目ごとに図を分けて並べる"]]) : ""}${weights}</div>
+    <div class="ls"><h3><b>2</b>何ごとに見る？</h3><div class="pks">${LAB_DIMS.map(d => `<button class="pk" data-x="${d.id}" data-fk="x-${d.id}" aria-pressed="${q.x === d.id}">${esc(d.label)}</button>`).join("")}<button class="pk" data-x="spec:date" data-fk="x-date" aria-pressed="${q.x === "spec:date"}" title="発表日を横軸にして、最良記録の伸びを見る">推移</button></div>
+      <label class="lx${isNumX ? " on" : ""}">または、関係を見る<select class="select sm" id="labX" data-fk="labX" aria-label="横軸にする数値項目"><option value="">横軸を選ぶ</option>${numOpts(isNumX ? q.x : "")}</select></label>
+      ${r.dim && r.dim.id !== "model" ? seg("a", q.a, Object.entries(LAB_AGG).map(([k, [l, t]]) => [k, l, t])) : ""}${r.xm?.date ? seg("s", q.s, [["all", "最良の線は1本"], ["open", "オープン／非公開で分ける"]]) : ""}</div>
+    <div class="ls"><h3><b>3</b>条件で絞る<span>表示中 ${r.all.length} → 対象 ${r.pool.length} モデル</span></h3>${cond}${q.c.length < 3 ? '<button class="go add" id="labAdd" data-fk="add">条件を追加</button>' : ""}
+      ${r.mix ? `<label class="row lchk"><input type="checkbox" id="labPart" data-fk="part"${q.p ? " checked" : ""}>値が一部だけのモデルも参考に表示（重みの半分以上）</label>` : ""}</div></div>`;
+  const cur = Lab.encode(q), k = Math.max(1, r.facets.length), cols = k === 4 ? 2 : k;
+  const presets = LAB_PRESETS.map(([t, p], i) => `<button class="pk" data-ps="${i}" aria-pressed="${JSON.stringify(Lab.sane(p)) === JSON.stringify(q)}">${esc(t)}</button>`).join("");
+  const saved = S.labSaved.length ? `<details class="menu"><summary class="btn sm">保存した図 ${S.labSaved.length}</summary><div>${S.labSaved.map((s, i) => `<span><button data-sv="${i}">${esc(s.t)}</button><button class="xb" data-sx="${i}" aria-label="${esc(s.t)}を削除" title="削除">✕</button></span>`).join("")}</div></details>` : "";
+  const menu = `<details class="menu"><summary class="btn sm">書き出し</summary><div><button data-ex="png">画像（PNG）で保存</button><button data-ex="csv">集計結果をCSVで保存</button><button data-ex="url">同じ図が開くURLをコピー</button></div></details>`;
+  const hollow = r.facets.some(f => f.rows.some(x => x.ref)), dimG = r.dim && r.dim.id !== "model";
+  const legend = [dimG && q.a !== "n" ? "小さな点＝各モデル" : "", hollow ? `中抜き＝参考（${dimG ? `${LAB_FEW}モデル未満` : "値が一部だけ"}）` : ""].filter(Boolean), scope = S.f.legacy ? "旧世代を含む" : r.xm?.date ? "現行のみ（旧世代の記録は除く）" : "現行のみ", sh = Lab.shared(r), pale = sh?.size && r.facets.some(f => f.rows.some(x => !sh.has(x.m)));
+  const k2 = r.facets.length, near = []; if (pale) { if (k2 === 2) near.push(`淡色＝片方のみ・順位は共通${sh.size}中`); else legend.push("淡色＝ほかの項目に値がないモデル"); }
+  const parts = f => [`値あり ${f.n}/${r.pool.length} モデル`, ...near, ...(k > 1 ? [] : [scope, ...legend])], sub = f => parts(f).join("・"), spans = xs => xs.map((x, i) => `<span class="sp">${i ? "・" : ""}${x}</span>`).join("");
+  const foot = r.mix ? `<div class="caveat"><span>合成スコア＝各項目を、収録する全モデルの最下位0〜最良100にそろえ（価格・速度・長さは桁で比較）、重みで平均。${r.ys.some(y => y.mt.bench?.category === "index") && r.ys.filter(y => y.mt.bench).length > 1 ? "AA指数は複数ベンチの合成なので、個別ベンチと混ぜると一部を二重に数えます。" : ""}</span></div>` : "";
+  const dl = r.xm?.date ? `<span class="legend">${(q.s === "open" ? [["2 3", "◆ オープンの最良"], ["7 3", "● 非公開の最良"]] : [["4 4", "その時点の最良"]]).map(([d, l]) => `<span><svg width="26" height="8" aria-hidden="true"><path d="M0 4H26" stroke="var(--text-2)" stroke-width="1.5" stroke-dasharray="${d}"/></svg>${l}</span>`).join("")}</span>` : isNumX && r.xm.higher != null ? `<span class="legend"><span><svg width="26" height="8" aria-hidden="true"><path d="M0 4H26" stroke="var(--text-2)" stroke-width="1.5" stroke-dasharray="4 4"/></svg>両立の最前線</span></span>` : "";
+  const empty = !r.facets.some(f => f.rows.length);
+  v.innerHTML = `<section class="card labc"><div class="card-h"><h2>組み立てる</h2><div class="right"><button class="go" id="labSave">この図を保存</button></div></div><div class="body">${panel}</div></section>
+    <div class="labr${empty ? " solo" : ""}"><div class="labt"><span class="lgl">よくある問い</span><div class="lps">${presets}</div>${saved}${menu}</div>
+      <div class="labf" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${r.facets.length ? r.facets.map((f, i) => card(esc(Lab.title(r, f)), spans(parts(f)), host("ch-lab" + i), { right: k > 1 ? "" : dl, foot: i ? "" : foot })).join("") : card("グラフ", "", '<div class="empty">左の①で、見たい値を選ぶとグラフができます</div>')}</div>
+      ${empty ? "" : card("集計結果", spans([...(k > 1 ? [scope, ...legend] : []), "★＝最良", ...(dimG ? [] : ["数値にカーソルで計測条件"])]), '<div id="labTbl" style="position:absolute;inset:0;overflow:hidden"></div>', { right: (k > 1 ? dl : "") + pager("lab") })}</div>`;
+  r.facets.forEach((f, i) => labChart($("#ch-lab" + i), r, f));
+  // 図の見出しに入りきらない説明は、後ろから順に下の「集計結果」の見出しへ移す（文字を切らない）
+  const ts = $("#labTbl")?.closest(".card").querySelector(".card-h .sub");
+  if (ts) v.querySelectorAll(".labf .card-h .sub").forEach(s => { let e; while (s.scrollWidth > s.clientWidth + 1 && (e = [...s.querySelectorAll(".sp")].slice(1).pop())) { const tx = e.textContent.slice(1); if (!ts.textContent.includes(tx)) ts.insertAdjacentHTML("beforeend", `<span class="sp">・${esc(tx)}</span>`); e.remove(); } });
+  const T = labTable(r), tw = $("#labTbl"), key = Lab.encode(q); if (S.labPage?.key !== key) S.labPage = { key, page: 0 };
+  // 表：幅が足りなければ補助の列（提供元・最良のモデルなど）を省き（CSVには残る）、入る行数ごとにページを分ける
+  const drawT = () => {
+    tw.innerHTML = T.html(T.all, false); const slim = tw.scrollWidth > tw.clientWidth + 1, RH = 21, n = T.all.length, per = Math.max(2, Math.floor((tw.clientHeight - tw.querySelector("thead").offsetHeight - 2) / RH)), np = Math.ceil(n / per), pg = S.labPage.page = clamp(S.labPage.page, 0, np - 1);
+    tw.style.setProperty("--rh", clamp((tw.clientHeight - tw.querySelector("thead").offsetHeight - 2) / Math.min(per, n), RH, 30) + "px");
+    tw.innerHTML = T.html(T.all.slice(pg * per, (pg + 1) * per), slim); pagerSet("lab", pg, np, d => { S.labPage.page += d; drawT(); });
+  };
+  if (tw) drawT();
+  if (r.facets.length > 1) { const lf = v.querySelector(".labf"); lf.onmouseover = e => { const id = e.target.closest?.("g.r[data-m]")?.dataset.m; lf.classList.toggle("lk", !!id && !!sh?.size); lf.querySelectorAll("g.r").forEach(g => g.classList.toggle("same", g.dataset.m === id)); }; lf.onmouseleave = () => lf.classList.remove("lk"); }   // 同じモデルをほかの図でも強調する
+  // 入りきらない問いは後ろから省く（文字を切らない）。操作盤は、入らなければ余白を詰める
+  const ps = v.querySelector(".lps"); while (ps.scrollWidth > ps.clientWidth + 1 && ps.children.length > 1) (ps.querySelector('[aria-pressed="false"]:last-child') || ps.children[ps.children.length - 2]).remove();
+  const lp = $("#labP"); if (lp.scrollHeight > lp.clientHeight + 1) lp.classList.add("tight"); else if ([...lp.children].reduce((a, c) => a + c.offsetHeight, 0) < lp.clientHeight * 0.72) lp.classList.add("roomy");
+
+  const all = (s, fn) => v.querySelectorAll(s).forEach(e => fn(e, e.dataset));
+  all("[data-y]", (e, d) => e.onclick = () => labSet({ y: on.has(d.y) ? q.y.filter(z => z[0] !== d.y) : [...q.y, [d.y, 1]] }));
+  all("[data-set]", (e, d) => e.onclick = () => labSet({ [d.set]: d.v }));
+  all("[data-x]", (e, d) => e.onclick = () => labSet({ x: d.x }));
+  all("[data-w]", (e, d) => e.onclick = () => labSet({ y: q.y.map((z, i) => i === +d.w ? [z[0], z[1] + +d.d] : z) }));
+  all("[data-cx]", (e, d) => e.onclick = () => labSet({ c: q.c.filter((_, i) => i !== +d.cx) }));
+  all("[data-c]", (e, d) => e.onchange = () => labSet({ c: q.c.map((c, i) => { if (i !== +d.c) return c; const n = { ...c, [d.k]: e.value }; if (d.k === "f") { n.v = ""; n.o = e.value === "name" ? "has" : metric(e.value).higher === false ? "le" : "ge"; } return n; }) }));
+  all("[data-ps]", (e, d) => e.onclick = () => labSet({ y: [], m: "mix", x: "model", a: "med", p: false, s: "all", c: [], ...LAB_PRESETS[+d.ps][1] }));
+  all("[data-sv]", (e, d) => e.onclick = () => { Lab.apply(S.labSaved[+d.sv].q); go("lab", "build"); });
+  all("[data-sx]", (e, d) => e.onclick = () => { S.labSaved = S.labSaved.filter((_, i) => i !== +d.sx); store.set("labSaved", S.labSaved); render(); });
+  $("#labX").onchange = e => labSet({ x: e.target.value || "model" });
+  if ($("#labAdd")) $("#labAdd").onclick = () => { labSet({ c: [...q.c, { f: "price:blended", o: "le", v: "" }] }); $(`[data-fk="cv${q.c.length}"]`)?.focus(); };
+  if ($("#labPart")) $("#labPart").onchange = e => labSet({ p: e.target.checked });
+  $("#labSave").onclick = () => { if (!r.facets.length) return toast("値を1つ以上選ぶと保存できます"); if (S.labSaved.some(s => s.q === cur)) return toast("この図は保存済みです"); S.labSaved = [...S.labSaved, { t: r.facets.length > 1 ? r.facets.map(f => f.mt.short).join("・") + "の比較" : Lab.title(r, r.facets[0]), q: cur }].slice(-8); store.set("labSaved", S.labSaved); render(); toast("保存しました（「保存した図」から開けます）"); };
+  const name = `ai-models-${S.D.meta.asOf || "data"}-chart`;
+  const ex = { csv: () => download(csvText([T.head, ...T.rows]), name + ".csv", "text/csv"),
+    url: () => { syncHash(); (navigator.clipboard?.writeText(location.href) || Promise.reject()).then(() => toast("URLをコピーしました"), () => toast("コピーできませんでした。アドレス欄のURLが同じ図を開きます")); },
+    png: () => chartPng(r.facets.map((f, i) => [`${Lab.title(r, f)}　${sub(f)}`, $("#ch-lab" + i + " svg")]).filter(x => x[1]), cols, name + ".png") };
+  all("[data-ex]", (e, d) => e.onclick = () => { e.closest("details").open = false; ex[d.ex](); });
+}
+/** 単位を除いた値の表記（目盛り・表のセル用。単位は軸名・列見出しに1回だけ書く） */
+const bare = mt => v => mt.fmt(v).replace(/\/1M$| tok\/s$/, "");
+const axName = mt => mt.short + (/tok\/s|\$\/1M/.test(mt.unit) ? ` ${mt.unit}` : "");
+/** ページ送り（表の共通部品）。1ページで収まるときは出さない */
+const pager = id => `<div class="pgr" id="${id}Pgr" hidden><button class="btn sm" id="${id}Prev" aria-label="前のページ">‹</button><span class="num" id="${id}Pg"></span><button class="btn sm" id="${id}Next" aria-label="次のページ">›</button></div>`;
+function pagerSet(id, page, np, move) {
+  $(`#${id}Pgr`).hidden = np < 2; $(`#${id}Pg`).textContent = `${page + 1} / ${np} ページ`;
+  const a = $(`#${id}Prev`), b = $(`#${id}Next`); a.disabled = page <= 0; b.disabled = page >= np - 1; a.onclick = () => move(-1); b.onclick = () => move(1);
+}
+/** 図の形は切り口で決まる：時期＝縦棒、分類＝棒＋内訳の点、数値＝散布図＋最前線、発表日＝推移＋最良記録の階段線 */
+function labChart(h, r, f) {
+  if (!f.rows.length) {
+    const fx = labFixes(r); h.innerHTML = `<div class="empty"><div>当てはまるモデルがありません<div class="fixes">${fx.map((x, i) => `<button class="btn" data-fx="${i}">${esc(x.label)}（${x.n} モデルが出る）</button>`).join("") || "①で別の値を選んでください"}</div></div></div>`;
+    h.querySelectorAll("[data-fx]").forEach(e => e.onclick = fx[+e.dataset.fx].act); return;
+  }
+  const { mt } = f, b = mt.bench, noteOf = m => mt.src?.(m)?.note, srcOf = m => mt.src?.(m)?.src, short = b || mt.mix || mt.count ? null : bare(mt);
+  const part = m => mt.mix ? r.ys.map(y => `${y.mt.short} ${y.mt.fmt(y.mt.get(m))}`).join("・") : "";
+  const sh = Lab.shared(r), hero = Lab.swing(r, sh)?.m, k = r.facets.indexOf(f), other = r.facets.length === 2 ? r.facets[1 - k].mt.short : null;
+  if (!r.xm) return Chart[r.dim.time ? "cols" : "hbar"](h, f.rows.map((x, i) => ({ ...x, pale: sh?.size && !sh.has(x.m), hl: x.m === hero, note: x.n ? `${x.n}/${x.total}モデルに値あり` : part(x.m) || noteOf(x.m), src: x.n ? null : srcOf(x.m), rank: x.ref ? "参考（順位なし）" : r.dim.time ? `${x.n}モデル` : null })),
+    { title: mt.name, slots: r.dim.slots?.(f.rows), fmt: mt.fmt, short, max: mt.max ?? undefined, zeroBased: b?.zeroBased === false && !mt.count ? false : undefined, tick: mt.count ? undefined : short || (b ? t => fmt.unit(t, b.unit) : undefined), maxRow: 72, maxBar: 24, valW: r.dim.id !== "model" ? 118 : sh?.size && other ? 78 + measure(`${other} 10/10位`, 10.5) : 62, emph: x => x.hl || !x.ref && x.v === f.rows.find(z => !z.ref)?.v && !r.dim.time,
+      note: x => x.n && !mt.count ? `${x.n}/${x.total}${r.dim.time ? "" : "モデル"}` : other && sh?.has(x.m) ? `${other} ${sh.get(x.m)[1 - k]}/${sh.size}位` : "", more: n => `ほか ${n} 件（下の表で全件）` });
+  const lg = !!mt.log, xm = r.xm, pts = f.rows.map(x => ({ m: x.m, x: x.x, y: lg ? Math.log10(x.y) : x.y, ref: x.ref, dia: xm.date && r.q.s === "open" && isOpen(x.m), src: srcOf(x.m), note: part(x.m) || noteOf(x.m), tip: `${mt.short} ${mt.fmt(x.y)}／${xm.short} ${xm.date ? fmt.date(x.m.released) : xm.fmt(x.x)}${x.ref ? "・参考" : ""}` }));
+  const Yv = v => lg ? Math.log10(v) : v, gs = xm.date && r.q.s === "open" ? Lab.gaps(f.rows, mt) : [], mn = gs.length ? gs.reduce((p, g) => Math.abs(g.d) < Math.abs(p.d) ? g : p) : null, end = xm.date ? yearF(S.D.meta.asOf) : null;
+  const mark = (g, x) => ({ x, a: Yv(g.a), b: Yv(g.b), label: `差 ${labDiff(mt, Math.abs(g.d))}` });
+  const good = m => m.higher == null ? "" : m.higher ? "大きいほど良い" : "小さいほど良い";
+  Chart.scatter(h, pts, { title: Lab.title(r, f), ...(xm.date ? monthAxis : xm.log ? { xLog: true, xTight: true, xTick: bare(xm) } : { xFit: true, xTick: t => xm.bench ? fmt.unit(t, xm.unit) : xm.fmt(t) }), hideLabels: true, leadAll: r.facets.length === 1, xHigher: !xm.date && xm.higher === true, yLower: mt.higher === false,
+    ...(xm.date ? { xEnd: Math.max(end, ...pts.map(p => p.x)) + (gs.length ? 0.012 : 0) } : {}), gaps: gs.map(g => ({ ...g, lead: g.d < 0 ? "オープン先行" : null, a: Yv(g.a), b: Yv(g.b) })), gapMarks: gs.length ? [mark(gs.at(-1), Math.max(end, ...pts.map(p => p.x)) + 0.012), ...(mn !== gs.at(-1) && mn.d ? [mark(mn, mn.x)] : [])] : [],
+    frontier: xm.date || xm.higher != null, fronts: xm.date && r.q.s === "open" ? [{ test: p => isOpen(p.m), dash: "2 3" }, { test: p => !isOpen(p.m), dash: "7 3" }] : null,
+    yTicks: lg ? (a, z) => logTicks(Math.pow(10, a), Math.pow(10, z), h.clientHeight).map(Math.log10) : null, yTick: lg ? t => bare(mt)(+Math.pow(10, t).toPrecision(6)) : b ? t => fmt.unit(t, b.unit) : t => fmt.num(t, 0), xLabel: xm.date ? "発表日 →" : `${axName(xm)}（${good(xm)}）`, yLabel: `${axName(mt)}（${good(mt)}）` });
+}
+/** 集計結果の表。画面用の HTML と、CSV用の head/rows を同じ列の定義から作る */
+function labTable(r) {
+  if (!r.facets.some(f => f.rows.length)) return { html: () => "", all: [], head: [], rows: [] };
+  const grp = r.dim && r.dim.id !== "model", f0 = r.facets[0], cols = [], num = (l, mt, get) => cols.push({ l, mt, get });
+  let rows;
+  if (grp) {
+    const keys = [...new Set(r.facets.flatMap(f => f.rows.map(x => x.m.name)))]; rows = keys.map(k => ({ name: k, f: r.facets.map(f => f.rows.find(x => x.m.name === k)) }));
+    if (r.dim.time) { const o = x => x.f.find(Boolean).ord; rows.sort((a, b) => o(b).localeCompare(o(a))); }   // 時期は新しい順
+    cols.push({ l: r.dim.label, text: x => x.name, html: x => { const m = x.f.find(Boolean).m; return `<span class="mname"><span class="sw" style="background:${color(m)}"></span><b>${esc(x.name)}</b></span>`; } });
+    r.facets.forEach((f, i) => { num(f.mt.count ? `${f.mt.short}の件数` : `${f.mt.short}（${LAB_AGG[r.q.a][0]}）`, f.mt, x => x.f[i]?.v ?? null);
+      cols.push({ l: r.facets.length > 1 ? "値あり" : "値のあるモデル", r: true, text: x => x.f[i] ? `${x.f[i].n}/${x.f[i].total}` : "—", ref: x => x.f[i]?.ref });
+      cols.push({ l: "最良のモデル", opt: r.facets.length > 1, text: x => x.f[i]?.best.m.name || "—", html: x => x.f[i] ? mName(x.f[i].best.m) : "—" }); });
+  } else {
+    const fr = new Set(r.facets.length === 1 && r.xm && !r.xm.date && r.xm.higher != null ? Lab.front(f0.rows, r.xm, f0.mt).map(x => x.m) : []);
+    const ms = [...new Set(r.facets.flatMap(f => f.rows.map(x => x.m)))]; rows = ms.map(m => ({ m, ref: f0.mt.mix && f0.mt.have(m) < r.ys.length })); let k = 0;
+    if (r.facets.length === 1) { const vs = f0.rows.filter(x => !x.ref).map(x => x.v), hi = f0.mt.higher !== false; cols.push({ l: "順位", r: true, text: x => x.ref ? "参考" : String(1 + vs.filter(v => hi ? v > f0.mt.get(x.m) : v < f0.mt.get(x.m)).length) }); }
+    cols.push({ l: "モデル", text: x => x.m.name, html: x => mName(x.m) + (fr.has(x.m) ? ' <span class="tag2">最前線</span>' : "") + (x.m.legacy ? ' <span class="muted" style="font-size:10.5px">旧</span>' : "") }, { l: "提供元", opt: true, text: x => x.m.prov.label });
+    if (r.mix) { num("合成スコア", f0.mt, x => f0.mt.get(x.m)); cols.push({ l: "そろった項目", r: true, text: x => `${f0.mt.have(x.m)}/${r.ys.length}` }); }
+    r.ys.forEach(y => num(y.mt.short, y.mt, x => y.mt.get(x.m)));
+    if (r.xm && !r.xm.date && !r.ys.some(y => y.s === r.xm.key)) num(r.xm.short, r.xm, x => r.xm.get(x.m));
+    cols.push({ l: "発表日", r: true, opt: !r.xm?.date, text: x => fmt.date(x.m.released) });
+  }
+  cols.filter(c => c.mt).forEach(c => { const vs = rows.map(c.get).filter(isNum); c.e = { mn: Math.min(...vs), mx: Math.max(...vs) }; c.best = vs.length > 1 && c.mt.higher != null ? (c.mt.higher === false ? c.e.mn : c.e.mx) : null; });
+  const cell = (c, x) => { if (!c.mt) return `<td class="${c.r ? "r num" : ""}${x.ref || c.ref?.(x) ? " muted" : ""}">${c.html ? c.html(x) : esc(c.text(x))}</td>`;
+    const v = c.get(x), s = !grp && x.m && c.mt.src?.(x.m);
+    return `<td class="r num${v == null ? " na" : ""}${v != null && v === c.best && !x.ref ? " best" : ""}"${s?.note ? ` title="${esc(s.note)}"` : ""}${isNum(v) && c.e.mx > 0 ? ` style="${barBg(barT(v, c.e, c.mt.log))}"` : ""}>${v == null ? "—" : esc(bare(c.mt)(v))}</td>`; };
+  const html = (rows, slim) => { const cs = cols.filter(c => !slim || !c.opt); return `<table class="tbl"><thead><tr>${cs.map(c => `<th${c.r || c.mt ? ' class="r"' : ""}>${esc(c.mt ? c.l + axName(c.mt).slice(c.mt.short.length) : c.l)}</th>`).join("")}</tr></thead><tbody>${rows.map(x => `<tr>${cs.map(c => cell(c, x)).join("")}</tr>`).join("")}</tbody></table>`; };
+  return { html, all: rows,
+    head: cols.map(c => c.l + (c.mt?.unit ? `（${c.mt.unit}）` : "")), rows: rows.map(x => cols.map(c => { const v = c.mt ? c.get(x) : c.text(x); return isNum(v) ? +v.toFixed(4) : v; })) };
+}
+
+function dbConclusion(b, C) {
+  const ms = visible(), rs = DB.results(ms), nb = S.D.benchmarks.length, top = S.D.benchmarks.map(x => [x, rs.filter(r => r.b === x).length]).sort((a, c) => c[1] - a[1])[0];
+  return C(`${ms.length} モデル × ${nb} ベンチのうち、値があるのは ${b(rs.length + " 件")}（${Math.round(rs.length / (ms.length * nb) * 100)}%）。最も多いのは ${b(top[0].short || top[0].label)}（${top[1]} 件）`, `値の記録は ${b(rs.length + " 件")}`, { label: "集計・グラフを作る", run: () => go("lab", "build") });
+}
+/** データベース画面：全記録を、ベンチの棒（押すと絞り込み）・検索・並べ替え・ページ送りで見る */
+function renderLabDb(v) {
+  const st = S.db, ms = visible(), recs = DB.results(ms), bs = S.D.benchmarks, cnt = b => recs.filter(r => r.b === b).length, mx = Math.max(1, ...bs.map(cnt));
+  if (st.bench && !S.D.bm.has(st.bench)) st.bench = null; const bm = S.D.bm.get(st.bench);
+  v.style.gridTemplateColumns = "270px minmax(0,1fr)"; v.style.gridTemplateRows = "minmax(0,1fr)";
+  const item = (id, l, n, c) => `<button class="dbi" data-b="${esc(id)}" aria-pressed="${(st.bench || "") === id}"><span>${esc(l)}</span><b class="num">${n}</b>${c ? `<span class="wb wide"><i style="width:${n / c * 100}%;background:var(--seq-hi)"></i></span>` : ""}</button>`;
+  const cols = [["model", "モデル", r => r.m.name, 1, "17%"], ["provider", "提供元", r => r.m.prov.label, 1, "13%"], ["released", "発表日", r => r.m.released, -1, "9%"], ["bench", "ベンチ", r => bs.indexOf(r.b), 1, "12%"], ["value", "値", r => r.v, -1, "9%"], ["rank", "順位", r => r.rank, 1, "7%"], ["src", "出典", r => r.src?.label || "", 1, "14%"], ["note", "注記", r => r.note, -1, "19%"]];
+  v.innerHTML = card("ベンチマーク", "押すと絞り込み", `<div class="dbl">${item("", "すべて", recs.length, 0)}${S.D.cats.map(c => `<div class="sec-h">${esc(c.label)}</div>${bs.filter(b => (b.category || "other") === c.id).map(b => item(b.id, b.short || b.label, cnt(b), mx)).join("")}`).join("")}</div>`)
+    + card(bm ? esc(bm.label) : "すべての記録", '<span id="dbN"></span>', `<div id="dbW" style="position:absolute;inset:0;overflow:hidden"><table class="tbl dbt" style="table-layout:fixed"><colgroup>${cols.map(c => `<col style="width:${c[4]}">`).join("")}</colgroup><thead></thead><tbody></tbody></table></div>`,
+      { right: `${bm ? '<button class="go" id="dbUse">この値でグラフを作る</button>' : ""}<input class="input sm" id="dbQ" type="search" placeholder="モデル名・出典・注記で探す" value="${esc(st.text)}" aria-label="記録を検索"><button class="btn sm" id="dbCsv">CSV</button>`, foot: '<div class="dbf"><div id="dbD"></div>' + pager("db") + "</div>" });
+  const ck = cols.find(c => c[0] === st.key) || cols[2], norm = r => DB.norm(metric("bench:" + r.b.id))?.(r.v) ?? 1;
+  const list = () => { const w = st.text.trim().toLowerCase(); return recs.filter(r => (!bm || r.b === bm) && (!w || [r.m.name, r.m.prov.label, r.b.label, r.b.short, r.src?.label, r.note].join("\n").toLowerCase().includes(w)))
+    .sort((a, c) => { const x = ck[2](a), y = ck[2](c); return ((typeof x === "string" ? x.localeCompare(y, "ja") : x - y) || 0) * st.dir || a.rank - c.rank; }); };
+  const draw = () => {
+    const rs = list(), wr = $("#dbW"), tb = wr.querySelector("tbody");
+    wr.querySelector("thead").innerHTML = `<tr>${cols.map(c => `<th class="sortable${["value", "rank"].includes(c[0]) ? " r" : ""}" data-sk="${c[0]}">${c[1]}${ck === c ? `<span class="arr">${st.dir < 0 ? "▼" : "▲"}</span>` : ""}</th>`).join("")}</tr>`;
+    const RH = 27, per = Math.max(3, Math.floor((wr.clientHeight - wr.querySelector("thead").offsetHeight - 2) / RH)), np = Math.max(1, Math.ceil(rs.length / per)); st.page = clamp(st.page, 0, np - 1);
+    const page = rs.slice(st.page * per, (st.page + 1) * per), W = wr.clientWidth, fits = (t, pc) => measure(t, 12) + 18 <= W * parseFloat(pc) / 100;
+    wr.style.setProperty("--rh", RH + "px");
+    const s = page.find(r => r.m.id + r.b.id === st.sel) || page[0];   // 選んでいなければ先頭行を下に示す（表にない行の注記を出さない）
+    // 長い注記は区切りのよい所まで示し、› で続きがあることを示す
+    const head = n => { if (fits(n, "19%")) return esc(n); const ps = n.split(/(?=[（。；])/); let h = ""; while (ps.length && fits(h + ps[0] + " ›", "19%")) h += ps.shift(); return `<span class="bn more">${esc(h.trim() || "注記を見る")} ›</span>`; };
+    tb.innerHTML = page.map((r, i) => { const u = safeUrl(r.src?.url), sl = r.src ? r.src.label.split(" – ")[0] : "—", st1 = fits(sl, "14%") ? sl : "出典を開く";
+      return `<tr data-i="${i}" class="${r === s ? "on" : ""}"><td>${mName(r.m)}</td><td>${esc(r.m.prov.label)}</td><td class="num">${esc(fmt.date(r.m.released))}</td><td><span class="bn" data-gb="${esc(r.b.id)}" style="cursor:pointer" title="${esc(r.b.label)}（クリックで解説へ）">${esc(r.b.short || r.b.label)}</span></td><td class="r num" style="${barBg(0.04 + 0.96 * norm(r))}">${esc(fmt.unit(r.v, r.b.unit))}</td><td class="r num">${r.rank}<span class="muted">/${r.n}</span></td><td>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" title="${esc(r.src.label)}">${esc(st1)}</a>` : esc(st1)}</td><td class="t2">${r.note ? head(r.note) : "—"}</td></tr>`; }).join("") || `<tr><td colspan="${cols.length}" class="muted">当てはまる記録がありません。検索の言葉を変えるか、左の「すべて」を選んでください</td></tr>`;
+    $("#dbN").textContent = `${rs.length} 件・帯＝収録全モデル中の位置（右ほど良い）・順位は表示中のモデル内・行を押すと注記の全文を下に表示`;
+    pagerSet("db", st.page, np, d => { st.page += d; draw(); });
+    $("#dbD").innerHTML = s ? `<b>${esc(s.m.name)}・${esc(s.b.short || s.b.label)}</b>　${s.note ? "注記：" + esc(s.note) : "注記なし"}　出典：${esc(s.src?.label || "—")}` : "";
+    wr.querySelectorAll("[data-sk]").forEach(th => th.onclick = () => { const k = th.dataset.sk, c = cols.find(z => z[0] === k); st.dir = st.key === k ? -st.dir : c[3]; st.key = k; st.page = 0; render(); });
+    tb.querySelectorAll("[data-i]").forEach(tr => tr.onclick = e => { if (e.target.closest("a,[data-m],[data-gb]")) return; const r = page[+tr.dataset.i]; st.sel = r.m.id + r.b.id; draw(); });
+  };
+  draw();
+  v.querySelectorAll("[data-b]").forEach(e => e.onclick = () => { st.bench = e.dataset.b || null; st.page = 0; render(); });
+  $("#dbQ").oninput = e => { st.text = e.target.value; st.page = 0; draw(); };
+  if (bm) $("#dbUse").onclick = () => labSet({ y: [["bench:" + bm.id, 1]], c: [], x: "model" });
+  $("#dbCsv").onclick = () => download(csvText([["モデルID", "モデル", "提供元", "発表日", "世代", "ベンチID", "ベンチ", "分野", "値", "単位", "順位", "対象数", "注記", "出典", "URL"], ...list().map(r => [r.m.id, r.m.name, r.m.prov.label, r.m.released, r.m.legacy ? "旧世代" : "現行", r.b.id, r.b.label, S.D.cats.find(c => c.id === (r.b.category || "other"))?.label, r.v, r.b.unit, r.rank, r.n, r.note, r.src?.label, r.src?.url])]), `ai-benchmark-records-${S.D.meta.asOf || "data"}.csv`, "text/csv");
+}
+
+/* ==================================================================
    6. Import / Export
    ================================================================== */
 function download(text, name, type) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }
+/** 二次元配列 → CSV（Excel で文字化けしない BOM つき） */
+const csvText = rows => "\ufeff" + rows.map(r => r.map(s => `"${String(s ?? "").replace(/"/g, '""')}"`).join(",")).join("\r\n");
+/** 画面の SVG（[題名, svg] の配列）を1枚の PNG にまとめて保存する。色は CSS 変数なので、計算後の値を書き込んでから描く */
+function chartPng(items, cols, name) {
+  const PAD = 24, TH = 30, cs = getComputedStyle(document.documentElement), bg = cs.getPropertyValue("--surface").trim(), fg = cs.getPropertyValue("--text").trim(), fam = getComputedStyle(document.body).fontFamily.replace(/"/g, "'");
+  const cw = Math.max(...items.map(i => i[1].clientWidth)), ch = Math.max(...items.map(i => i[1].clientHeight)), W = cols * (cw + PAD) + PAD, H = Math.ceil(items.length / cols) * (ch + TH + PAD) + PAD + 14;
+  const PROPS = ["fill", "fill-opacity", "stroke", "stroke-width", "stroke-dasharray", "opacity", "font-size", "font-weight", "paint-order", "stroke-linejoin"];
+  const body = items.map(([title, svg], i) => { const c = svg.cloneNode(true), a = [...svg.querySelectorAll("*")]; [...c.querySelectorAll("*")].forEach((e, k) => { const s = getComputedStyle(a[k]); e.setAttribute("style", PROPS.map(p => `${p}:${s.getPropertyValue(p)}`).join(";")); });
+    const x = PAD + i % cols * (cw + PAD), y = PAD + Math.floor(i / cols) * (ch + TH + PAD); return `<text x="${x}" y="${y + 14}" font-size="14" font-weight="650" fill="${fg}">${esc(title)}</text><svg x="${x}" y="${y + TH}" width="${svg.clientWidth}" height="${svg.clientHeight}" viewBox="${svg.getAttribute("viewBox")}">${new XMLSerializer().serializeToString(c).replace(/^<svg[^>]*>|<\/svg>$/g, "")}</svg>`; }).join("");
+  const img = new Image(); img.onerror = () => toast("画像を作れませんでした");
+  img.onload = () => { const k = document.createElement("canvas"); k.width = W * 2; k.height = H * 2; const g = k.getContext("2d"); g.scale(2, 2); g.drawImage(img, 0, 0, W, H); const a = document.createElement("a"); a.href = k.toDataURL("image/png"); a.download = name; a.click(); toast("画像を保存しました"); };
+  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" font-family="${fam}"><rect width="100%" height="100%" fill="${bg}"/>${body}<text x="${PAD}" y="${H - 10}" font-size="11" fill="${fg}" opacity=".7">AIモデル比較・データ基準日 ${esc(fmt.date(S.D.meta.asOf))}・v${esc(S.D.meta.version || "")}</text></svg>`);
+}
 function ingest(json, mode, origin) {
   const next = mode === "replace" ? json : Data.merge(S.D.raw, json);
   const r = Data.validate(next);
@@ -3923,10 +4452,10 @@ function renderShell() {
   fr.title = stale ? "データ管理タブから最新データを取り込んでください" : "データ基準日";
   // ナビ
   // 目的別のまとまり（結論／性能／動向／コストと仕様／管理）を区切り線で示す
-  const GROUP_END = new Set(["compare", "guide", "table", "history"]);
+  const GROUP_END = new Set(["compare", "guide", "lab", "history"]);
   // 版：最新の版と公開日（クリックで更新履歴へ）
   const lv = versions()[0]; $("#verBtn").textContent = `v${D.meta.version || lv?.version || "—"}`; $("#verBtn").title = lv ? `v${lv.version}（${fmt.date(lv.date.slice(0, 10))} ${lv.date.slice(11, 16)}公開）：クリックで更新履歴` : "更新履歴"; $("#verBtn").onclick = () => { S.ver = null; go("data", "versions"); };
-  $("#rail").innerHTML = VIEWS.map((vw, i) => `<button class="nav-item" data-view="${vw.id}"${S.view === vw.id ? ' aria-current="page"' : ""} title="${esc(vw.label)}：${esc(vw.hint)}${NAV_KEYS[i] ? `（キー ${NAV_KEYS[i]}）` : ""}">${ICON[vw.id] || ""}<span>${esc(vw.label)}<small>${esc(vw.hint)}</small></span>${NAV_KEYS[i] ? `<kbd>${NAV_KEYS[i]}</kbd>` : "<span></span>"}</button>${GROUP_END.has(vw.id) ? '<div class="nav-sep" aria-hidden="true"></div>' : ""}`).join("");
+  $("#rail").innerHTML = VIEWS.map(vw => { const k = navKey(vw); return `<button class="nav-item" data-view="${vw.id}"${S.view === vw.id ? ' aria-current="page"' : ""} title="${esc(vw.label)}：${esc(vw.hint)}${k ? `（キー ${k.toUpperCase()}）` : ""}">${ICON[vw.id] || ""}<span>${esc(vw.label)}<small>${esc(vw.hint)}</small></span>${k ? `<kbd>${k.toUpperCase()}</kbd>` : "<span></span>"}</button>${GROUP_END.has(vw.id) ? '<div class="nav-sep" aria-hidden="true"></div>' : ""}`; }).join("");
   $("#rail").querySelectorAll("[data-view]").forEach(b => b.onclick = () => go(b.dataset.view));
   // サブバー
   const vw = VIEWS.find(x => x.id === S.view);
@@ -3988,6 +4517,7 @@ function conclusion(view, sub) {
   }
   if (view === "cost") { const val = top("value:aa_index"); return C(`性能あたり最も安いのは ${b(val.r[0]?.m.name || "—")}、単価の最安は ${b(price.r[0]?.m.name || "—")}（${fmt.usd(price.r[0]?.v)}/1M）`, `最安は ${b(price.r[0]?.m.name || "—")}（${fmt.usd(price.r[0]?.v)}/1M）`, compareWith([val.r[0]?.m.id, price.r[0]?.m.id, aa.r[0]?.m.id].filter(Boolean), "比較する")); }
   if (view === "speed") return C(`自己回帰型の最速は ${b(spAr[0]?.m.name || "—")}（${fmt.num(spAr[0]?.v, 0)} tok/s）${spDf[0] ? `、拡散型は最大 ${fmt.num(spDf[0].v, 0)} tok/s（公表値）` : ""}`, `最速は ${b(spAr[0]?.m.name || "—")}（${fmt.num(spAr[0]?.v, 0)} tok/s）`, compareWith(ids(spAr), "上位3を比較"));
+  if (view === "lab") return sub === "db" ? dbConclusion(b, C) : labConclusion(b, C);
   if (view === "table") { const ctx = top("spec:context"); return C(`最安 ${b(price.r[0]?.m.name || "—")}・最速 ${b(spAr[0]?.m.name || "—")}・最長文脈 ${b(ctx.r[0]?.m.name || "—")}。列見出しで並べ替え`, `最安 ${b(price.r[0]?.m.name || "—")}・最速 ${b(spAr[0]?.m.name || "—")}`, null); }
   if (view === "future") {
     const O = D.outlook;
@@ -4035,8 +4565,8 @@ function render() {
   v.querySelectorAll(".gaxis .gnow").forEach(n => { const a = n.getBoundingClientRect(); n.parentElement.querySelectorAll("span:not(.gnow)").forEach(y => { const b = y.getBoundingClientRect(); if (b.left < a.right + 6 && b.right > a.left - 6) y.style.visibility = "hidden"; }); });
 }
 function go(view, sub) { if (!VIEWS.some(v => v.id === view)) view = "overview"; S.view = view; if (sub) S.sub[view] = sub; syncHash(); render(); }
-function syncHash() { const s = S.sub[S.view]; const h = "#" + S.view + (s ? "/" + s : ""); if (location.hash !== h) history.replaceState(null, "", h); }
-function readHash() { const [v, s] = location.hash.slice(1).split("/"); if (v && VIEWS.some(x => x.id === v)) { S.view = v; if (s) S.sub[v] = s; } }
+function syncHash() { const s = S.sub[S.view]; const h = "#" + S.view + (s ? "/" + s : "") + (S.view === "lab" && s === "build" ? "/" + Lab.encode(S.lab) : ""); if (location.hash !== h) history.replaceState(null, "", h); }
+function readHash() { const [v, s, q] = location.hash.slice(1).split("/"); if (v && VIEWS.some(x => x.id === v)) { S.view = v; if (s) S.sub[v] = s; if (v === "lab" && q) Lab.apply(q); } }
 
 /* ---------- Drawer（モデル詳細） ---------- */
 function openDrawer(id) {
@@ -4107,11 +4637,12 @@ function boot() {
     if (e.target.closest("input,button,a,label.dis")) return;
     const m = e.target.closest("[data-m]"); if (m) { Tip.hide(); openDrawer(m.dataset.m); }
   });
+  document.addEventListener("click", e => document.querySelectorAll("details.menu[open]").forEach(d => { if (!d.contains(e.target)) d.open = false; }));   // 開いたメニューは外側を押すと閉じる
   $("#scrim").onclick = closeDrawer;
   document.addEventListener("keydown", e => {
     if (e.key === "Escape") return closeDrawer();
     if (e.target.matches("input,select,textarea") || e.ctrlKey || e.metaKey || e.altKey) return;
-    const i = NAV_KEYS.indexOf(e.key); if (i >= 0 && i < VIEWS.length) go(VIEWS[i].id);
+    const vw = VIEWS.find(x => navKey(x) === e.key.toLowerCase()); if (vw) go(vw.id);
   });
   window.addEventListener("hashchange", () => { readHash(); render(); });
   let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(render, 120); }).observe($("#view"));
