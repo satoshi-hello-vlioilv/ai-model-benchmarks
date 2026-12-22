@@ -8,12 +8,12 @@ import path from "node:path";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const url = pathToFileURL(path.join(root, "index.html")).href;
 const verbose = process.argv.includes("--verbose");
-const ROUTES = ["overview", "models/matrix", "models/profile", "models/reputation", "bench/index", "bench/agentic", "bench/reason", "bench/work", "bench/computer", "bench/heat", "guide/map", "guide/detail", "future/roadmap", "future/diffusion", "future/capability", "future/infra", "future/frontier", "future/safety", "history/timeline", "history/growth", "cost", "speed", "compare", "table", "data", "news/recent", "news/leak", "news/archive", "data/versions"];
+const ROUTES = ["overview", "models/matrix", "models/profile", "models/reputation", "bench/index", "bench/agentic", "bench/reason", "bench/work", "bench/computer", "bench/heat", "guide/map", "guide/detail", "future/roadmap", "future/diffusion", "future/capability", "future/infra", "future/frontier", "future/safety", "history/timeline", "history/growth", "cost", "speed", "compare", "table", "lab/build", "lab/db", "data", "news/recent", "news/leak", "news/archive", "data/versions"];
 const SETS = [["light", 1728, 1152], ["light", 1536, 864], ["dark", 1728, 1152]];
 
-const browser = await chromium.launch();
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 let total = 0; const byKind = {};
-for (const [theme, w, h] of SETS) {
+await Promise.all(SETS.map(async ([theme, w, h]) => {
   const page = await browser.newPage({ viewport: { width: w, height: h } });
   await page.addInitScript(t => { try { localStorage.clear(); localStorage.setItem("aimb.theme", JSON.stringify(t)); } catch {} }, theme);
   await page.goto(url);
@@ -90,7 +90,7 @@ for (const [theme, w, h] of SETS) {
     if (v.length && verbose) console.log(`${theme}-${w} #${r}\n  ` + v.map(x => `[${x.kind}] ${x.msg}`).slice(0, 40).join("\n  "));
   }
   await page.close();
-}
+}));
 await browser.close();
 console.log(`UX検査: 違反 ${total} 件`, JSON.stringify(byKind));
 process.exit(total ? 1 : 0);

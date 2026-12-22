@@ -9,10 +9,18 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const url = pathToFileURL(path.join(root, "index.html")).href;
 const out = process.argv[2] || "shots";
 fs.mkdirSync(out, { recursive: true });
-const ROUTES = ["overview", "models/matrix", "models/profile", "models/reputation", "compare", "bench/index", "bench/agentic", "bench/reason", "bench/work", "bench/computer", "bench/heat", "guide/map", "guide/detail", "cost", "speed", "table", "future/roadmap", "future/diffusion", "future/capability", "future/infra", "future/frontier", "future/safety", "history/timeline", "history/growth", "data", "news/recent", "news/leak", "news/archive", "data/versions"];
+const ROUTES = ["overview", "models/matrix", "models/profile", "models/reputation", "compare", "bench/index", "bench/agentic", "bench/reason", "bench/work", "bench/computer", "bench/heat", "guide/map", "guide/detail", "cost", "speed", "table", "lab/build", "lab/db", "future/roadmap", "future/diffusion", "future/capability", "future/infra", "future/frontier", "future/safety", "history/timeline", "history/growth", "data", "news/recent", "news/leak", "news/archive", "data/versions"];
 const SETS = [["light", 1728, 1152], ["light", 1536, 864], ["dark", 1728, 1152]];
-const browser = await chromium.launch();
-for (const [theme, w, h] of SETS) {
+const LAB_STATES = {
+  mix: { y: "bench:tb4*7,bench:deepswe*2,price:blended*3", x: "model", p: 1, l: 0 },
+  group: { y: "bench:aa_index*1", x: "provider", l: 0 },
+  few: { y: "bench:gpqa*1", x: "quarter", l: 1 },
+  trend: { y: "bench:aa_index*1", x: "spec:date", s: "open", l: 0 },
+  side: { y: "bench:aa_index*1,bench:gdpval*1,price:blended*1,spec:speed*1", x: "provider", m: "side", l: 1 },
+  zero: { y: "bench:swepro*1,bench:gdpval*1", x: "model", c: "price:blended~le~5", l: 0 },
+};
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
+await Promise.all(SETS.map(async ([theme, w, h]) => {
   const page = await browser.newPage({ viewport: { width: w, height: h } });
   await page.addInitScript(t => { try { localStorage.clear(); localStorage.setItem("aimb.theme", JSON.stringify(t)); } catch {} }, theme);
   await page.goto(url);
@@ -30,7 +38,12 @@ for (const [theme, w, h] of SETS) {
     await page.click(".kpi .k-m"); await page.waitForTimeout(300);
     await page.screenshot({ path: path.join(out, `state-drawer.png`) });
   }
+  // 集計・グラフ：代表的な組み合わせ（合成・群・推移・並列・0件）
+  for (const [n, q] of Object.entries(LAB_STATES)) {
+    await page.evaluate(x => { location.hash = "lab/build/" + new URLSearchParams(x); }, q); await page.waitForTimeout(150);
+    await page.screenshot({ path: path.join(out, `${theme}-${w}-lab_${n}.png`) });
+  }
   await page.close();
-}
+}));
 await browser.close();
 console.log("saved to", out);

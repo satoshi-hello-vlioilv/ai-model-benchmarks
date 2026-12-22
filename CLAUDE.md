@@ -7,7 +7,7 @@ UI/UX を改良するときは、下の「UI/UX 改良の進め方」に必ず�
 
 - 本体は `index.html` のみ。データは `<script id="seed" type="application/json">` に埋め込み、画面は `VIEWS`（画面の登録表）から生成する。
 - 画面は**スクロールレス**（1画面に収める）。収まらないときは、切らずに「行の上限＋『ほか n 件』」や優先度の低い要素を省く（表＝`fitRows`、要素＝`shed`、縦一覧＝`fillList`：行を詰める→古い順に省いて件数を示す。表示中・選択中は残す）。
-- 図は自前の SVG/HTML 部品で描く（`Chart.hbar` / `scatter` / `dumbbell` / `events` / `growth` / `mini`、共通部品 `lane`＝ドットレーン、`profileGrid`、`podiumRows`、`barBg`＝表内バー）。新しい図を足す前に、既存部品で表せないか確認する。
+- 図は自前の SVG/HTML 部品で描く（`Chart.hbar` / `cols`（時期ごとの縦棒）/ `scatter` / `dumbbell` / `events` / `growth` / `mini`、共通部品 `lane`＝ドットレーン、`profileGrid`、`podiumRows`、`barBg`＝表内バー）。自由集計は `DB`（記録の平坦化・固定基準の正規化）→ `Lab.run()`（集計。描画に依存しない）→ `labChart` / `labTable`。値・切り口・まとめ方の追加は `metric`・`LAB_DIMS`・`LAB_AGG`・`LAB_PRESETS` に1行足す。新しい図を足す前に、既存部品で表せないか確認する。
 - 色は CSS 変数（`--c1`〜`--c8` 提供元色、`--seq-hi/lo` 逐次色、`--bar` 表内バー）。ライト/ダークの両方で定義する。
 - 表記ルール：価格は `fmt.usd`（$0.1未満=3桁、$100未満=2桁、以上=整数）、大きな数は `fmt.big`（FLOP=10ⁿ、その他=万・億・兆）、欠損は「—」（凡例に「—＝未公表」）、日付は `YYYY/MM/DD`。
 - 版の管理：更新するたびに `meta.version` を上げ（MAJOR＝形式の変更・MINOR＝画面/機能の追加・PATCH＝データ更新/修正）、`changelog` に公開日時（日本時間）・基準日・変更内容（`refs`）・収録件数（`snapshot`）を1件追加する。ニュースは `news` に発生日と記録日・記録した版を分けて残し、事実関係は確認済み／報道・主張／否定・食い違いを区別する（推測で断定しない）。
@@ -17,6 +17,7 @@ UI/UX を改良するときは、下の「UI/UX 改良の進め方」に必ず�
 
 ```bash
 npm i -D playwright                 # 初回のみ（Chromium は環境に導入済み）
+CHROMIUM_PATH=<実行ファイル>        # 任意：導入済みの Chromium を使うとき、各コマンドの前に付ける
 node tests/evaluate.mjs             # 機能・レイアウトの回帰検査（スクロールレス・切れ・重なり・取り込み等）
 node tests/datacheck.mjs            # データの整合性検査（ID重複・出典などの参照切れ・版と件数の一致・日付形式）
 node tests/uxcheck.mjs [--verbose]  # UX の自動検査（省略記号・あふれ・小さい文字・コントラスト・ラベルの重なり）
