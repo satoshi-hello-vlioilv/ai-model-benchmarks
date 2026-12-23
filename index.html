@@ -832,7 +832,7 @@ button.info:hover{border-color:var(--ink);color:var(--text)}
 .m .podium td{display:block;height:auto!important;padding:0!important;border:0;position:static!important;overflow:visible}.m .podium td:last-child{grid-column:1/-1}
 .m .podium .p23{flex-wrap:wrap;gap:4px 14px;margin-top:4px;overflow:visible}
 /* 表 */
-.m #tblWrap,.m #heatWrap,.m #matWrap{max-height:calc(74dvh / var(--z));overflow:auto!important;overscroll-behavior-x:contain}
+.m #tblWrap,.m #heatWrap,.m #matWrap{overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain}.m .tbl thead{position:relative;z-index:4}.m .tbl thead th{background:var(--surface)}
 .m .tbl td{height:34px}.m .tbl.dense{font-size:12px}.m .tbl th:first-child{z-index:3}.m .tbl .grp td{position:static}
 .m .tbl.mat th:nth-child(2),.m .tbl.mat td:nth-child(2),.m .tbl th.sortable{white-space:nowrap}.m .tbl.mat th:nth-child(2),.m .tbl.mat td:nth-child(2){display:none}
 .m #tblWrap .mname,.m #heatWrap .mname,.m #matWrap .mname{max-width:112px;white-space:normal;line-height:1.2}
@@ -852,7 +852,7 @@ button.info:hover{border-color:var(--ink);color:var(--text)}
 .m .nrow .nrc{display:none}.m .nrow.full .ft{grid-column:1/-1;grid-row:3;justify-self:start;margin-top:4px}
 .m .mbars{overflow-x:auto}.m .mb{flex:0 0 40px}
 .m .fchip,.m .vref,.m .rpick,.m .kb.go{height:36px;border-radius:18px;padding:0 12px;font-size:12px}
-.m button.info{width:30px;height:30px;font-size:13px;border-color:var(--border);margin:-6px 0}.m .drop .btn{height:38.5px!important}.m .m-first{order:-1}.m .aflow{gap:6px}.m .af{white-space:normal}
+.m .card-h{position:relative}.m .card-h:has(.right > button.info:only-child){padding-right:40px}.m button.info{width:34px;height:34px;font-size:14px}.m .card-h .right > button.info:only-child{position:absolute;right:0;top:-6px}.m .vrefs .vtl2{display:inline-flex;align-items:center;height:36px;border:0;padding:0}.m .muted > a{display:inline-block;padding:7px 0}.m td a{display:inline-flex;align-items:center;min-height:30px}.m .pick label{grid-template-columns:16px minmax(0,1fr) 16px 44px}.m .pick .more{height:38.5px;border:0;border-left:1px solid var(--border);background:none;color:var(--text-2);font-size:12px;padding:0;pointer-events:auto}.m .drop .btn{height:38.5px!important}.m .m-first{order:-1}.m .aflow{gap:6px}.m .af{white-space:normal}
 .m .sbr{grid-template-columns:118px minmax(0,1fr) minmax(0,1fr)}.m .stat{grid-template-columns:auto minmax(0,1fr)}
 /* 評判 */
 .m .rep-ax{display:none}.m .rep-row{grid-template-columns:minmax(0,1fr) auto auto 10px;gap:4px 8px;padding:9px 8px;border-radius:0;border-bottom:1px solid var(--grid)}
@@ -875,10 +875,11 @@ button.info:hover{border-color:var(--ink);color:var(--text)}
 .era-y{font-size:12px;color:var(--text-2)}.era-b{grid-column:1/-1;position:relative;height:8px;border-radius:4px;background:var(--surface-2)}.era-b i{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--ec)}
 .era.winter .era-b i{background:repeating-linear-gradient(135deg,var(--text-2) 0 2px,transparent 2px 5px);box-shadow:inset 0 0 0 1px var(--text-2)}
 .era p{margin:0 0 8px;font-size:12.5px;color:var(--text-2)}
-.era ol{list-style:none;margin:0 0 12px;padding:0 0 0 14px;margin-left:6px!important;border-left:2px solid var(--ec);display:grid;gap:10px}
-.era li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px;font-size:12.5px;position:relative}.era li::before{content:"";position:absolute;left:-20px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 2px var(--surface)}
+.era ol,.evl{list-style:none;margin:0 0 12px;padding:0 0 0 14px;margin-left:6px!important;border-left:2px solid var(--ec);display:grid;gap:10px}
+.era li,.evl li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px;font-size:12.5px;position:relative}.era li::before,.evl li::before{content:"";position:absolute;left:-20px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 2px var(--surface)}
 .era li.system::before{border-radius:2px}.era li.event::before{background:var(--surface);border:2px solid var(--ink)}
-.era li small{font-size:11px;color:var(--text-2);margin-left:6px}.era li div > span{display:block;color:var(--text-2);line-height:1.5}
+.era li small,.evl small{font-size:11px;color:var(--text-2);margin-left:6px}.era li div > span,.evl li div > span{display:block;color:var(--text-2);line-height:1.5}
+.evl{--ec:var(--seq-hi);white-space:normal}.evl li > div{min-width:0}.evl li{grid-template-columns:72px minmax(0,1fr)!important}.evl li.fut::before{background:var(--surface);border:2px solid var(--ink)}
 /* 下部ナビ */
 .m .dock{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;height:calc(var(--dock) + var(--sb));padding-bottom:var(--sb);background:var(--surface);border-top:1px solid var(--border)}
 .dock button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;color:var(--text-2);position:relative}
@@ -905,10 +906,10 @@ button.info:hover{border-color:var(--ink);color:var(--text)}
 .m .pickbar b{margin-left:auto;flex:none;text-decoration:underline;text-underline-offset:3px}
 /* 値の表示（タップ） */
 .m .tip{left:12px;right:12px;bottom:calc(var(--dock) + var(--sb) + 10px);max-width:none;pointer-events:none;padding:12px 56px 12px 14px;border-radius:14px;font-size:14px;z-index:45;visibility:hidden}
-.m .tip.on{pointer-events:auto;visibility:visible}.m .tip .tm{font-size:13px;color:var(--text-2)}.m .tip .sh-x{position:absolute;right:6px;top:6px}.m .tip .btn{margin-top:8px;height:44px}
+.m .tip.on{pointer-events:auto;visibility:visible}.m .tip .tm{font-size:13px;color:var(--text-2)}.m .tip .sh-x{position:absolute;right:6px;top:6px}.m .tip.up{bottom:auto;top:calc(56px + env(safe-area-inset-top) + 8px)}.m .tip .btn{margin-top:8px;height:44px}
 .m .toast{bottom:calc(var(--dock) + var(--sb) + 14px);font-size:14px;width:max-content;max-width:calc(100vw - 32px)}
 /* ドロワーの文字 */
-.m .drawer .dbody,.m .drawer header{zoom:var(--z)}.m .drawer .icon-btn{width:38.5px;height:38.5px}
+.m .drawer .dbody,.m .drawer header{zoom:var(--z)}.m .drawer .icon-btn{width:38.5px;height:38.5px;border-radius:50%;border:0;background:var(--surface-2)}
 @media (max-height:520px){ .m{--dock:48px}.m .top{height:46px}.m .fbtn:not([hidden]){height:40px}.m .dock button{flex-direction:row;gap:6px} }
 </style>
 </head>
@@ -2409,7 +2410,7 @@ const Phone = {
   cap(id, n) { const k = this.shown[S.view + "/" + (S.sub[S.view] || "") + "/" + id] || this.CAP; return n <= k + 3 ? n : k; },
   moreBtn: (id, rest) => `<button class="mbtn" data-more="${esc(id)}">続きを表示（残り ${rest} 件）</button>`,
   clip(v) {
-    v.querySelectorAll("#heatWrap tbody, #matWrap tbody, #tblWrap tbody, #srcWrap tbody, #nlist, #vlist, .rep-rows, .src-list").forEach(box => {
+    v.querySelectorAll("#heatWrap tbody, #matWrap tbody, #tblWrap tbody, #srcWrap tbody, #pgWrap tbody, #nlist, #vlist, .rep-rows, .evl, .src-list").forEach(box => {
       if (box.closest(".sheet")) return; const id = box.id || box.closest("[id]").id || "src", rows = [...box.children].filter(x => !x.matches(".li-g, .nhead, .rep-g")), k = this.cap(id, rows.length);
       if (k >= rows.length) return; rows.slice(k).forEach(x => x.remove());
       box.querySelectorAll(".li-g, .rep-g").forEach(g => { if (!g.nextElementSibling || g.nextElementSibling.matches(".li-g")) g.remove(); });
@@ -2417,7 +2418,7 @@ const Phone = {
     });
   },
   /** PC の配置・操作に依存する言葉を、この画面での言い方に置き換える（1か所で管理） */
-  WORDS: [[/\?data=https:\/\/…/, "?data=（JSONのURL）"], [/にカーソルで/g, "をタップで"], [/カーソルで|クリックで/g, "タップで"], [/・各行に記録した日/g, ""], [/をクリック/g, "をタップ"], [/左の推奨/g, "下の推奨"], [/押すと右に詳細/g, "押すと詳細"], [/列見出しで並べ替え/g, "「並べ替え」で順番を変更"], [/左の①で、/g, "「条件」から"], [/左のリスト(で|から)/g, "上の「変更」から"], [/左でモデルを/g, "上の「変更」でモデルを"], [/右の(書式|表)で/g, "下の$1で"], [/（ヒートマップで全表示）/g, ""], [/行タップで/g, "行を押すと"]],
+  WORDS: [[/\?data=https:\/\/…/, "?data=（JSONのURL）"], [/にカーソルで/g, "をタップで"], [/カーソルで|クリックで/g, "タップで"], [/・各行に記録した日/g, ""], [/項目をタップで詳細/g, "新しい順"], [/2015〜2020年は圧縮表示/g, "新しい順"], [/をクリック/g, "をタップ"], [/左の推奨/g, "下の推奨"], [/押すと右に詳細/g, "押すと詳細"], [/列見出しで並べ替え/g, "「並べ替え」で順番を変更"], [/左の①で、/g, "「条件」から"], [/左のリスト(で|から)/g, "上の「変更」から"], [/左でモデルを/g, "上の「変更」でモデルを"], [/右の(書式|表)で/g, "下の$1で"], [/（ヒートマップで全表示）/g, ""], [/行タップで/g, "行を押すと"]],
   words(root) { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); for (let n; (n = w.nextNode());) { let t = n.data; this.WORDS.forEach(([a, b]) => { t = t.replace(a, b); }); if (t !== n.data) n.data = t; } },
   /** 描画後：シートにするカード（選ぶ一覧・詳細）へ見出しと入口を付ける。詳細は、一覧の行を押すと開く */
   after(v) {
@@ -2435,9 +2436,15 @@ const Phone = {
     });
     const sh = this.cur && $(this.SHEETS[this.cur]); if (sh) sh.scrollTop = this.top || 0;   // 選ぶたびの再描画で、シートの読んでいた位置を保つ
     // 横に送れる枠：右に続きがある間は端に影を出す
-    v.querySelectorAll(".chart.wide, .body div:has(> table), .mbars").forEach(w => { if (w.scrollWidth > w.clientWidth + 2 && getComputedStyle(w).overflowX === "auto") { const f = () => { w.classList.toggle("more-r", w.scrollLeft + w.clientWidth < w.scrollWidth - 4); w.querySelectorAll(".stick").forEach(g => g.setAttribute("transform", `translate(${w.scrollLeft},0)`)); }; if (w.dataset.at) w.scrollLeft = +w.dataset.at - w.clientWidth * 0.62; else if (w.matches(".mbars")) w.scrollLeft = w.scrollWidth;   // 新しい時期から見せる
+    v.querySelectorAll(".chart.wide, .body div:has(> table), .mbars").forEach(w => { if (w.scrollWidth > w.clientWidth + 2 && getComputedStyle(w).overflowX === "auto") { const sk = w.querySelector(".stick rect"), sw = sk ? sk.getBBox().width : 0, tx = sk ? [...w.querySelectorAll("text")].filter(t => !t.closest(".stick")).map(t => { const q = t.getBBox(); return [t, q.x]; }) : [];   // レーン名の下に半分隠れる文字は出さない
+      const f = () => { w.classList.toggle("more-r", w.scrollLeft + w.clientWidth < w.scrollWidth - 4); w.querySelectorAll(".stick").forEach(g => g.setAttribute("transform", `translate(${w.scrollLeft},0)`)); const x = w.scrollLeft + sw; tx.forEach(([t, a]) => { t.style.visibility = a < x ? "hidden" : ""; }); }; if (w.dataset.at) w.scrollLeft = +w.dataset.at - w.clientWidth * 0.62; else if (w.matches(".mbars")) w.scrollLeft = w.scrollWidth;   // 新しい時期から見せる
       w.addEventListener("scroll", f, { passive: true }); f(); } });
     this.paint();
+  },
+  /** 長い表：縦はページで送り、見出し行だけを上部バーの下に留める */
+  heads() {
+    if (!this.on) return; const top = $(".top").getBoundingClientRect().bottom;
+    document.querySelectorAll("#tblWrap, #heatWrap, #matWrap").forEach(w => { const h = w.querySelector("thead"), q = w.getBoundingClientRect(), z = w.currentCSSZoom || 1, d = clamp(top - q.top, 0, Math.max(0, q.height - h.offsetHeight * z * 2)) / z; h.style.transform = d ? `translateY(${d}px)` : ""; });
   },
   /** 指の太さを見込み、押した位置から半径 r 以内で最も近い印（グラフの点・レーンの点）を返す */
   near(x, y, r = 24) {
@@ -2458,6 +2465,7 @@ const Phone = {
     document.querySelectorAll(".picked").forEach(x => x.classList.remove("picked")); t?.classList.add("picked");
     const el = Tip.el; el.classList.toggle("on", !!h); if (!h) return;
     el.style.cssText = ""; el.innerHTML = h.replace(/<div class="tm"[^>]*>クリックで詳細<\/div>/, "") + (m ? `<button class="btn" data-detail="${esc(m)}">モデルの詳細</button>` : "") + `<button class="sh-x" data-tipx aria-label="閉じる">✕</button>`;
+    el.classList.toggle("up", !!t && t.getBoundingClientRect().bottom > el.getBoundingClientRect().top - 8);   // 押した点を隠すときは上側に出す
   },
 };
 const Tip = {
@@ -2929,6 +2937,7 @@ function renderBench(v) {
   const sub = S.sub.bench || D.cats[0]?.id;
   if (sub === "heat") return renderHeat(v, ms);
   const bs = D.benchmarks.filter(b => (b.category || "other") === sub);
+  const bare = Phone.on ? bs.filter(b => !ranked(metric("bench:" + b.id), ms).length) : [];   // 狭い画面では、値のないベンチの空のカードを並べず1枚にまとめる
   const n = bs.length, cols = n <= 1 ? 1 : n === 2 ? 2 : n === 4 ? 2 : 3, rowsN = Math.ceil((n + (n > 4 && n % 3 ? 1 : 0)) / cols);
   // 1〜2指標のカテゴリはデータ点が少ないため、棒グラフ（行数に合わせた高さ）＋「上位モデルの横顔」＋指標の見方で構成
   const rel2 = n === 2 ? [...new Set(bs.flatMap(b => relatedBenches(b, ms, 6)))].filter(x => !bs.includes(x)).slice(0, 6) : [];
@@ -2945,10 +2954,9 @@ function renderBench(v) {
   const r0 = few ? ranked(metric("bench:" + bs[0].id), ms) : [], rk = m => { const i = r0.findIndex(x => x.m === m); return i < 0 ? 99 : i; };
   const pgModels = few ? ms.filter(m => bs.some(b => score(m, b.id) != null)).sort((a, c) => rk(a) - rk(c)) : [];
   const pgSpecs = [...bs.map(b => "bench:" + b.id), ...(bs.some(b => b.id === "aa_index") ? [] : ["bench:aa_index"]), "price:blended", "spec:speed"];
-  const pgCard = few ? card("上位モデルの横顔", "各指標での位置（色の点＝そのモデル・灰＝その他）", profileGrid(pgModels, pgSpecs, ms, "pgWrap", { auto: true }), { style: n === 2 ? "grid-column:1/-1" : "flex:none" }) : "";
-  const charts = bs.map(b => card(esc(b.label), `${esc(b.unit === "Elo" ? "Elo（相対評価）" : b.unit === "%" ? "正答・成功率" : b.unit)}`,
-    host("ch-" + b.id), { right: `<button class="info" data-gb="${esc(b.id)}" title="${esc(b.desc || "")}（クリックで解説へ）" aria-label="${esc(b.label)}の解説">i</button>`, style: "", foot: b.caveat ? `<div class="caveat">${esc(b.caveat)}</div>` : "" })).join("")
-  ;
+  const pgCard = few && (pgModels.length || !Phone.on) ? card("上位モデルの横顔", "各指標での位置（色の点＝そのモデル・灰＝その他）", profileGrid(pgModels, pgSpecs, ms, "pgWrap", { auto: true }), { style: n === 2 ? "grid-column:1/-1" : "flex:none" }) : "";
+  const charts = bs.filter(b => !bare.includes(b)).map(b => card(esc(b.label), `${esc(b.unit === "Elo" ? "Elo（相対評価）" : b.unit === "%" ? "正答・成功率" : b.unit)}`,
+    host("ch-" + b.id), { right: `<button class="info" data-gb="${esc(b.id)}" title="${esc(b.desc || "")}（クリックで解説へ）" aria-label="${esc(b.label)}の解説">i</button>`, style: "", foot: b.caveat ? `<div class="caveat">${esc(b.caveat)}</div>` : "" })).join("") + (bare.length ? card("値がまだないベンチ", `${bare.length}件`, `<div class="stack">${bare.map(b => `<div><button class="go" data-gb="${esc(b.id)}">${esc(b.label)}</button><div class="muted">${esc(b.desc || "")}</div></div>`).join("")}<div class="muted">絞り込みの「旧世代も表示」で、旧世代の値が出ることがあります</div></div>`) : "");
   // 1指標：左列＝グラフ（内容の高さ）→ 見方（残り）、右列＝横顔表（内容の高さ）→ 関連ベンチ（残り）
   const rel1 = n === 1 ? relatedBenches(bs[0], ms) : [];
   v.innerHTML = n === 1
@@ -2959,7 +2967,7 @@ function renderBench(v) {
   // 横顔表は内容の高さで置き、画面に収まらなければ残りの高さに合わせて行を詰める（それでも入らない行は件数表示）
   const pw = $("#pgWrap");
   // 1指標で右列が収まらない場合：見方カードは内容の高さ（最大で半分）、横顔表は残りの高さに合わせて行を詰める
-  if (n === 1) { const bi = v.querySelector(".binfo.side"), bd = bi.parentElement; bd.style.overflow = "hidden";
+  if (n === 1 && !Phone.on) { const bi = v.querySelector(".binfo.side"), bd = bi.parentElement; bd.style.overflow = "hidden";
     // 左列：見方カードは内容の高さ（CSS の auto で決まる）。グラフの最小高さで押されて収まらない分は、優先度の低い要素から省く
     shedBox(bd, [".legend", ".comp-l", ".note"]);
     // 右列：横顔表が長すぎるときは上限（列の6割）で行を詰め、関連ベンチは残りの高さ（狭すぎれば省く）
@@ -2967,7 +2975,7 @@ function renderBench(v) {
     const rb = $("#benchRel"); if (rb && rb.clientHeight < 110) { rb.closest(".card").remove(); col.style.gridTemplateRows = "minmax(0,1fr)"; pw.style.cssText = "position:absolute;inset:0;overflow:hidden"; } else fitRows(rb, 30, 76, k => `ほか ${k} ベンチ`); }
   // 2指標：横顔表と見方は内容の高さ、グラフが残りを使う。収まらなければ横顔表を残りの高さに合わせて行を詰める
   const over = el => el && el.scrollHeight > el.clientHeight + 1;
-  if (n === 2) { const rb = $("#benchRel");
+  if (n === 2 && !Phone.on) { const rb = $("#benchRel");
     if (rb && rb.clientHeight < 110) { rb.closest(".card").remove(); v.style.gridTemplateRows = `minmax(${chartH}px,1fr) auto auto`; } else if (rb) fitRows(rb, 30, 64, k => `ほか ${k} ベンチ`);
     if (over(v) || over(pw.closest(".card")) || over(pw.closest(".body")) || [...v.querySelectorAll(".binfo")].some(b => over(b.closest(".card")))) { v.querySelector("#benchRel")?.closest(".card").remove(); v.style.gridTemplateRows = `${Math.min(chartH, 220)}px minmax(0,1fr) auto`; pw.style.cssText = "position:absolute;inset:0;overflow:hidden"; } }
   if (pw && getComputedStyle(pw).position === "absolute") fitRows(pw, 18, n === 2 ? 48 : 64);
@@ -2977,7 +2985,7 @@ function renderBench(v) {
     if (cut) { wb.lastElementChild.remove(); cut++; wb.insertAdjacentHTML("beforeend", `<div class="wbr muted" style="font-size:11px"><span style="grid-column:1/-1">ほか ${cut} モデルも首位あり（グラフで確認）</span></div>`); } }
   if ($("#benchCmp")) $("#benchCmp").onclick = () => { const ids = []; bs.forEach(b => { const r = ranked(metric("bench:" + b.id), ms); if (r[0] && !ids.includes(r[0].m.id)) ids.push(r[0].m.id); }); compareWith(ids).run(); };
   fixLanes(v);
-  bs.forEach(b => {
+  bs.filter(b => !bare.includes(b)).forEach(b => {
     const mt = metric("bench:" + b.id);
     const rows = ranked(mt, ms).map(r => ({ ...r, src: r.m.scores[b.id]?.src, note: r.m.scores[b.id]?.note }));
     Chart.hbar($("#ch-" + b.id), rows, { title: b.label, fmt: mt.fmt, max: b.max, zeroBased: b.zeroBased, maxRow: n === 1 ? 64 : n === 2 ? 56 : 60, maxBar: 22, median: true, emptyMsg: "表示中のモデルにこのベンチのデータがありません",
@@ -3004,7 +3012,7 @@ function benchInfo(b, ms, mode) {
     ${b.flow ? `<div><div class="sec-h">評価の流れ</div>${flowHtml(b.flow)}</div>` : ""}
     ${b.composition ? `<div>${compHtml(b.composition)}</div>` : ""}`;
   const who = `${mode !== "compact" ? `<div><div class="sec-h">公表 ${r.length} / ${ms.length} モデル</div><div class="wb wide" style="display:block"><i style="width:${ms.length ? r.length / ms.length * 100 : 0}%;background:var(--seq-hi)"></i></div></div>` : ""}
-    ${mode !== "compact" ? `<div><h4 style="margin:0 0 6px;font-size:11.5px;color:var(--text-2)">未公表・未計測のモデル（${missing.length}）</h4><div class="legend">${missing.length ? missing.map(m => mName(m)).join("") : '<span class="muted">なし</span>'}</div></div>` : ""}
+    ${mode !== "compact" ? `<${Phone.on ? 'details class="nt"' : "div"}><${Phone.on ? "summary" : "h4"} style="margin:0 0 6px;font-size:11.5px;color:var(--text-2)">未公表・未計測のモデル（${missing.length}）</${Phone.on ? "summary" : "h4"}><div class="legend">${missing.length ? missing.map(m => mName(m)).join("") : '<span class="muted">なし</span>'}</div></${Phone.on ? "details" : "div"}>` : ""}
     <div style="display:flex;gap:16px"><button class="go" data-gb="${esc(b.id)}">個別解説で詳しく</button>${r.length > 1 ? `<button class="go" data-cmp="${esc(r.slice(0, 3).map(x => x.m.id).join(","))}">上位3を比較</button>` : ""}</div>`;
   const body = mode === "wide" ? `<div class="stack">${what}</div><div class="stack">${who}</div>` : what + who;
   return card(`${esc(b.short || b.label)} の見方`, esc(cat?.label || ""), `<div class="binfo ${mode}">${body}</div>`, { style: mode === "wide" ? "grid-column:1/-1" : "" });
@@ -3066,7 +3074,7 @@ function renderCost(v) {
   const drawCalc = () => {
     const cost = m => { const p = m.price, h = c.cache / 100; const ci = isNum(p.cachedInput) ? p.cachedInput : p.input; return c.inM * ((1 - h) * p.input + h * ci) + c.outM * p.output; };
     const rows = ms.filter(m => isNum(m.price?.input)).map(m => ({ m, v: cost(m), note: m.price.note })).sort((a, b) => a.v - b.v);
-    Chart.hbar($("#ch-calc"), rows, { title: "月額コスト", fmt: v => fmt.usd(v) + "/月", short: v => fmt.usd(v), tick: t => fmt.usd(t), maxRow: 22, valW: 64, diff: (a, b2) => fmt.usd(Math.abs(a - b2)) });
+    Chart.hbar($("#ch-calc"), rows, { title: "月額コスト", fmt: v => fmt.usd(v) + "/月", short: v => fmt.usd(v), tick: t => fmt.usd(t), maxRow: Phone.on ? 30 : 22, valW: 64, diff: (a, b2) => fmt.usd(Math.abs(a - b2)) });
   };
   drawCalc();
   $("#costY").onchange = e => { S.costY = e.target.value; store.set("costY", S.costY); render(); };
@@ -3108,7 +3116,7 @@ function renderCompare(v) {
   v.style.gridTemplateRows = "minmax(0,1fr)";
   const slot = new Map(sel.map((m, i) => [m, i + 1]));
   const picker = (Phone.on ? [...sel, ...ms.filter(m => !slot.has(m))] : ms).map(m => { const on = slot.has(m), dis = !on && sel.length >= 4;
-    return `<label class="${dis ? "dis" : ""}" ${dis ? 'title="比較は4モデルまで。どれかを外すと選べます"' : ""}><input type="checkbox" data-pick="${esc(m.id)}"${on ? " checked" : ""}${dis ? " disabled" : ""}>${mName(m)}${on ? `<span class="slotn" style="background:${color(m)}">${slot.get(m)}</span>` : "<span></span>"}</label>`; }).join("");
+    return `<label class="${dis ? "dis" : ""}" ${dis ? 'title="比較は4モデルまで。どれかを外すと選べます"' : ""}><input type="checkbox" data-pick="${esc(m.id)}"${on ? " checked" : ""}${dis ? " disabled" : ""}>${mName(m)}${on ? `<span class="slotn" style="background:${color(m)}">${slot.get(m)}</span>` : "<span></span>"}${Phone.on ? `<button class="more" data-detail="${esc(m.id)}" aria-label="${esc(m.name)}の詳細">詳細</button>` : ""}</label>`; }).join("");
   // 1行＝1項目：位置レーン（灰＝その他の表示中モデル、番号＝選択モデル）＋選択モデルの値（★＝選択中の最高）
   const slotM = m => Phone.on ? `<span class="slotn" style="background:${color(m)}">${slot.get(m)}</span>` : "";   // 1項目＝1ブロックに組むため、値にも番号を付ける
   const marks = mt => sel.filter(m => isNum(mt.get(m))).map(m => ({ m, t: slot.get(m) }));
@@ -3137,7 +3145,7 @@ function renderCompare(v) {
     ${row("コンテキスト", metric("spec:context"))}
     <tr class="grp"><td colspan="${sel.length + 2}">ベンチマーク（★＝選択中の最高・名前で解説へ）</td></tr>
     ${benches.map(b => row(b.short || b.label, metric("bench:" + b.id), { gb: b.id })).join("")}</tbody></table></div>` : `<div class="empty">左のリストからモデルを選んでください</div>`;
-  v.innerHTML = card("モデルを選択", `${sel.length}/4 選択中`, `<div class="pick">${picker}</div>`, { sheet: "choose", cur: sel.length ? `<span class="cmpk">${sel.map(m => `<span>${slotM(m)}${esc(m.name)}</span>`).join("")}</span>` : "モデルを選ぶ" })
+  v.innerHTML = card("モデルを選択", `${sel.length}/4 選択中${Phone.on ? sel.length >= 4 ? "・別のモデルを選ぶには、先にどれかを外します" : "・行を押すと追加" : ""}`, `<div class="pick">${picker}</div>`, { sheet: "choose", cur: sel.length ? `<span class="cmpk">${sel.map(m => `<span>${slotM(m)}${esc(m.name)}</span>`).join("")}</span>` : "モデルを選ぶ" })
     + card("項目ごとの比較", "—＝未公表", tbl);
   // 選択リストは件数に応じて行を詰め、スクロールさせない（共通の fillList）
   const pk = v.querySelector(".pick");
@@ -3755,7 +3763,8 @@ const yearT = y => { const yi = Math.floor(y); return Date.UTC(yi, 0, 1) + (y - 
 /** 出来事の年表（レーン別）。events: {t, title, detail, srcs}。opt: {split, frac, eras, hideOverlap, pad} */
 Chart.events = function (host, events, lanes, opt = {}) {
   if (!events.length) return this.empty(host);
-  const { W, H } = this.size(host, lanes.length * (opt.w ? 84 : 48) + 40, opt.w || 0), asOf = ymd(S.D.meta.asOf), ts = events.map(e => e.t);
+  if (Phone.on && opt.list) { host.style.height = "auto"; host.innerHTML = eventList(events, lanes); return; }
+  const { W, H } = this.size(host, lanes.length * 48 + 40), asOf = ymd(S.D.meta.asOf), ts = events.map(e => e.t);
   const t0 = opt.from ?? (() => { const d = new Date(Math.min(...ts, asOf)); d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth() - (opt.pad ?? 1)); return d.getTime(); })();
   const t1 = opt.to ?? (() => { const d = new Date(Math.max(...ts, asOf)); d.setUTCMonth(d.getUTCMonth() + (opt.pad ?? 2), 1); return d.getTime(); })();
   // opt.series：同じ時間軸に「数値の推移」レーン（例：学習計算量）を追加し、出来事と量の変化を並べて読めるようにする
@@ -3835,6 +3844,8 @@ Chart.events = function (host, events, lanes, opt = {}) {
   if (sc.splitX != null) s += vline(sc.splitX, T + 14, H - Bm, labels, 'stroke="var(--text-2)" stroke-dasharray="2 3"');
   host.innerHTML = s + "</svg>";
 };
+/** 縦の年表（狭い画面）：新しい順・白抜き＝予定 */
+const eventList = (evs, lanes) => `<ol class="evl">${[...evs].sort((a, b) => b.t - a.t).map(e => `<li class="${e.t > ymd(S.D.meta.asOf) ? "fut" : ""}"><span class="num">${esc(e.when)}</span><div><b>${esc(e.title)}</b><small>${esc(lanes.find(l => l.id === e.lane)?.label || "")}${e.t > ymd(S.D.meta.asOf) ? "・予定" : ""}</small><span>${esc(e.detail || "")}</span></div></li>`).join("")}</ol>`;
 const dateEvents = evs => evs.map(e => ({ ...e, t: ymd(e.date), when: fmt.date(e.date) }));
 
 /** 年ごとの推移（散布＋折れ線、対数可、基準線つき） */
@@ -3906,7 +3917,7 @@ function renderDiffusion(v) {
   const mech = $("#mech"); mech.innerHTML = mechanismSvg(mech.clientWidth, mech.clientHeight);
   Chart.mini($("#ch-dspeed"), { type: "bars", title: "出力速度", unit: "tok/s", items: df.speed.items.map(([l, val, g]) => [l, val, null, g]) });
   Chart.mini($("#ch-dlat"), { type: "bars", title: df.latency.title, unit: "秒", items: df.latency.items });
-  Chart.events($("#ch-dev"), dateEvents(df.events), df.lanes, { split: Date.UTC(2024, 6, 1), frac: 0.3, pad: 2, title: "拡散型LMの年表", w: 760 });
+  Chart.events($("#ch-dev"), dateEvents(df.events), df.lanes, { split: Date.UTC(2024, 6, 1), frac: 0.3, pad: 2, title: "拡散型LMの年表", list: true });
   // 課題→対策は、幅が狭く収まらないときは上下2段（課題の下に対策）に切り替える
   const pf = v.querySelector(".pf"); if (pf && pf.scrollHeight > pf.clientHeight + 1) pf.classList.add("narrow");
   shed(v, [".tags .tag"]);
@@ -3989,7 +4000,7 @@ function renderFuture(v) {
     v.style.gridTemplateColumns = `repeat(${Math.max(1, ts.length)},minmax(0,1fr))`;
     v.style.gridTemplateRows = "minmax(0,1fr) minmax(0,1.15fr)";
     v.innerHTML = card("安全・規制の年表", "●＝実施済み・○＝予定。項目にカーソルで詳細", host("ch-ev"), { style: `grid-column:1/-1` }) + ts.map((t, i) => trendCard(t, i, { wide: true })).join("");
-    Chart.events($("#ch-ev"), dateEvents(O.events), O.lanes, { title: "安全・規制の年表", w: 900 });
+    Chart.events($("#ch-ev"), dateEvents(O.events), O.lanes, { title: "安全・規制の年表", list: true });
   } else {
     // 3件以上は2列に並べ（奇数なら最後を全幅）、各カードを「文章｜図」の横長レイアウトにする
     // 4件以上は2列の横長カード（左＝文章｜右＝図）、3件以下は縦長カードを横一列
@@ -4193,7 +4204,7 @@ function renderNews(v) {
     : Phone.on ? card(`直近30日の話題（${recent.length}件）`, "", surgeChart()) : card(`直近30日の話題（分野別・${recent.length}件）`, "青帯＝直近10日で増えた分野", host("ch-news"), { style: "flex:none;height:47%", right: confLegend() });
   const listSub = S.newsSet ? setNote(list.length, "年表の") : isArc ? (cur.length ? `${cur.join("・")}で絞り込み中 <button class="go" data-unset="1">すべて解除</button>` : "発生日の新しい順・各行に記録した日") : "新しい順・青い縁＝直近10日で増えた分野";
   const left = `<div style="display:flex;flex-direction:column;gap:12px;min-height:0">${top}
-    ${card(isArc ? `ニュース記録（${list.length}件）` : "話題の一覧", listSub, `<div class="nlist" id="nlist">${rows || `<div class="empty">該当する記録はありません</div>`}</div>`, { style: "flex:1;min-height:0", right: isArc ? confLegend() : "" })}</div>`;
+    ${card(isArc ? `ニュース記録（${list.length}件）` : "話題の一覧", listSub, `<div class="nlist" id="nlist">${rows || `<div class="empty">該当する記録はありません</div>`}</div>`, { style: "flex:1;min-height:0", right: isArc || Phone.on ? confLegend() : "" })}</div>`;
   v.innerHTML = left + card(sel ? "選択中の話題" : "話題", sel ? `${newsCat(sel.cat).label}・${fmt.date(sel.date)}` : "", newsDetail(sel, all, { chart: sel ? (isArc ? catMonths(sel) : surgeChart(sel.cat)) : "", verBlock: isArc }), { sheet: "detail" });
   if (isArc) monthBars($("#mbars"), all, months, all.filter(catOk));   // 月の棒は分野・確度の絞り込みだけを反映（月の絞り込みでほかの月を0にしない）
   else if ($("#ch-news")) Chart.events($("#ch-news"), evOf(recent, n => n.cat, S.news), D.newsCats.filter(c => recent.some(n => n.cat === c.id)).map(c => ({ id: c.id, label: c.label })),
@@ -4963,6 +4974,9 @@ function boot() {
     if (q("#tip")) { stop(); const d = q("[data-detail]"); Phone.tip(null); if (d) openDrawer(d.dataset.detail); return; }
     if (q("[data-open]")) { stop(); return Phone.open(q("[data-open]").dataset.open); }
     const mo = q("[data-more]"); if (mo) { stop(); const k = S.view + "/" + (S.sub[S.view] || "") + "/" + mo.dataset.more; Phone.shown[k] = (Phone.shown[k] || Phone.CAP) + Phone.STEP; return render(); }
+    const lb = q(".pick label"); if (lb && !q("input")) {   // 行のどこを押しても選択だけが変わる。詳細は右端のボタンから
+      stop(); if (q("[data-detail]")) return openDrawer(q("[data-detail]").dataset.detail);
+      const cb = lb.querySelector("input"); return cb.disabled ? toast("比較は4モデルまで。先にどれかを外してください") : cb.click(); }
     if (q(".sheet.detail [data-news]")) Phone.top = 0;
     const row = q('#view .li, #view .rep-row, #view .rpick, #view .vb, #view [data-up], #view [data-news]:not([data-news*=","])');
     if (row && !q("a") && $(Phone.SHEETS.detail) && !q(".sheet")) { Phone.tip(null); setTimeout(() => Phone.open("detail")); return; }
@@ -4970,7 +4984,7 @@ function boot() {
     if (Phone.tap(e)) stop();
   }, true);
   window.addEventListener("popstate", () => { if (Phone.cur) { if (Phone.cur === "drawer") hideDrawer(); Phone.cur = null; Phone.paint(); } });
-  Phone.mq.addEventListener("change", () => render());
+  Phone.mq.addEventListener("change", () => render()); window.addEventListener("scroll", () => Phone.heads(), { passive: true });
   document.addEventListener("click", e => {
     const g = e.target.closest("[data-gb]"); if (g) { Tip.hide(); closeDrawer(); S.guideBench = g.dataset.gb; store.set("guideBench", S.guideBench); return go("guide", "detail"); }
     const pf = e.target.closest("[data-prof]"); if (pf) { Tip.hide(); closeDrawer(); S.profile = pf.dataset.prof; store.set("profile", S.profile); return go("models", "profile"); }

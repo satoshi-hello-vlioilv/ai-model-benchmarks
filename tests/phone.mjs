@@ -16,8 +16,8 @@ const LIMIT = { overview: 4, default: 6 };   // 縦の長さの上限（画面�
 
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 const bad = [], sizes = [];
-const probe = max => {
-  const out = [], add = (k, m) => out.push([k, m]), W = innerWidth, H = innerHeight, de = document.documentElement;
+const probe = ([max, W]) => {
+  const out = [], add = (k, m) => out.push([k, m]), H = innerHeight, de = document.documentElement;
   const vis = el => { const r = el.getBoundingClientRect(), cs = getComputedStyle(el); return r.width > 0 && r.height > 0 && cs.visibility !== "hidden" && !el.closest(".sheet:not(.on), .drawer:not(.on), .tip, .toast, #rail:not(.on), details:not([open]) > :not(summary)"); };
   const name = el => (el.getAttribute("aria-label") || el.textContent || el.className?.baseVal || el.className || el.tagName).toString().trim().replace(/\s+/g, " ").slice(0, 28);
   if (de.scrollWidth > W) add("page-x", `${de.scrollWidth}>${W}`);
@@ -46,6 +46,13 @@ const probe = max => {
   document.querySelectorAll("#view .chart svg").forEach(sv => { const rs = [...sv.querySelectorAll("text")].filter(t => vis(t) && !(sv.querySelector(".stick") && !t.closest(".stick") && t.getBoundingClientRect().left < sv.parentElement.getBoundingClientRect().left + 90)).map(t => [t, t.getBoundingClientRect()]), box = sv.getBoundingClientRect();
     rs.forEach(([t, q]) => { if (q.right > box.right + 2 || q.left < box.left - 2) add("svg-clip", name(t)); });
     for (let i = 0; i < rs.length; i++) for (let j = i + 1; j < rs.length; j++) { const a = rs[i][1], b = rs[j][1]; if (rs[i][0].closest(".stick") && !rs[j][0].closest(".stick") || rs[j][0].closest(".stick") && !rs[i][0].closest(".stick")) continue; if (Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 4) add("svg-overlap", `"${name(rs[i][0])}" × "${name(rs[j][0])}"`); } });
+  // カードの中身がカードの下端を越えない／縦に送る枠を画面の中に作らない／カード内に大きな空白を残さない
+  document.querySelectorAll("#view .card").forEach(c => { if (!vis(c)) return; const q = c.getBoundingClientRect(), z = c.currentCSSZoom || 1, bs = [...c.querySelectorAll("*")].filter(e => (vis(e) || e.matches("line")) && !e.parentElement.closest("pre") && (e.closest("svg") ? e.matches("text, rect, circle, line") : e.matches("pre") || e.children.length === 0)).map(e => e.getBoundingClientRect()).sort((a, b) => a.top - b.top);
+    const low = Math.max(...bs.map(b => b.bottom)); if (low > q.bottom + 2) add("card-overflow", `${name(c)} ${Math.round(low - q.bottom)}px`);
+    let y = q.top; for (const b of [...bs.map(b => [b.top, b.bottom]), [q.bottom, q.bottom]]) { if (b[0] - y > 80 * z) { add("gap", `${name(c)} ${Math.round(b[0] - y)}px`); break; } y = Math.max(y, b[1]); } });
+  document.querySelectorAll("#view *").forEach(e => { if (vis(e) && !e.closest(".sheet, pre") && /auto|scroll/.test(getComputedStyle(e).overflowY) && e.scrollHeight > e.clientHeight + 3) add("nested-scroll", `${e.id || e.className} ${e.scrollHeight}>${e.clientHeight}`); });
+  document.querySelectorAll("#view a").forEach(a => { if (vis(a) && a.getBoundingClientRect().height < 30) add("tap", `リンク ${Math.round(a.getBoundingClientRect().height)}px "${name(a)}"`); });
+  document.querySelectorAll("#view .chart.wide").forEach(w => { const x = w.querySelector(".stick rect")?.getBoundingClientRect().right; if (x) w.querySelectorAll("text").forEach(t => { const b = t.getBoundingClientRect(); if (!t.closest(".stick") && getComputedStyle(t).visibility !== "hidden" && b.left < x - 2 && b.right > x + 2) add("cut-label", name(t)); }); });
   if (/カーソル|クリック|ホバー/.test(document.querySelector("#view").innerText + document.querySelector(".subbar").innerText)) add("wording", (document.querySelector("#view").innerText.match(/.{0,10}(カーソル|クリック|ホバー).{0,6}/) || [""])[0]);
   return { out, len: de.scrollHeight / H };
 };
@@ -58,7 +65,7 @@ await Promise.all(SETS.map(async ([theme, w, h]) => {
   const chk = (ok, m) => { if (!ok) bad.push([id, "action", m]); };
   for (const r of ROUTES) {
     await page.evaluate(x => { location.hash = x; scrollTo(0, 0); }, r); await page.waitForTimeout(110);
-    const v = await page.evaluate(probe, h > w ? LIMIT[r] || LIMIT.default : 0); sizes.push([id, r, v.len]);
+    const v = await page.evaluate(probe, [h > w ? LIMIT[r] || LIMIT.default : 0, w]); sizes.push([id, r, v.len]);
     v.out.forEach(([k, m]) => bad.push([`${id} #${r}`, k, m]));
     if (shots) { await page.screenshot({ path: path.join(shots, `${theme}-${w}-${r.replace("/", "_")}.png`), fullPage: true }); }
   }
@@ -71,11 +78,18 @@ await Promise.all(SETS.map(async ([theme, w, h]) => {
   chk(await page.evaluate(() => { const r = document.querySelector("#rail").getBoundingClientRect(); return r.top >= innerHeight * 0.09 && r.top < innerHeight - 50; }), "メニューが高さ90%以内で開く");
   await page.goBack(); await page.waitForTimeout(320); chk(await page.evaluate(() => location.hash.includes("overview") && document.querySelector("#rail").getBoundingClientRect().top >= innerHeight - 1 || getComputedStyle(document.querySelector("#rail")).visibility === "hidden"), "「戻る」でメニューだけが閉じる");
   await page.tap("#filterBtn"); await page.waitForTimeout(320); await snap("filter"); await page.goBack(); await page.waitForTimeout(300);
-  await nav("compare"); await page.tap(".pickbar"); await page.waitForTimeout(320); chk(await on("#view .sheet.choose"), "比較：選ぶ一覧が開く"); await snap("pick"); await page.goBack(); await page.waitForTimeout(300); chk(!(await on("#view .sheet.choose")), "比較：戻るで閉じる");
+  await nav("compare"); await page.tap(".pickbar"); await page.waitForTimeout(320); chk(await on("#view .sheet.choose"), "比較：選ぶ一覧が開く"); await snap("pick");
+  const cnt = () => page.locator("#view [data-pick]:checked").count(), open = async m => chk(await on("#view .sheet.choose") && !(await on("#drawer")), m);
+  await page.locator(".pick label").nth(5).click({ position: { x: 90, y: 20 }, force: true }); chk(await cnt() === 4, "上限の4件を超えない"); await open("上限時に押しても一覧は開いたまま"); await snap("limit");
+  await page.locator(".pick label .mname").nth(1).click(); await page.waitForTimeout(120); chk(await cnt() === 3, "名前を押すと選択が外れる"); await open("名前を押しても一覧は開いたまま");
+  await page.locator(".pick label").nth(5).scrollIntoViewIfNeeded(); const bx = await page.locator(".pick label").nth(5).boundingBox(); await page.touchscreen.tap(bx.x + bx.width - 90, bx.y + bx.height / 2); await page.waitForTimeout(120); chk(await cnt() === 4, "行の右側を押すと選択される"); await open("行を押しても一覧は開いたまま");
+  await page.goBack(); await page.waitForTimeout(300); chk(!(await on("#view .sheet.choose")), "比較：戻るで閉じる");
   await nav("news/recent"); await page.tap("#nlist .nrow:nth-of-type(2)"); await page.waitForTimeout(320); chk(await on("#view .sheet.detail"), "ニュース：行を押すと詳細"); await snap("news");
   const lay = await page.evaluate(() => { const s = document.querySelector("#view .sheet.detail"); return { h: s.getBoundingClientRect().height / innerHeight, x: s.scrollWidth - s.clientWidth }; }); chk(lay.h <= 0.91, `詳細シートの高さ ${lay.h}`); chk(lay.x <= 1, `詳細シートの横はみ出し ${lay.x}`);
   await page.goBack(); await page.waitForTimeout(300); chk(!(await on("#view .sheet.detail")), "ニュース：戻るで閉じる");
   await nav("news/archive"); const n0 = await page.locator("#nlist .nrow").count(); await page.tap(".mbtn"); await page.waitForTimeout(150); chk(await page.locator("#nlist .nrow").count() > n0, "「続きを表示」で行が増える");
+  await nav("table"); await page.tap(".mbtn"); await page.waitForTimeout(150); await page.evaluate(() => scrollTo(0, document.querySelector("#tblWrap").getBoundingClientRect().top + scrollY + 200)); await page.waitForTimeout(150);
+  chk(await page.evaluate(() => { const w = document.querySelector("#tblWrap"), t = document.querySelector(".top").getBoundingClientRect().bottom, h = w.querySelector("th").getBoundingClientRect(); return w.scrollHeight <= w.clientHeight + 3 && Math.abs(h.top - t) < 3; }), "仕様一覧：縦はページで送り、見出し行が上部に残る"); await snap("tablehead");
   await nav("cost"); await page.tap("#view .chart svg g[data-t]"); await page.waitForTimeout(150); chk(await page.evaluate(() => document.querySelector(".tip")?.classList.contains("on") || !!document.querySelector(".readout.on, .card-h .readout:not(:empty)")), "図の点を押すと値が出る"); await snap("tip");
   await nav("lab/build"); await page.tap("#view .pickbar"); await page.waitForTimeout(320); chk(await on("#view .sheet.choose"), "集計：条件が開く"); await snap("lab");
   await page.tap('#view .sheet.choose [data-y]:not([aria-pressed="true"]):not(:disabled)'); await page.waitForTimeout(200); chk(await on("#view .sheet.choose"), "集計：値を選んでも条件は開いたまま");
