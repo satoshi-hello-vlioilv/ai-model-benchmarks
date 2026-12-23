@@ -53,6 +53,10 @@ const probe = ([max, W]) => {
   document.querySelectorAll("#view *").forEach(e => { if (vis(e) && !e.closest(".sheet, pre") && /auto|scroll/.test(getComputedStyle(e).overflowY) && e.scrollHeight > e.clientHeight + 3) add("nested-scroll", `${e.id || e.className} ${e.scrollHeight}>${e.clientHeight}`); });
   document.querySelectorAll("#view a").forEach(a => { if (vis(a) && a.getBoundingClientRect().height < 30) add("tap", `リンク ${Math.round(a.getBoundingClientRect().height)}px "${name(a)}"`); });
   document.querySelectorAll("#view .chart.wide").forEach(w => { const x = w.querySelector(".stick rect")?.getBoundingClientRect().right; if (x) w.querySelectorAll("text").forEach(t => { const b = t.getBoundingClientRect(); if (!t.closest(".stick") && getComputedStyle(t).visibility !== "hidden" && b.left < x - 2 && b.right > x + 2) add("cut-label", name(t)); }); });
+  // 図の値が点に触れない／選択欄の文字が収まる
+  document.querySelectorAll("#view .chart svg").forEach(sv => { const cs = [...sv.querySelectorAll("circle:not(.hit)")].filter(vis).map(c => c.getBoundingClientRect()); sv.querySelectorAll("text.vl").forEach(t => { const b = t.getBoundingClientRect(); if (vis(t) && cs.some(c => Math.min(b.right, c.right) - Math.max(b.left, c.left) > -2 && Math.min(b.bottom, c.bottom) - Math.max(b.top, c.top) > 3)) add("value-on-dot", name(t)); }); });
+  const cx = document.createElement("canvas").getContext("2d");
+  document.querySelectorAll("#view select").forEach(e => { if (!vis(e)) return; const c = getComputedStyle(e), z = e.currentCSSZoom || 1; cx.font = `${c.fontWeight} ${c.fontSize} ${c.fontFamily}`; const need = cx.measureText(e.selectedOptions[0]?.textContent || "").width + parseFloat(c.paddingLeft) + 20; if (need > e.offsetWidth + 1) add("select-cut", `${Math.round(need)}>${e.offsetWidth} ${e.selectedOptions[0].textContent}`); });
   if (/カーソル|クリック|ホバー/.test(document.querySelector("#view").innerText + document.querySelector(".subbar").innerText)) add("wording", (document.querySelector("#view").innerText.match(/.{0,10}(カーソル|クリック|ホバー).{0,6}/) || [""])[0]);
   return { out, len: de.scrollHeight / H };
 };
@@ -83,6 +87,7 @@ await Promise.all(SETS.map(async ([theme, w, h]) => {
   await page.locator(".pick label").nth(5).click({ position: { x: 90, y: 20 }, force: true }); chk(await cnt() === 4, "上限の4件を超えない"); await open("上限時に押しても一覧は開いたまま"); await snap("limit");
   await page.locator(".pick label .mname").nth(1).click(); await page.waitForTimeout(120); chk(await cnt() === 3, "名前を押すと選択が外れる"); await open("名前を押しても一覧は開いたまま");
   await page.locator(".pick label").nth(5).scrollIntoViewIfNeeded(); const bx = await page.locator(".pick label").nth(5).boundingBox(); await page.touchscreen.tap(bx.x + bx.width - 90, bx.y + bx.height / 2); await page.waitForTimeout(120); chk(await cnt() === 4, "行の右側を押すと選択される"); await open("行を押しても一覧は開いたまま");
+  await page.locator(".pick .more").first().tap(); await page.waitForTimeout(320); chk(await on("#drawer"), "詳細が開く"); await snap("detail"); await page.goBack(); await page.waitForTimeout(320); chk(await on("#view .sheet.choose") && !(await on("#drawer")), "詳細から戻ると選ぶ一覧に戻る");
   await page.goBack(); await page.waitForTimeout(300); chk(!(await on("#view .sheet.choose")), "比較：戻るで閉じる");
   await nav("news/recent"); await page.tap("#nlist .nrow:nth-of-type(2)"); await page.waitForTimeout(320); chk(await on("#view .sheet.detail"), "ニュース：行を押すと詳細"); await snap("news");
   const lay = await page.evaluate(() => { const s = document.querySelector("#view .sheet.detail"); return { h: s.getBoundingClientRect().height / innerHeight, x: s.scrollWidth - s.clientWidth }; }); chk(lay.h <= 0.91, `詳細シートの高さ ${lay.h}`); chk(lay.x <= 1, `詳細シートの横はみ出し ${lay.x}`);
