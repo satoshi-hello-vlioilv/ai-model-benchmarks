@@ -1,0 +1,90 @@
+// スマートフォン表示の自動検査：画面サイズ × 全画面 × テーマで、読めるか・押せるか・はみ出さないかを確かめる
+// 使い方: node tests/phone.mjs [--verbose] [--shots <dir>]
+// 検査: ページの横はみ出し／縦の長さ／固定部の高さ／文字の実寸／省略・切れ・重なり／押せる所の大きさ／入力欄の文字（iOSの自動拡大）／タップで値／シートの開閉と「戻る」
+import { chromium } from "playwright";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import path from "node:path";
+import fs from "node:fs";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const url = pathToFileURL(path.join(root, "index.html")).href, verbose = process.argv.includes("--verbose");
+const shots = process.argv.includes("--shots") ? process.argv[process.argv.indexOf("--shots") + 1] : null;
+if (shots) fs.mkdirSync(shots, { recursive: true });
+const ROUTES = ["overview", "compare", "bench/index", "bench/agentic", "bench/reason", "bench/work", "bench/computer", "bench/heat", "models/matrix", "models/profile", "models/reputation", "guide/map", "guide/detail", "cost", "speed", "table", "lab/build", "lab/db", "future/roadmap", "future/diffusion", "future/capability", "future/infra", "future/frontier", "future/safety", "history/timeline", "history/growth", "news/recent", "news/leak", "news/archive", "data", "data/versions"];
+const SETS = [["light", 390, 844], ["dark", 390, 844], ["light", 360, 800], ["light", 844, 390]];
+const LIMIT = { overview: 4, default: 6 };   // 縦の長さの上限（画面何枚分か。縦向きのみ）
+
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
+const bad = [], sizes = [];
+const probe = max => {
+  const out = [], add = (k, m) => out.push([k, m]), W = innerWidth, H = innerHeight, de = document.documentElement;
+  const vis = el => { const r = el.getBoundingClientRect(), cs = getComputedStyle(el); return r.width > 0 && r.height > 0 && cs.visibility !== "hidden" && !el.closest(".sheet:not(.on), .drawer:not(.on), .tip, .toast, #rail:not(.on), details:not([open]) > :not(summary)"); };
+  const name = el => (el.getAttribute("aria-label") || el.textContent || el.className?.baseVal || el.className || el.tagName).toString().trim().replace(/\s+/g, " ").slice(0, 28);
+  if (de.scrollWidth > W) add("page-x", `${de.scrollWidth}>${W}`);
+  if (max && de.scrollHeight > H * max) add("too-long", `${(de.scrollHeight / H).toFixed(1)}画面分`);
+  const bar = document.querySelector(".top").getBoundingClientRect().height, dock = document.querySelector("#dock").getBoundingClientRect().height;
+  if (bar > 57 || (W > H && bar + dock > H * 0.25 + 1)) add("chrome", `固定部 ${bar}+${dock}`);
+  const inScroll = el => { for (let e = el.parentElement; e && e.id !== "view"; e = e.parentElement) if (e.scrollWidth > e.clientWidth + 2 && /auto|scroll/.test(getComputedStyle(e).overflowX)) return true; return false; };
+  document.querySelectorAll("#view *, .subbar *, .top *, #dock *").forEach(el => {
+    if (!vis(el)) return; const cs = getComputedStyle(el), r = el.getBoundingClientRect(), svg = el.closest("svg");
+    const own = [...el.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim().length > 1);
+    if (own.length) {
+      const z = svg ? el.getScreenCTM?.()?.a || 1 : el.currentCSSZoom || 1, px = parseFloat(cs.fontSize) * (svg ? z / (devicePixelRatio ? 1 : 1) : 1);
+      const real = svg ? px : parseFloat(cs.fontSize) * z; if (real < 10.95) add("small", `${real.toFixed(1)}px "${name(el)}"`);
+      if (el.textContent.trim().endsWith("…") && el.textContent.trim().length > 1) add("ellipsis", name(el));
+      if (!svg && !inScroll(el)) own.forEach(n => { const g = document.createRange(); g.selectNodeContents(n); for (const q of g.getClientRects()) if (q.right > W + 1 || q.left < -1) { add("off-screen", name(el)); break; } });
+      if (!svg && cs.overflowX === "hidden" && el.scrollWidth > el.clientWidth + 2) add("clip", name(el));
+    }
+    if (el.matches("input:not([type=checkbox]):not([type=radio]):not([type=range]), select") && parseFloat(cs.fontSize) * (el.currentCSSZoom || 1) < 15.9) add("input-zoom", `${(parseFloat(cs.fontSize) * (el.currentCSSZoom || 1)).toFixed(1)}px ${name(el)}`);
+    if (el.matches("button:not(:disabled), select, summary, .btn") && r.height < 32) add("tap", `${r.width.toFixed(0)}×${r.height.toFixed(0)} "${name(el)}"`);
+  });
+  // 1つの行・枠の中で、隣り合う文字どうしが重ならない
+  const tx = [...document.querySelectorAll("#view .card *, .subbar *")].filter(el => vis(el) && !el.closest("svg, .lane, .lanew") && [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()));
+  const by = new Map(); tx.forEach(el => { const c = el.closest("tr, button, .rep-row, .nrow, .vrow, .rec, .kpi, .card-h, .tier, .li, .wbr") || el.closest(".card"); (by.get(c) || by.set(c, []).get(c)).push(el); });
+  by.forEach(els => { const rs = els.flatMap(el => [...el.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim()).flatMap(n => { const g = document.createRange(); g.selectNodeContents(n); return [...g.getClientRects()].map(q => ({ el, q })); }));
+    for (let i = 0; i < rs.length; i++) for (let j = i + 1; j < rs.length; j++) { const a = rs[i], b = rs[j]; if (a.el === b.el || a.el.contains(b.el) || b.el.contains(a.el)) continue; const ox = Math.min(a.q.right, b.q.right) - Math.max(a.q.left, b.q.left), oy = Math.min(a.q.bottom, b.q.bottom) - Math.max(a.q.top, b.q.top); if (ox > 2 && oy > 6) { add("overlap", `"${name(a.el)}" × "${name(b.el)}"`); return; } } });
+  document.querySelectorAll("#view .chart svg").forEach(sv => { const rs = [...sv.querySelectorAll("text")].filter(t => vis(t) && !(sv.querySelector(".stick") && !t.closest(".stick") && t.getBoundingClientRect().left < sv.parentElement.getBoundingClientRect().left + 90)).map(t => [t, t.getBoundingClientRect()]), box = sv.getBoundingClientRect();
+    rs.forEach(([t, q]) => { if (q.right > box.right + 2 || q.left < box.left - 2) add("svg-clip", name(t)); });
+    for (let i = 0; i < rs.length; i++) for (let j = i + 1; j < rs.length; j++) { const a = rs[i][1], b = rs[j][1]; if (rs[i][0].closest(".stick") && !rs[j][0].closest(".stick") || rs[j][0].closest(".stick") && !rs[i][0].closest(".stick")) continue; if (Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 4) add("svg-overlap", `"${name(rs[i][0])}" × "${name(rs[j][0])}"`); } });
+  if (/カーソル|クリック|ホバー/.test(document.querySelector("#view").innerText + document.querySelector(".subbar").innerText)) add("wording", (document.querySelector("#view").innerText.match(/.{0,10}(カーソル|クリック|ホバー).{0,6}/) || [""])[0]);
+  return { out, len: de.scrollHeight / H };
+};
+await Promise.all(SETS.map(async ([theme, w, h]) => {
+  const ctx = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: true, isMobile: true, deviceScaleFactor: shots ? 2 : 1 }), page = await ctx.newPage(), id = `${theme} ${w}x${h}`;
+  page.setDefaultTimeout(4000);
+  page.on("pageerror", e => bad.push([id, "error", e.message]));
+  await page.addInitScript(t => { try { localStorage.clear(); localStorage.setItem("aimb.theme", JSON.stringify(t)); } catch {} }, theme);
+  await page.goto(url);
+  const chk = (ok, m) => { if (!ok) bad.push([id, "action", m]); };
+  for (const r of ROUTES) {
+    await page.evaluate(x => { location.hash = x; scrollTo(0, 0); }, r); await page.waitForTimeout(110);
+    const v = await page.evaluate(probe, h > w ? LIMIT[r] || LIMIT.default : 0); sizes.push([id, r, v.len]);
+    v.out.forEach(([k, m]) => bad.push([`${id} #${r}`, k, m]));
+    if (shots) { await page.screenshot({ path: path.join(shots, `${theme}-${w}-${r.replace("/", "_")}.png`), fullPage: true }); }
+  }
+  // 操作：シートの開閉（ボタン・戻る・背景）、選ぶ、タップで値、続きを表示
+  const nav = async r => { await page.evaluate(x => { location.hash = x; scrollTo(0, 0); }, r); await page.waitForTimeout(120); };
+  const on = sel => page.evaluate(q => !!document.querySelector(q)?.classList.contains("on"), sel);
+  const snap = async n => { if (shots) await page.screenshot({ path: path.join(shots, `${theme}-${w}-state_${n}.png`) }); };
+  try {
+  await nav("overview"); await page.tap("#dock button:last-child"); await page.waitForTimeout(320); await snap("menu");
+  chk(await page.evaluate(() => { const r = document.querySelector("#rail").getBoundingClientRect(); return r.top >= innerHeight * 0.09 && r.top < innerHeight - 50; }), "メニューが高さ90%以内で開く");
+  await page.goBack(); await page.waitForTimeout(320); chk(await page.evaluate(() => location.hash.includes("overview") && document.querySelector("#rail").getBoundingClientRect().top >= innerHeight - 1 || getComputedStyle(document.querySelector("#rail")).visibility === "hidden"), "「戻る」でメニューだけが閉じる");
+  await page.tap("#filterBtn"); await page.waitForTimeout(320); await snap("filter"); await page.goBack(); await page.waitForTimeout(300);
+  await nav("compare"); await page.tap(".pickbar"); await page.waitForTimeout(320); chk(await on("#view .sheet.choose"), "比較：選ぶ一覧が開く"); await snap("pick"); await page.goBack(); await page.waitForTimeout(300); chk(!(await on("#view .sheet.choose")), "比較：戻るで閉じる");
+  await nav("news/recent"); await page.tap("#nlist .nrow:nth-of-type(2)"); await page.waitForTimeout(320); chk(await on("#view .sheet.detail"), "ニュース：行を押すと詳細"); await snap("news");
+  const lay = await page.evaluate(() => { const s = document.querySelector("#view .sheet.detail"); return { h: s.getBoundingClientRect().height / innerHeight, x: s.scrollWidth - s.clientWidth }; }); chk(lay.h <= 0.91, `詳細シートの高さ ${lay.h}`); chk(lay.x <= 1, `詳細シートの横はみ出し ${lay.x}`);
+  await page.goBack(); await page.waitForTimeout(300); chk(!(await on("#view .sheet.detail")), "ニュース：戻るで閉じる");
+  await nav("news/archive"); const n0 = await page.locator("#nlist .nrow").count(); await page.tap(".mbtn"); await page.waitForTimeout(150); chk(await page.locator("#nlist .nrow").count() > n0, "「続きを表示」で行が増える");
+  await nav("cost"); await page.tap("#view .chart svg g[data-t]"); await page.waitForTimeout(150); chk(await page.evaluate(() => document.querySelector(".tip")?.classList.contains("on") || !!document.querySelector(".readout.on, .card-h .readout:not(:empty)")), "図の点を押すと値が出る"); await snap("tip");
+  await nav("lab/build"); await page.tap("#view .pickbar"); await page.waitForTimeout(320); chk(await on("#view .sheet.choose"), "集計：条件が開く"); await snap("lab");
+  await page.tap('#view .sheet.choose [data-y]:not([aria-pressed="true"]):not(:disabled)'); await page.waitForTimeout(200); chk(await on("#view .sheet.choose"), "集計：値を選んでも条件は開いたまま");
+  } catch (e) { chk(false, "操作できない：" + e.message.split("\n").filter(l => /Timeout|waiting for|intercepts/.test(l)).slice(0, 3).join(" ")); }
+  await ctx.close();
+}));
+await browser.close();
+const kinds = {}; bad.forEach(([, k]) => { kinds[k] = (kinds[k] || 0) + 1; });
+if (verbose) bad.forEach(b => console.log(b.join(" | ")));
+console.log(`検査 ${SETS.length} 組 × ${ROUTES.length} 画面＋操作。違反 ${bad.length} 件`, kinds);
+console.log("長い画面：", sizes.filter(x => x[0] === "light 390x844").sort((a, b) => b[2] - a[2]).slice(0, 6).map(x => `${x[1]} ${x[2].toFixed(1)}`).join("、"));
+process.exit(bad.length ? 1 : 0);
