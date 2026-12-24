@@ -80,7 +80,8 @@ await Promise.all(SETS.map(async ([theme, w, h]) => {
   try {
   await nav("overview"); await page.tap("#dock button:last-child"); await page.waitForTimeout(320); await snap("menu");
   chk(await page.evaluate(() => { const r = document.querySelector("#rail").getBoundingClientRect(); return r.top >= innerHeight * 0.09 && r.top < innerHeight - 50; }), "メニューが高さ90%以内で開く");
-  await page.goBack(); await page.waitForTimeout(320); chk(await page.evaluate(() => location.hash.includes("overview") && document.querySelector("#rail").getBoundingClientRect().top >= innerHeight - 1 || getComputedStyle(document.querySelector("#rail")).visibility === "hidden"), "「戻る」でメニューだけが閉じる");
+  // 動きの長さは負荷で変わるため、固定時間でなく「閉じた状態になったか」を待つ（画面が概要のままであることも確かめる）
+  await page.goBack(); chk(await page.waitForFunction(() => { const r = document.querySelector("#rail"); return location.hash.includes("overview") && (r.getBoundingClientRect().top >= innerHeight - 1 || getComputedStyle(r).visibility === "hidden"); }, null, { timeout: 3000 }).then(() => true, () => false), "「戻る」でメニューだけが閉じる");
   await page.tap("#filterBtn"); await page.waitForTimeout(320); await snap("filter"); await page.goBack(); await page.waitForTimeout(300);
   await nav("compare"); await page.tap(".pickbar"); await page.waitForTimeout(320); chk(await on("#view .sheet.choose"), "比較：選ぶ一覧が開く"); await snap("pick");
   const cnt = () => page.locator("#view [data-pick]:checked").count(), open = async m => chk(await on("#view .sheet.choose") && !(await on("#drawer")), m);
